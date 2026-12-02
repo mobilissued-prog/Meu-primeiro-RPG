@@ -108,3 +108,8 @@
 @media(max-width:700px){.world-map-body{grid-template-columns:minmax(0,1fr) 205px}.world-map-head strong{font-size:13px}.world-map-info{padding:9px}.map-info-title{font-size:17px}.map-place text{font-size:13px}.map-place .sub{font-size:10px}}
 @media(max-width:520px){.world-map{padding:4px}.world-map-body{grid-template-columns:minmax(0,1fr) 175px}.world-map-foot{font-size:9px}.world-map-foot button{padding:6px}.world-map-info{font-size:12px}}
 @media(max-height:430px) and (orientation:landscape){.world-map-head{padding:4px 10px}.world-map-head strong{font-size:12px}.world-map-head small{font-size:8px}.world-map-foot{padding:5px 10px}.world-map-body{grid-template-columns:minmax(0,1fr) 210px}.world-map-info{padding:8px}.map-info-title{font-size:16px}.map-route-btn{margin-top:7px;padding:6px}}
+
+/* v16 — botão do mapa à esquerda do campo de ação */
+.free-input #openMap{order:0}
+.free-input input{order:1}
+.free-input #sendAction{order:2}
