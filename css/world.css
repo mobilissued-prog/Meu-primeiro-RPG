@@ -174,3 +174,10 @@
 .world-map-art{touch-action:none!important;overscroll-behavior:contain}
 .map-close-floating{position:absolute;z-index:8;top:7px;right:7px;width:28px;height:28px;border:1px solid #a88755;border-radius:4px;background:#17120eE8;color:#f2d8a4;font-size:15px;display:grid;place-items:center}
 @media(max-width:560px){.world-map-body{grid-template-columns:minmax(0,1fr) 125px!important}}
+
+
+/* v24: mapa limpo até selecionar uma região */
+.world-map.map-info-hidden .world-map-body{grid-template-columns:minmax(0,1fr)!important}
+.world-map.map-info-hidden .world-map-info{display:none!important}
+.world-map:not(.map-info-hidden) .world-map-body{grid-template-columns:minmax(0,1fr) 145px!important}
+@media(max-width:560px){.world-map:not(.map-info-hidden) .world-map-body{grid-template-columns:minmax(0,1fr) 125px!important}}
