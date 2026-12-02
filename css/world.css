@@ -135,7 +135,7 @@
 /* v19 — mapa em imagem real com camada cartográfica interativa */
 .world-map-art{overflow:auto!important;overscroll-behavior:contain;touch-action:pan-x pan-y;cursor:grab;background:#c9b88e}
 .world-map-art:active{cursor:grabbing}
-.lith-map-canvas{position:relative;width:1600px;height:1100px;min-width:1600px;min-height:1100px;overflow:hidden;background:#d7c49b}
+.lith-map-canvas{position:relative;width:1600px;height:880px;min-width:1600px;min-height:880px;overflow:hidden;background:#d7c49b}
 .lith-map-base{position:absolute;inset:0;width:1000px;height:706px;object-fit:fill;user-select:none;pointer-events:none}
 .lith-map-canvas>svg{position:absolute;inset:0;width:1000px;height:706px;display:block;max-width:none;overflow:visible}
 .lith-map-credit{position:absolute;right:12px;bottom:9px;z-index:2;padding:4px 7px;background:#21180dcc;color:#f0d7a1;border:1px solid #9c7946;font:10px Georgia,serif;pointer-events:none}
@@ -190,14 +190,14 @@
 .world-map-art{width:100%;height:100%;min-width:0;min-height:0;overflow:auto!important;touch-action:none!important;background:#c9b88e}
 .world-map-art .lith-map-canvas{position:relative;width:1000px;height:706px;transform-origin:top left}
 .world-map-art .lith-map-base{position:absolute;inset:0;width:1000px;height:706px;object-fit:cover}
-.world-map-art .lith-map-canvas>svg{position:absolute;inset:0;width:1600px!important;height:1100px!important;min-width:1600px!important;min-height:1100px!important}
+.world-map-art .lith-map-canvas>svg{position:absolute;inset:0;width:1600px!important;height:880px!important;min-width:1600px!important;min-height:880px!important}
 @media(max-width:560px){.world-map:not(.map-info-hidden) .world-map-body{grid-template-columns:minmax(0,1fr) min(34vw,165px)!important}}
 
 
 /* v26 — atlas em tela cheia: escala de preenchimento, sem faixa vazia lateral */
 .world-map-art{display:block;width:100%;height:100%;min-width:0;min-height:0;overflow:auto!important;scrollbar-width:none;background:#c9b88e}
 .world-map-art::-webkit-scrollbar{display:none}
-.world-map-art .lith-map-canvas{flex:none;width:1600px;height:1100px;min-width:1600px;min-height:1100px;transform-origin:top left}
+.world-map-art .lith-map-canvas{flex:none;width:1600px;height:880px;min-width:1600px;min-height:880px;transform-origin:top left}
 .world-map:not(.map-info-hidden) .world-map-body{grid-template-columns:minmax(0,1fr) min(28vw,220px)!important}
 @media(max-width:560px){.world-map:not(.map-info-hidden) .world-map-body{grid-template-columns:minmax(0,1fr) min(32vw,155px)!important}}
 
@@ -222,6 +222,11 @@
 .free-input input{pointer-events:auto!important;touch-action:manipulation}
 
 /* v30 — atlas ampliado com cinco novas nações e novas rotas marítimas */
-.lith-map-canvas{width:1600px!important;height:1100px!important;min-width:1600px!important;min-height:1100px!important}
-.lith-map-base{width:1600px!important;height:1100px!important;object-fit:cover!important}
-.world-map-art .lith-map-canvas>svg{width:1600px!important;height:1100px!important;min-width:1600px!important;min-height:1100px!important}
+.lith-map-canvas{width:1600px!important;height:880px!important;min-width:1600px!important;min-height:880px!important}
+.lith-map-base{width:1600px!important;height:880px!important;object-fit:fill!important}
+.world-map-art .lith-map-canvas>svg{width:1600px!important;height:880px!important;min-width:1600px!important;min-height:880px!important}
+
+/* v31 — mapa-múndi de fantasia completo como imagem-base; nenhum continente desenhado por cima */
+.lith-map-canvas{width:1600px!important;height:880px!important;min-width:1600px!important;min-height:880px!important}
+.lith-map-base{width:1600px!important;height:880px!important;object-fit:fill!important}
+.world-map-art .lith-map-canvas>svg{width:1600px!important;height:880px!important;min-width:1600px!important;min-height:880px!important}
