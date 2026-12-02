@@ -260,7 +260,7 @@ function mapSvg(){
  const pins=AETHELIA_PLACES.map(p=>'<g class="map-place '+p.kind+'" data-map-place="'+p.id+'" tabindex="0" role="button" aria-label="'+esc(p.name)+'"><circle class="pin" cx="'+p.x+'" cy="'+p.y+'" r="'+(p.kind==="city"||p.kind==="fortress"?13:9)+'"/><circle cx="'+p.x+'" cy="'+p.y+'" r="3" fill="#f3dfb2"/><text x="'+(p.x+15)+'" y="'+(p.y+5)+'">'+esc(p.name)+'</text></g>').join("");
  const pos=getMapPlayerPosition();
  const player='<g pointer-events="none"><circle cx="'+pos.x+'" cy="'+pos.y+'" r="20" fill="#2879a5" opacity=".24"/><circle cx="'+pos.x+'" cy="'+pos.y+'" r="8" fill="#236d9b" stroke="#fff4c9" stroke-width="3"/><text x="'+(pos.x+15)+'" y="'+(pos.y-13)+'" font-size="13" font-weight="bold" fill="#174d70" stroke="#f3e5c4" stroke-width="4" paint-order="stroke">VOCÊ</text></g>';
- const overlay='<svg viewBox="0 0 1600 880" role="img" aria-label="Atlas de Lithernia" xmlns="http://www.w3.org/2000/svg"><path class="map-route" id="mapRoutePreview" d="" style="display:none"/>'+player+pins+'</svg>';
+ const overlay='<svg viewBox="0 0 1600 880" preserveAspectRatio="none" role="img" aria-label="Atlas de Lithernia" xmlns="http://www.w3.org/2000/svg"><path class="map-route" id="mapRoutePreview" d="" style="display:none"/>'+player+pins+'</svg>';
  return '<div class="lith-map-canvas"><img class="lith-map-base" src="https://www.publicdomainpictures.net/pictures/780000/velka/vintage-fantasy-map-1777007662DtI.jpg" alt="Mapa antigo de fantasia em pergaminho, com florestas e cordilheiras" draggable="false"><div class="lith-map-credit">Atlas de fantasia · Public Domain Pictures · CC0</div>'+overlay+'</div>';
 }
 function showMapPlace(id){
@@ -275,25 +275,48 @@ function traceMapRoute(p){
  if(path){path.setAttribute("d","M"+start.x+" "+start.y+" Q"+((start.x+p.x)/2)+" "+(Math.min(start.y,p.y)-55)+" "+p.x+" "+p.y);path.style.display="block"}
  const note=$opt("mapRouteNote");if(note)note.textContent="Rota ilustrativa a partir da sua posição atual → "+p.name+". A distância e o tempo serão calculados quando o sistema de viagens estiver integrado.";
 }
+function aplicarZoomMapa(art,zoom,fx=art.clientWidth/2,fy=art.clientHeight/2){
+ const canvas=art.querySelector(".lith-map-canvas");if(!canvas||!art.clientWidth)return;
+ const largura=canvas.offsetWidth||art.clientWidth,altura=canvas.offsetHeight||art.clientHeight;
+ const cx=(art.scrollLeft+fx)/largura,cy=(art.scrollTop+fy)/altura;
+ lithMapZoom=Math.max(1,Math.min(5,zoom));
+ const w=art.clientWidth*lithMapZoom,h=art.clientHeight*lithMapZoom;
+ canvas.style.setProperty("width",w+"px","important");
+ canvas.style.setProperty("height",h+"px","important");
+ art.scrollLeft=lithMapZoom===1?0:cx*w-fx;
+ art.scrollTop=lithMapZoom===1?0:cy*h-fy;
+}
 function bindMapTouchZoom(art){
- let startDistance=0,startZoom=1,startMidX=0,startMidY=0,lastX=0,lastY=0,mode="";
+ if(art.dataset.zoomPronto)return;art.dataset.zoomPronto="1";
+ let startDistance=0,startZoom=1,lastX=0,lastY=0,mode="";
  const distance=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
- const midpoint=(a,b)=>({x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2});
  art.addEventListener("touchstart",e=>{
-  if(e.touches.length===2){mode="pinch";startDistance=distance(e.touches[0],e.touches[1]);startZoom=lithMapZoom;const m=midpoint(e.touches[0],e.touches[1]);const r=art.getBoundingClientRect();startMidX=m.x-r.left;startMidY=m.y-r.top;}
-  else if(e.touches.length===1){mode="pan";lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;}
+  if(e.touches.length===2){mode="pinch";startDistance=distance(e.touches[0],e.touches[1]);startZoom=lithMapZoom}
+  else if(e.touches.length===1){mode="pan";lastX=e.touches[0].clientX;lastY=e.touches[0].clientY}
  },{passive:false});
  art.addEventListener("touchmove",e=>{
-  if(mode==="pinch"&&e.touches.length===2){e.preventDefault();const d=distance(e.touches[0],e.touches[1]);const next=Math.max(.25,Math.min(3.5,startZoom*(d/Math.max(1,startDistance))));const old=lithMapZoom;const cx=(art.scrollLeft+startMidX)/old,cy=(art.scrollTop+startMidY)/old;lithMapZoom=next;const canvas=art.querySelector(".lith-map-canvas");if(canvas)canvas.style.zoom=String(next);art.scrollLeft=Math.max(0,cx*next-startMidX);art.scrollTop=Math.max(0,cy*next-startMidY);}
-  else if(mode==="pan"&&e.touches.length===1){e.preventDefault();const t=e.touches[0];art.scrollLeft-=t.clientX-lastX;art.scrollTop-=t.clientY-lastY;lastX=t.clientX;lastY=t.clientY;}
+  if(mode==="pinch"&&e.touches.length===2){
+   e.preventDefault();const a=e.touches[0],b=e.touches[1],r=art.getBoundingClientRect();
+   aplicarZoomMapa(art,startZoom*(distance(a,b)/Math.max(1,startDistance)),(a.clientX+b.clientX)/2-r.left,(a.clientY+b.clientY)/2-r.top);
+  }else if(mode==="pan"&&e.touches.length===1){
+   e.preventDefault();const t=e.touches[0];
+   art.scrollLeft-=t.clientX-lastX;art.scrollTop-=t.clientY-lastY;lastX=t.clientX;lastY=t.clientY;
+  }
  },{passive:false});
- art.addEventListener("touchend",e=>{if(e.touches.length===0)mode="";else if(e.touches.length===1){mode="pan";lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;}},{passive:true});
+ art.addEventListener("touchend",e=>{
+  if(e.touches.length===0)mode="";
+  else if(e.touches.length===1){mode="pan";lastX=e.touches[0].clientX;lastY=e.touches[0].clientY}
+ },{passive:true});
+ new ResizeObserver(()=>aplicarZoomMapa(art,lithMapZoom)).observe(art);
 }
 function openWorldMap(){
  const modal=$("worldMap");modal.classList.add("open","map-info-hidden");modal.setAttribute("aria-hidden","false");
- const art=$("worldMapArt");art.scrollTop=0;art.scrollLeft=0;art.innerHTML=mapSvg();selectedMapPlace=null;lithMapZoom=1;
- const canvas=art.querySelector(".lith-map-canvas");if(canvas){const fit=Math.max(art.clientWidth/1600,art.clientHeight/880);lithMapZoom=Math.max(.35,fit);canvas.style.zoom=String(lithMapZoom);}
+ const art=$("worldMapArt");art.innerHTML=mapSvg();selectedMapPlace=null;lithMapZoom=1;art.scrollTop=0;art.scrollLeft=0;
+ aplicarZoomMapa(art,1);
  bindMapTouchZoom(art);
  $("worldMapInfo").innerHTML="";
- art.querySelectorAll("[data-map-place]").forEach(el=>{el.addEventListener("click",()=>showMapPlace(el.dataset.mapPlace));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showMapPlace(el.dataset.mapPlace)}})});
+ art.querySelectorAll("[data-map-place]").forEach(el=>{
+  el.addEventListener("click",()=>showMapPlace(el.dataset.mapPlace));
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showMapPlace(el.dataset.mapPlace)}});
+ });
 }
