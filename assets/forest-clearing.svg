@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#172e35"/><stop offset=".55" stop-color="#315b45"/><stop offset="1" stop-color="#1b3c32"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#e7d89a" stop-opacity=".42"/><stop offset="1" stop-color="#e7d89a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="path" x2=".8" y2="1"><stop stop-color="#a18b62"/><stop offset="1" stop-color="#5b5942"/></linearGradient>
+ <linearGradient id="leaf" x2=".8" y2="1"><stop stop-color="#6c9a5c"/><stop offset="1" stop-color="#244b38"/></linearGradient>
+ <linearGradient id="trunk" x2="1"><stop stop-color="#382d25"/><stop offset=".5" stop-color="#76543a"/><stop offset="1" stop-color="#302b24"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="20"/></filter>
+</defs>
+<rect width="960" height="540" fill="url(#sky)"/>
+<ellipse cx="490" cy="235" rx="360" ry="250" fill="url(#light)"/>
+<!-- distant canopy -->
+<g opacity=".95">
+ <path d="M0 180Q70 70 150 140Q220 35 300 145Q390 45 470 135Q560 25 660 145Q770 35 850 135Q920 70 960 150V0H0Z" fill="#18372e"/>
+ <path d="M0 220Q90 130 170 190Q270 95 360 190Q470 105 550 190Q650 95 760 190Q860 110 960 190V0H0Z" fill="#254b37"/>
+</g>
+<!-- ground -->
+<path d="M0 175Q180 140 330 190T650 180T960 160V540H0Z" fill="#315c40"/>
+<path d="M0 270Q180 210 330 260T650 245T960 220V540H0Z" fill="#416d48"/>
+<path d="M390 540Q430 430 470 365Q510 300 560 250Q610 210 665 195Q600 260 590 320Q560 390 565 540Z" fill="url(#path)" opacity=".92"/>
+<path d="M430 540Q465 435 500 370Q530 315 580 265" fill="none" stroke="#c1aa78" stroke-width="5" opacity=".22"/>
+<!-- grass and stones -->
+<g fill="#73945a" opacity=".75">
+ <path d="M70 350l-8-22 13 14 8-20 1 27zM175 260l-6-20 12 13 7-17 1 24zM290 420l-7-22 14 13 6-17 2 27zM780 330l-7-23 13 14 7-19 1 27zM870 430l-8-24 15 15 6-20 2 29z"/>
+</g>
+<g fill="#8b9278" stroke="#4d6048" stroke-width="3">
+ <path d="M125 430l18-25 34 3 12 23-22 16-35-3z"/><path d="M760 455l15-22 31 2 14 23-24 17-28-4z"/><path d="M340 300l10-17 23 2 8 18-17 12-20-4z"/>
+</g>
+<!-- trees back layer -->
+<g>
+ <path d="M85 270Q95 190 90 125L125 125Q120 205 145 275Z" fill="url(#trunk)"/>
+ <g fill="#244b35"><circle cx="92" cy="120" r="66"/><circle cx="145" cy="145" r="54"/><circle cx="55" cy="165" r="45"/></g>
+ <g fill="#47754a"><circle cx="74" cy="106" r="38"/><circle cx="125" cy="90" r="42"/><circle cx="158" cy="143" r="30"/></g>
+ <path d="M835 275Q850 185 835 115L872 115Q870 205 895 275Z" fill="url(#trunk)"/>
+ <g fill="#204630"><circle cx="825" cy="110" r="66"/><circle cx="885" cy="145" r="54"/><circle cx="920" cy="105" r="43"/></g>
+ <g fill="#4d7b4c"><circle cx="820" cy="92" r="38"/><circle cx="875" cy="105" r="42"/><circle cx="925" cy="145" r="31"/></g>
+</g>
+<!-- foreground trees -->
+<g>
+ <path d="M-5 540Q35 330 25 180L85 180Q80 365 130 540Z" fill="url(#trunk)"/>
+ <path d="M-20 210Q-15 80 70 65Q145 55 170 160Q145 235 65 235Q5 245-20 210Z" fill="#1d422f"/>
+ <path d="M-5 165Q25 75 90 85Q150 92 155 165Q110 210 55 200Q15 205-5 165Z" fill="url(#leaf)"/>
+ <path d="M870 540Q900 340 880 175L930 175Q925 365 985 540Z" fill="url(#trunk)"/>
+ <path d="M820 180Q820 80 900 60Q975 48 1000 155Q970 235 900 230Q840 230 820 180Z" fill="#1a402e"/>
+ <path d="M840 150Q865 75 930 88Q980 100 980 165Q935 215 880 200Q850 190 840 150Z" fill="url(#leaf)"/>
+</g>
+<!-- light shafts -->
+<g opacity=".12" fill="#f3e7ad"><path d="M360 0h35l-80 330h-24z"/><path d="M540 0h22l70 320h-24z"/><path d="M680 0h18l115 300h-24z"/></g>
+<!-- flowers -->
+<g>
+ <g fill="#e7d69b"><circle cx="230" cy="360" r="4"/><circle cx="238" cy="355" r="4"/><circle cx="234" cy="365" r="4"/></g>
+ <g fill="#d9b8d7"><circle cx="720" cy="385" r="4"/><circle cx="728" cy="380" r="4"/><circle cx="724" cy="390" r="4"/></g>
+ <g fill="#e5d6aa"><circle cx="310" cy="490" r="4"/><circle cx="318" cy="485" r="4"/><circle cx="314" cy="495" r="4"/></g>
+</g>
+<!-- atmospheric vignette -->
+<rect width="960" height="540" fill="none" stroke="#081711" stroke-width="42" opacity=".38"/>
+</svg>
