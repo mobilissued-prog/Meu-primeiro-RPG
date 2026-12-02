@@ -1,4 +1,4 @@
-/* v5: prólogo por floresta, relógio e ações livres. */
+/* v6: inclui classe escolhida no prólogo personalizado. */
 const $=(id)=>{const el=document.getElementById(id);if(!el)throw new Error("Elemento não encontrado: #"+id);return el;}, $opt=(id)=>document.getElementById(id), KEY="lithernia_world_v1", CHAR_KEY="lithernia_character_v1";
 const PERIODOS=["amanhecer","manha","tarde","entardecer","noite"], PERIOD_LABEL={amanhecer:"🌅",manha:"☀️",tarde:"🌤️",entardecer:"🌇",noite:"🌙"}, ICON={ferraria:"⚒",guilda:"📜",taverna:"🍺",corte:"♛",mercado:"⚖",floresta:"🌲"};
 let LOCAIS,NPCS,ITENS,CENAS,QUESTS={},state,charTab="status",localTab="comprar",typingTimer=null,drawerOpen=null,typingQueue=[],typingBusy=false;
