@@ -1,4 +1,4 @@
-/* v8: completa as respostas das opções de exploração. */
+/* v26: atlas expandido e enquadramento preenchendo a tela. */\n/* v8: completa as respostas das opções de exploração. */
 /* v15: atlas-múndi interativo em pergaminho. */
 const $=(id)=>{const el=document.getElementById(id);if(!el)throw new Error("Elemento não encontrado: #"+id);return el;}, $opt=(id)=>document.getElementById(id), KEY="lithernia_world_v1", CHAR_KEY="lithernia_character_v1";
 const PERIODOS=["amanhecer","manha","tarde","entardecer","noite"], PERIOD_LABEL={amanhecer:"🌅 Amanhecer",manha:"☀️ Manhã",tarde:"🌤️ Tarde",entardecer:"🌇 Entardecer",noite:"🌙 Noite"}, ICON={ferraria:"⚒",guilda:"📜",taverna:"🍺",corte:"♛",mercado:"⚖",floresta:"🌲"};
@@ -213,7 +213,19 @@ const AETHELIA_PLACES=[
  {id:"serra-negra",name:"Serra Negra",kind:"mountain",x:650,y:565,region:"Terras do Sul",desc:"Montanhas vulcânicas e pedreiras antigas. Há relatos de luzes sob a rocha durante a noite.",terrain:"Montanhas e cavernas"},
  {id:"cripta-reis",name:"Cripta dos Reis",kind:"dungeon",x:615,y:285,region:"Terras Centrais",desc:"Complexo subterrâneo selado após a queda de uma dinastia. Ninguém sabe quantas câmaras ainda permanecem intactas.",terrain:"Masmorra antiga"},
  {id:"torre-afogada",name:"Torre Afogada",kind:"ruin",x:365,y:535,region:"Lago das Brumas",desc:"Ruínas de uma torre parcialmente submersa. Em dias de neblina, luzes aparecem nas janelas quebradas.",terrain:"Ruínas junto ao lago"},
- {id:"ilhas-lua",name:"Ilhas da Lua",kind:"island",x:900,y:585,region:"Mar das Névoas",desc:"Arquipélago distante, conhecido por correntes imprevisíveis e histórias de civilizações desaparecidas.",terrain:"Ilhas e oceano"}
+ {id:"ilhas-lua",name:"Ilhas da Lua",kind:"island",x:900,y:585,region:"Mar das Névoas",desc:"Arquipélago distante, conhecido por correntes imprevisíveis e histórias de civilizações desaparecidas.",terrain:"Ilhas e oceano"},
+ {id:"valedouro",name:"Valedouro",kind:"village",x:105,y:315,region:"Marca Ocidental",desc:"Um vale agrícola protegido por colinas, famoso por seus moinhos, pomares e celeiros comunais.",terrain:"Vale fértil e campos"},
+ {id:"cidadela-aurora",name:"Cidadela da Aurora",kind:"fortress",x:575,y:105,region:"Fronteira Boreal",desc:"Fortaleza de vigia erguida para proteger as passagens do norte. Suas torres sinalizam perigos muito antes que alcancem as cidades.",terrain:"Penhascos e tundra"},
+ {id:"lago-espelhos",name:"Lago dos Espelhos",kind:"lake",x:320,y:455,region:"Terras Centrais",desc:"Lago profundo de águas tão tranquilas que refletem o céu como uma segunda abóbada. Pescadores evitam suas margens após o anoitecer.",terrain:"Lago, neblina e brejos"},
+ {id:"ruinas-astrais",name:"Ruínas Astrais",kind:"ruin",x:690,y:350,region:"Terras de Moridhul",desc:"Observatório destruído de uma ordem de astrônomos. Símbolos nas pedras parecem acompanhar o movimento das estrelas.",terrain:"Planalto rochoso"},
+ {id:"porto-azul",name:"Porto Azul",kind:"port",x:115,y:555,region:"Costa Ocidental",desc:"Cidade portuária de pescadores e construtores navais, ponto de partida das rotas para o oeste.",terrain:"Baía e falésias"},
+ {id:"pontal-cinzento",name:"Pontal Cinzento",kind:"village",x:865,y:365,region:"Costa Oriental",desc:"Aldeia costeira de faroleiros e coletores de sal, construída sobre uma faixa estreita de terra.",terrain:"Costa rochosa"},
+ {id:"desfiladeiro-reis",name:"Desfiladeiro dos Reis",kind:"mountain",x:500,y:145,region:"Cordilheira Central",desc:"Passagem estreita entre paredões antigos. Caravanas só atravessam acompanhadas por guias experientes.",terrain:"Desfiladeiro montanhoso"},
+ {id:"charco-lamentos",name:"Charco dos Lamentos",kind:"swamp",x:515,y:555,region:"Terras do Sul",desc:"Pântano de águas escuras, árvores retorcidas e luzes errantes. Poucos trilheiros conhecem caminhos seguros.",terrain:"Pântano e turfeiras"},
+ {id:"mosteiro-luar",name:"Mosteiro do Luar",kind:"ruin",x:840,y:245,region:"Altas Terras do Norte",desc:"Antigo mosteiro erguido em uma encosta isolada. Ainda se ouvem sinos quando o vento sopra do mar.",terrain:"Encosta e pinhal"},
+ {id:"campina-dourada",name:"Campina Dourada",kind:"village",x:350,y:115,region:"Terras de Eldrador",desc:"Comunidade de pastores e apicultores cercada por campos dourados e bosques baixos.",terrain:"Pradarias e bosques"},
+ {id:"mina-ferrovelho",name:"Mina de Ferrovelho",kind:"dungeon",x:690,y:495,region:"Reino das Forjas",desc:"Mina abandonada após um desabamento. Há rumores de galerias mais antigas sob os túneis conhecidos.",terrain:"Mina subterrânea"},
+ {id:"farol-tempestade",name:"Farol da Tempestade",kind:"port",x:955,y:505,region:"Extremo Oriental",desc:"Farol solitário que orienta navios durante as tempestades e guarda registros de embarcações desaparecidas.",terrain:"Promontório costeiro"}
 ];
 let aetheliaMapMode=false;
 function getMapPlayerPosition(){
@@ -249,7 +261,7 @@ function bindMapTouchZoom(art){
   else if(e.touches.length===1){mode="pan";lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;}
  },{passive:false});
  art.addEventListener("touchmove",e=>{
-  if(mode==="pinch"&&e.touches.length===2){e.preventDefault();const d=distance(e.touches[0],e.touches[1]);const next=Math.max(.65,Math.min(3.5,startZoom*(d/Math.max(1,startDistance))));const old=lithMapZoom;const cx=(art.scrollLeft+startMidX)/old,cy=(art.scrollTop+startMidY)/old;lithMapZoom=next;const canvas=art.querySelector(".lith-map-canvas");if(canvas)canvas.style.zoom=String(next);art.scrollLeft=Math.max(0,cx*next-startMidX);art.scrollTop=Math.max(0,cy*next-startMidY);}
+  if(mode==="pinch"&&e.touches.length===2){e.preventDefault();const d=distance(e.touches[0],e.touches[1]);const next=Math.max(.25,Math.min(3.5,startZoom*(d/Math.max(1,startDistance))));const old=lithMapZoom;const cx=(art.scrollLeft+startMidX)/old,cy=(art.scrollTop+startMidY)/old;lithMapZoom=next;const canvas=art.querySelector(".lith-map-canvas");if(canvas)canvas.style.zoom=String(next);art.scrollLeft=Math.max(0,cx*next-startMidX);art.scrollTop=Math.max(0,cy*next-startMidY);}
   else if(mode==="pan"&&e.touches.length===1){e.preventDefault();const t=e.touches[0];art.scrollLeft-=t.clientX-lastX;art.scrollTop-=t.clientY-lastY;lastX=t.clientX;lastY=t.clientY;}
  },{passive:false});
  art.addEventListener("touchend",e=>{if(e.touches.length===0)mode="";else if(e.touches.length===1){mode="pan";lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;}},{passive:true});
@@ -257,7 +269,7 @@ function bindMapTouchZoom(art){
 function openWorldMap(){
  const modal=$("worldMap");modal.classList.add("open","map-info-hidden");modal.setAttribute("aria-hidden","false");
  const art=$("worldMapArt");art.scrollTop=0;art.scrollLeft=0;art.innerHTML=mapSvg();selectedMapPlace=null;lithMapZoom=1;
- const canvas=art.querySelector(".lith-map-canvas");if(canvas){const fit=Math.min(art.clientWidth/1000,art.clientHeight/706);lithMapZoom=Math.max(.25,fit);canvas.style.zoom=String(lithMapZoom);}
+ const canvas=art.querySelector(".lith-map-canvas");if(canvas){const fit=Math.max(art.clientWidth/1000,art.clientHeight/706);lithMapZoom=Math.max(.25,fit);canvas.style.zoom=String(lithMapZoom);}
  bindMapTouchZoom(art);
  $("worldMapInfo").innerHTML="";
  art.querySelectorAll("[data-map-place]").forEach(el=>{el.addEventListener("click",()=>showMapPlace(el.dataset.mapPlace));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showMapPlace(el.dataset.mapPlace)}})});
