@@ -257,7 +257,7 @@ function bindMapTouchZoom(art){
 function openWorldMap(){
  const modal=$("worldMap");modal.classList.add("open","map-info-hidden");modal.setAttribute("aria-hidden","false");
  const art=$("worldMapArt");art.scrollTop=0;art.scrollLeft=0;art.innerHTML=mapSvg();selectedMapPlace=null;lithMapZoom=1;
- const canvas=art.querySelector(".lith-map-canvas");if(canvas){const fit=Math.min(art.clientWidth/1000,art.clientHeight/706);lithMapZoom=Math.max(.65,fit);canvas.style.zoom=String(lithMapZoom);}
+ const canvas=art.querySelector(".lith-map-canvas");if(canvas){const fit=Math.min(art.clientWidth/1000,art.clientHeight/706);lithMapZoom=Math.max(.25,fit);canvas.style.zoom=String(lithMapZoom);}
  bindMapTouchZoom(art);
  $("worldMapInfo").innerHTML="";
  art.querySelectorAll("[data-map-place]").forEach(el=>{el.addEventListener("click",()=>showMapPlace(el.dataset.mapPlace));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showMapPlace(el.dataset.mapPlace)}})});
