@@ -1,38 +1,32 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#09111d">
-  <title>Meu Primeiro RPG</title>
-  <link rel="stylesheet" href="./style.css">
-  <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
-  <script type="module" src="./src/main.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#09111d"><title>Meu Primeiro RPG</title>
+<link rel="stylesheet" href="./style.css">
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+<script type="module" src="./src/main.js"></script>
 </head>
 <body>
-  <header><h1>Meu Primeiro RPG</h1><p>Fantasia · exploração híbrida · mundo em construção</p></header>
-  <main class="game-shell">
-    <section class="hud" aria-label="Status do personagem">
-      <div class="stat"><small>AVENTUREIRO</small><strong>Sued · Nível 1</strong></div>
-      <div class="stat"><small>VIDA</small><strong id="hp-value">30/30</strong></div>
-      <div class="stat"><small>LOCAL</small><strong>Clareira Antiga</strong></div>
-    </section>
-    <section class="character-panel" aria-label="Ficha do personagem">
-      <div class="panel-heading"><strong>Ficha do aventureiro</strong><span id="level-value">Nível 1</span></div>
-      <div class="resource"><div><span>❤️ Vida</span><b id="sheet-hp">30/30</b></div><div class="bar"><i id="hp-bar"></i></div></div>
-      <div class="resource"><div><span>🔷 Mana</span><b id="mp-value">12/12</b></div><div class="bar mana"><i id="mp-bar"></i></div></div>
-      <div class="resource"><div><span>🟢 Vigor</span><b id="stamina-value">20/20</b></div><div class="bar stamina"><i id="stamina-bar"></i></div></div>
-      <div class="resource"><div><span>⭐ Experiência</span><b id="xp-value">0/30</b></div><div class="bar xp"><i id="xp-bar"></i></div></div>
-      <div class="attributes"><span>Força <b>5</b></span><span>Agilidade <b>5</b></span><span>Vitalidade <b>10</b></span><span>Inteligência <b>6</b></span></div>
-    </section>
-    <div class="game-frame"><div id="game" aria-label="Cena jogável da floresta"></div></div>
-    <div class="controls">
-      <button id="camera">Alternar câmera</button>
-      <button id="attack">⚔️ Atacar</button>
-    </div>
-    <div class="pad" aria-label="Controles de movimento">
-      <button class="up" id="up">▲</button><button class="left" id="left">◀</button><button class="down" id="down">▼</button><button class="right" id="right">▶</button>
-    </div>
-    <p class="hint">No computador: use WASD ou as setas para andar e Espaço para atacar. No celular: use as setas na tela. Aproxime-se do slime e toque em Atacar. O botão “Alternar câmera” muda entre visão superior e diagonal.</p>
-  </main>
-</body>
-</html>
+<header class="site-header"><div><span class="eyebrow">CRÔNICAS DE ERYNDOR</span><h1>Meu Primeiro RPG</h1></div><span class="chapter">PRÓLOGO · A CLAREIRA</span></header>
+<main class="game-shell">
+ <section class="scene-top"><div><span class="location-mark">✦</span><div><small>LOCAL ATUAL</small><strong>Clareira Antiga</strong></div></div><span class="weather">☀ Luz entre as árvores</span></section>
+ <div class="game-frame">
+  <div id="game" aria-label="Cena jogável da floresta"></div>
+  <div class="scene-vignette"></div>
+  <section class="enemy-card"><div class="enemy-icon">☠</div><div class="enemy-info"><small>CRIATURA SELVAGEM · NÍVEL 1</small><strong>Slime da Floresta</strong><div class="enemy-bar"><i id="enemy-bar"></i></div><span id="enemy-hp">24 / 24 PV</span></div></section>
+  <div class="scene-message" id="scene-message">Explore a clareira. Aproxime-se do slime.</div>
+  <section class="player-card">
+   <div class="portrait">⚔</div><div class="player-info"><div class="player-name"><strong>Sued</strong><span id="level-value">Nv. 1</span></div>
+    <div class="mini-resource"><span>PV</span><div class="meter"><i id="hp-bar"></i></div><b id="sheet-hp">30/30</b></div>
+    <div class="mini-resource"><span>MP</span><div class="meter mana"><i id="mp-bar"></i></div><b id="mp-value">12/12</b></div>
+    <div class="mini-resource"><span>XP</span><div class="meter xp"><i id="xp-bar"></i></div><b id="xp-value">0/30</b></div>
+   </div>
+  </section>
+  <section class="action-cluster"><button id="attack" class="action-primary"><span>⚔</span><b>Atacar</b><small>Golpe básico</small></button><button id="camera" class="action-secondary" aria-label="Alternar câmera">◈</button></section>
+ </div>
+ <section class="lower-hud"><div class="attribute-strip"><span>FOR <b>5</b></span><span>AGI <b>5</b></span><span>VIT <b>10</b></span><span>INT <b>6</b></span><span>VIGOR <b id="stamina-value">20/20</b></span></div></section>
+ <div class="pad" aria-label="Controles de movimento"><button class="up" id="up">▲</button><button class="left" id="left">◀</button><button class="down" id="down">▼</button><button class="right" id="right">▶</button></div>
+ <p class="hint">Use WASD ou as setas no computador. No celular, use o direcional. Aproxime-se da criatura e toque em Atacar.</p>
+</main>
+</body></html>
