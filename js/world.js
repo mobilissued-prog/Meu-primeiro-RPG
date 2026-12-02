@@ -1,3 +1,4 @@
+/* v4: #localNotice é opcional; sua ausência nunca deve interromper a inicialização. */
 const $=(id)=>{const el=document.getElementById(id);if(!el)throw new Error("Elemento não encontrado: #"+id);return el;}, $opt=(id)=>document.getElementById(id), KEY="lithernia_world_v1", CHAR_KEY="lithernia_character_v1";
 const PERIODOS=["amanhecer","manha","tarde","entardecer","noite"], PERIOD_LABEL={amanhecer:"🌅 Amanhecer",manha:"☀️ Manhã",tarde:"🌤️ Tarde",entardecer:"🌇 Entardecer",noite:"🌙 Noite"}, ICON={ferraria:"⚒",guilda:"📜",taverna:"🍺",corte:"♛",mercado:"⚖"};
 let LOCAIS,NPCS,ITENS,CENAS,QUESTS={},state,charTab="status",localTab="comprar",typingTimer=null,drawerOpen=null,typingQueue=[],typingBusy=false;
