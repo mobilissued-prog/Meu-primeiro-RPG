@@ -235,3 +235,19 @@
 #worldMapArt .lith-map-canvas .lith-map-base{width:100%!important;height:100%!important;object-fit:fill!important}
 #worldMapArt .lith-map-canvas>svg{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important}
 #worldMapArt .lith-map-credit{font-size:7px!important;padding:2px 4px!important;opacity:.7;pointer-events:none}
+
+
+/* v33 — três reinos originais destacados sem redesenhar o relevo do atlas */
+.map-kingdom-zones circle{fill-opacity:.09;stroke-width:4;stroke-dasharray:10 8;vector-effect:non-scaling-stroke}
+.map-kingdom-zones .inner{fill:none;stroke-width:2;stroke-dasharray:3 7;opacity:.8}
+.roots-zone circle{fill:#4c8b4b;stroke:#39733d;stroke-opacity:.72}
+.forges-zone circle{fill:#c58a36;stroke:#a96824;stroke-opacity:.78}
+.slopes-zone circle{fill:#6484a5;stroke:#486987;stroke-opacity:.78}
+.map-kingdom-titles text{font:700 20px 'Cinzel',Georgia,serif;letter-spacing:2px;paint-order:stroke;stroke:#eadbb9;stroke-width:6px;stroke-linejoin:round}
+.roots-title{fill:#356b39}.forges-title{fill:#965b20}.slopes-title{fill:#405f80}
+.map-water-labels text{font:italic 20px Georgia,serif;letter-spacing:5px;fill:#3e7887;opacity:.9;paint-order:stroke;stroke:#e4d4b0;stroke-width:5px}
+.map-place.kingdom-roots .pin{fill:#367b3d;stroke:#e8f1b5;stroke-width:5}
+.map-place.kingdom-forges .pin{fill:#a96824;stroke:#ffe0a0;stroke-width:5}
+.map-place.kingdom-slopes .pin{fill:#456d94;stroke:#d9e8f5;stroke-width:5}
+.map-place .capital-inner{fill:#fff0c2;stroke:#4a3420;stroke-width:2}
+.map-place.kingdom-roots text{fill:#285c31}.map-place.kingdom-forges text{fill:#875019}.map-place.kingdom-slopes text{fill:#355879}
