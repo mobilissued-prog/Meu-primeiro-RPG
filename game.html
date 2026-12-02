@@ -562,6 +562,73 @@ button.primary:not(:disabled):active{transform:scale(.98)}
  .race-confirm #toStats{min-height:48px;font-size:.95rem}
 }
 
+
+/* MODO PAISAGEM COMPACTO — tudo dentro da altura visível do aparelho */
+@media(orientation:landscape) and (max-width:1100px){
+ html,body{width:100%;height:100%;min-height:0;overflow:hidden}
+ body{padding:3px;background:#080b10}
+ main{width:100%;height:100dvh;max-width:none;margin:0;padding:0;display:block}
+ #create{height:100%;min-height:0;box-sizing:border-box;margin:0;padding:5px 8px;display:flex;flex-direction:column;overflow:hidden;border:0}
+ #create .creator-header{flex:0 0 34px;min-height:34px;margin:0 0 3px;gap:8px;align-items:center}
+ #create .creator-header>h2{font-size:clamp(.78rem,2.1vh,1.05rem);letter-spacing:.07em}
+ #create .creator-header>.top{gap:8px;align-items:center}
+ #create .creator-header .top h1{font-size:clamp(.8rem,2.2vh,1.1rem);margin:0}
+ #create .creator-header .top .sub{font-size:.55rem}
+ #create .creator-header #menuBtn{font-size:.62rem;padding:5px 8px}
+ #raceStep.race-screen{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+ #raceStep .race-select-layout{flex:1;min-height:0;height:auto;max-height:none;grid-template-columns:minmax(190px,25%) minmax(0,1fr) minmax(190px,25%);gap:5px;margin:2px 0 4px}
+ #raceStep .race-side{min-height:0;padding:5px 6px;overflow:hidden}
+ #raceStep .race-side-title{font-size:clamp(.58rem,1.55vh,.76rem);padding:2px 0 4px;margin-bottom:4px}
+ #raceStep .race-grid{height:calc(100% - 25px);display:grid;grid-template-columns:1fr;grid-template-rows:repeat(6,minmax(0,1fr));gap:3px}
+ #raceStep .race-card{height:auto;min-height:0;max-height:none;grid-template-columns:25px 38px minmax(0,1fr);gap:4px;padding:2px 4px;clip-path:none}
+ #raceStep .race-card:before{width:21px;height:21px;left:3px}
+ #raceStep .race-card img{width:35px;height:calc(100% - 3px);min-height:0;max-height:42px}
+ #raceStep .race-card .race-copy{min-width:0}
+ #raceStep .race-card strong{font-size:clamp(.58rem,1.6vh,.78rem);margin:0 0 2px}
+ #raceStep .race-card small{font-size:clamp(.48rem,1.25vh,.62rem);line-height:1.05}
+ #raceStep .race-hero{height:100%;min-height:0}
+ #raceStep .race-hero>img{padding:0 0 7%;object-position:center bottom}
+ #raceStep .race-hero-caption{padding:5px 8px}
+ #raceStep .race-hero-kicker{font-size:.48rem}
+ #raceStep .race-hero-caption h3{font-size:clamp(.85rem,2.3vh,1.2rem);margin:2px 0}
+ #raceStep .race-hero-caption>div:nth-child(3){font-size:.65rem}
+ #raceStep .race-hero-caption p{font-size:clamp(.48rem,1.25vh,.62rem);line-height:1.15;margin:2px auto}
+ #raceStep .race-hero-caption .race-bonuses span{font-size:.46rem;padding:2px 4px}
+ #raceStep .race-side-right .race-side-title{font-size:clamp(.72rem,2vh,.95rem);padding:2px 0 5px}
+ #raceStep .race-points{font-size:clamp(.52rem,1.35vh,.65rem);margin:0 0 3px}
+ #raceStep .race-points b{font-size:.8rem}
+ #raceStep .race-base-stats{height:calc(100% - 45px);grid-template-rows:repeat(6,minmax(0,1fr));gap:1px}
+ #raceStep .race-base-stat{grid-template-columns:24px minmax(0,1fr) 44px;gap:3px;padding:1px 0;min-height:0}
+ #raceStep .race-stat-icon{width:22px;font-size:.95rem}
+ #raceStep .race-base-stat-top b{font-size:clamp(.53rem,1.35vh,.67rem)}
+ #raceStep .race-base-stat-top strong{font-size:clamp(.65rem,1.7vh,.82rem)}
+ #raceStep .race-stat-controls{gap:2px}
+ #raceStep .race-stat-controls button{width:19px;height:22px;font-size:.9rem}
+ .race-bottom-bar{flex:0 0 62px;min-height:62px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(135px,.78fr);gap:5px;margin:0}
+ .race-bottom-bar .race-lore-panel{min-height:0;padding:4px 6px;gap:5px}
+ .race-bottom-bar .race-lore-sigil{flex-basis:30px;font-size:1.5rem}
+ .race-bottom-bar .race-lore-copy>span{font-size:.43rem}
+ .race-bottom-bar .race-lore-copy h3{font-size:.68rem}
+ .race-bottom-bar .race-lore-copy p{font-size:.52rem;line-height:1.08;margin:1px 0}
+ .race-bottom-bar .race-base-vitals{min-height:0;padding:2px;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .race-bottom-bar .race-base-vital{padding:2px 1px;gap:1px}
+ .race-bottom-bar .race-base-vital span{font-size:clamp(.44rem,1.1vh,.55rem)}
+ .race-bottom-bar .race-base-vital b{font-size:clamp(.6rem,1.6vh,.78rem)}
+ .race-confirm{min-height:0;padding:3px 5px;gap:2px}
+ .race-confirm .muted{font-size:.48rem;line-height:1.05}
+ .race-confirm #toStats{min-height:34px;padding:4px;font-size:clamp(.62rem,1.7vh,.8rem);border-radius:7px}
+}
+@media(orientation:landscape) and (max-height:390px) and (max-width:1100px){
+ #create{padding:2px 5px}
+ #create .creator-header{flex-basis:27px;min-height:27px}
+ .race-bottom-bar{flex-basis:52px;min-height:52px}
+ #raceStep .race-select-layout{grid-template-columns:minmax(170px,24%) minmax(0,1fr) minmax(170px,24%)}
+ #raceStep .race-card{grid-template-columns:20px 30px minmax(0,1fr)}
+ #raceStep .race-card:before{width:17px;height:17px}
+ #raceStep .race-card img{width:28px}
+ #raceStep .race-stat-controls button{width:17px;height:19px}
+}
+
 </style></head>
 <body><main>
 <section class="panel" id="create">
