@@ -117,7 +117,7 @@ async function sendToMaster(rawAction){
     choices(state.aiEscolhas);save(true);
   }catch(err){
     const waiting=$opt("masterWaiting");if(waiting)waiting.remove();
-    addChat("system",err.message==="limite"?"O mestre está ocupado, tente de novo em alguns segundos.":"Não consegui falar com o Mestre agora. Verifique a conexão e tente novamente.");
+    const detail=String(err?.message||"erro desconhecido");const message=detail==="limite"?"O mestre está ocupado, tente de novo em alguns segundos.":detail==="formato"?"O Mestre respondeu, mas enviou um formato inesperado.":("Falha ao falar com o Mestre: "+detail);addChat("system",message);
     setMasterBusy(false);state.aiBusy=false;return;
   }
   setMasterBusy(false);state.aiBusy=false;save(true);
