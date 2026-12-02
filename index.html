@@ -443,8 +443,13 @@ function blip(f){
 const body = document.body;
 const view = () => body.dataset.view;
 const setView = v => { body.dataset.view = v; };
-const hasSave = () => { try { return !!localStorage.getItem(GAME.saveKey); } catch(e){ return false; } };
-$('#btnLoad').disabled = !hasSave();
+const hasCampaignSave = () => {
+  try {
+    return !!localStorage.getItem('lithernia_character_v1') &&
+           !!localStorage.getItem('lithernia_world_v1');
+  } catch(e) { return false; }
+};
+$('#btnLoad').disabled = false;
 
 function requestLandscape(){
   try {
@@ -491,15 +496,11 @@ function startGame(realm){
   });
 }
 function loadGame(){
-  let save = null;
-  try { save = JSON.parse(localStorage.getItem(GAME.saveKey) || 'null'); } catch(e){}
-  if(!save || !save.realmId) {
-    openPanel('Nenhum jogo salvo', '<p>Você ainda não tem uma jornada salva neste aparelho.</p>');
+  if(!hasCampaignSave()) {
+    openPanel('Nenhum jogo salvo', '<p>Nenhum jogo salvo.</p>');
     return;
   }
-  transition('O mundo lembra de você...', () => {
-    location.href = 'game.html?reino=' + encodeURIComponent(save.realmId);
-  });
+  location.href = 'world.html';
 }
 function quitGame(){
   try { window.close(); } catch(e){}
@@ -544,7 +545,21 @@ document.querySelectorAll('#menu .btn').forEach(b => {
   b.addEventListener('click', () => {
     blip(440);
     const a = b.dataset.action;
-    if(a === 'play') setView('realms');
+    if(a === 'play') {
+      if(hasCampaignSave()) {
+        const confirmed = window.confirm('Criar um novo personagem? Isso apagará o progresso da campanha salva.');
+        if(!confirmed) return;
+        try {
+          localStorage.removeItem('lithernia_character_v1');
+          localStorage.removeItem('lithernia_world_v1');
+          localStorage.removeItem(GAME.saveKey);
+        } catch(e) {
+          openPanel('Não foi possível iniciar', '<p>Não foi possível apagar o progresso salvo. Verifique o armazenamento do navegador e tente novamente.</p>');
+          return;
+        }
+      }
+      setView('realms');
+    }
     else if(a === 'load') loadGame();
     else if(a === 'options') showOptions();
     else if(a === 'credits') openPanel('Créditos', `<p>${GAME.credits}</p>`);
