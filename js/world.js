@@ -94,7 +94,7 @@ async function sendToMaster(rawAction){
     const response=await fetch(MESTRE_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
     let data={};try{data=await response.json()}catch(_){}
     if(data?.erro==="limite"||response.status===429)throw new Error("limite");
-    if(!response.ok)throw new Error(data?.mensagem||"http");
+    if(!response.ok)throw new Error("HTTP "+response.status+(data?.mensagem?": "+data.mensagem:""));
     if(!data||typeof data.narracao!=="string"||!Array.isArray(data.escolhas))throw new Error("formato");
     const waiting=$opt("masterWaiting");if(waiting)waiting.remove();
     addChat("narrator",data.narracao);
