@@ -238,69 +238,61 @@ button.primary:not(:disabled):active{transform:scale(.98)}
 @keyframes idle-magic{0%{transform:translateY(0) scale(1);filter:brightness(1)}35%{transform:translateY(-7px) scale(1.015);filter:brightness(1.12)}70%{transform:translateY(-3px) scale(1.008);filter:brightness(1.04)}100%{transform:translateY(0) scale(1);filter:brightness(1)}}
 @media(prefers-reduced-motion:reduce){.status-portrait img{animation:none!important;transform:none!important}}
 
-/* LITHERNIA — personagem humano em destaque na seleção de raças */
-.race-card[data-race="human"]{
-  grid-column:span 2;
-  min-height:clamp(260px,42vh,460px);
-  border-color:rgba(240,207,123,.72);
-  box-shadow:0 16px 42px #000b, inset 0 0 35px rgba(233,196,106,.08);
-  background:radial-gradient(ellipse at 50% 35%,#354353,#080e18 72%);
-}
-.race-card[data-race="human"]:before{
-  content:"LINHAGEM RECOMENDADA · VERSATILIDADE";
-  position:absolute;z-index:2;top:13px;left:13px;
-  padding:7px 10px;border:1px solid rgba(233,196,106,.55);
-  background:rgba(5,9,16,.72);color:#f0d184;
-  font: .62rem Georgia,serif;letter-spacing:.13em;
-}
-.race-card[data-race="human"] img{
-  object-fit:contain;object-position:center bottom;
-  padding:8px 8px 0;
-  filter:saturate(.9) contrast(1.08) drop-shadow(0 12px 20px #000b);
-}
-.race-card[data-race="human"]:after{
-  inset:48% 0 0;
-  background:linear-gradient(transparent,rgba(3,7,13,.98));
-}
-.race-card[data-race="human"] .race-copy{padding:18px 14px 16px}
-.race-card[data-race="human"] strong{font-size:clamp(1.05rem,1.55vw,1.35rem)}
-.race-card[data-race="human"] small{font-size:clamp(.78rem,1vw,.92rem)}
-.race-detail[data-race="human"]{
-  grid-template-columns:minmax(220px,32%) 1fr;
-  background:linear-gradient(110deg,rgba(5,10,18,.94),rgba(22,31,43,.78));
-  border-color:rgba(240,207,123,.58);
-  box-shadow:0 18px 48px #000a,inset 0 0 30px rgba(233,196,106,.06);
-}
-.race-detail[data-race="human"] img{
-  max-height:310px;aspect-ratio:3/4;object-fit:contain;
-  object-position:center bottom;background:radial-gradient(ellipse at 50% 35%,#354353,#080e18 75%);
-  box-shadow:0 10px 28px #000b;
-}
-@media(max-width:900px){
- .race-card[data-race="human"]{min-height:clamp(230px,36vh,340px)}
-}
-@media(max-width:600px){
- .race-card[data-race="human"]{grid-column:span 2;min-height:clamp(250px,39vh,330px)}
- .race-card[data-race="human"] img{padding:4px 12px 0}
- .race-detail[data-race="human"]{grid-template-columns:115px 1fr}
- .race-detail[data-race="human"] img{max-height:190px}
-}
-@media(max-width:390px){
- .race-card[data-race="human"]{min-height:245px}
- .race-detail[data-race="human"]{grid-template-columns:96px 1fr}
-}
-@media(orientation:landscape) and (max-height:600px){
- .race-card[data-race="human"]{min-height:clamp(150px,48vh,230px)}
- .race-detail[data-race="human"]{grid-template-columns:150px 1fr}
- .race-detail[data-race="human"] img{max-height:155px}
-}
-
+/* Seleção de raça em três colunas: raças / personagem / atributos base */
+.race-select-layout{display:grid;grid-template-columns:minmax(150px,.78fr) minmax(260px,1.55fr) minmax(165px,.82fr);gap:clamp(8px,1.2vw,16px);align-items:stretch;margin:16px 0}
+.race-side{min-width:0;padding:10px;background:rgba(5,10,18,.76);border:1px solid rgba(233,196,106,.25);box-shadow:0 12px 32px #0007}
+.race-side-title{font-size:.68rem;letter-spacing:.14em;color:var(--gold);border-bottom:1px solid var(--line);padding:4px 0 9px;margin-bottom:9px}
+.race-grid{display:grid;grid-template-columns:1fr;gap:7px;margin:0}
+.race-card{min-height:0;height:clamp(66px,9vh,92px);display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px;padding:5px;text-align:left;border:1px solid #ffffff20;background:linear-gradient(110deg,#172231,#0b121d)}
+.race-card:after{display:none}
+.race-card img{position:relative;inset:auto;width:100%;height:100%;min-height:54px;aspect-ratio:1/1;object-fit:cover;object-position:center 25%;padding:0!important;filter:saturate(.85) contrast(1.05)}
+.race-card .race-copy{position:relative;inset:auto;padding:3px;text-align:left}
+.race-card strong{font-size:.8rem;letter-spacing:.06em;margin:0 0 3px}
+.race-card small{font-size:.68rem;line-height:1.2;min-height:0}
+.race-card .tag{font-size:.52rem;margin-top:4px;letter-spacing:.05em}
+.race-card.selected{transform:none;border:1px solid #f0cf7b;box-shadow:inset 3px 0 #f0cf7b,0 0 16px #e9c46a28}
+.race-card.selected img{transform:none}
+.race-hero{position:relative;min-width:0;min-height:clamp(430px,62vh,680px);overflow:hidden;border:1px solid rgba(233,196,106,.42);background:radial-gradient(ellipse at 50% 30%,#3b4b5c,#101722 55%,#050a12 100%);box-shadow:0 18px 48px #000a}
+.race-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;padding:8px 8px 0;filter:drop-shadow(0 16px 24px #000c);animation:raceHeroIdle 5.2s ease-in-out infinite}
+.race-hero-shade{position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(3,7,13,.97) 88%);pointer-events:none}
+.race-hero-caption{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:clamp(14px,2vw,24px)}
+.race-hero-kicker{font-size:.65rem;letter-spacing:.18em;color:#e9c46a}
+.race-hero-caption h3{font-size:clamp(1.25rem,2vw,1.8rem);color:#f2d58f;margin:6px 0}
+.race-hero-caption>div:nth-child(3){font:italic 1rem Georgia;color:#e8dfce}
+.race-hero-caption p{font: .88rem/1.5 Georgia;color:#e2dacb;margin:8px 0}
+.race-hero-caption .race-bonuses{gap:5px}
+.race-hero-caption .race-bonuses span{font-size:.65rem;padding:4px 7px}
+.race-hero-passive{border-top:1px solid #e9c46a55;padding-top:7px}
+.race-base-note{font: .75rem/1.4 Georgia;color:#c9c3b4;margin:0 0 12px}
+.race-base-stats{display:grid;gap:8px}
+.race-base-stat{padding:7px 8px;background:#ffffff09;border:1px solid #ffffff18}
+.race-base-stat-top{display:flex;justify-content:space-between;gap:5px;align-items:center;font-size:.74rem}
+.race-base-stat-top b{color:#f3e7ca}
+.race-base-stat-top strong{color:#f0d184;font-size:.88rem}
+.race-base-track{height:5px;background:#ffffff20;border-radius:10px;overflow:hidden;margin-top:6px}
+.race-base-fill{height:100%;background:linear-gradient(90deg,#98713a,#e9c46a);border-radius:10px}
+.race-base-vitals{display:grid;gap:6px;margin-top:10px}
+.race-base-vital{display:flex;justify-content:space-between;gap:5px;padding:7px 8px;background:#0a101a;border:1px solid rgba(233,196,106,.25);font-size:.7rem}
+.race-base-vital b{color:#f0d184}
+@keyframes raceHeroIdle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.008)}}
+@media(max-width:900px){.race-select-layout{grid-template-columns:minmax(125px,.72fr) minmax(220px,1.35fr) minmax(140px,.78fr);gap:7px}.race-side{padding:7px}.race-card{grid-template-columns:48px minmax(0,1fr);height:68px}.race-card strong{font-size:.72rem}.race-card small{font-size:.62rem}.race-card .tag{font-size:.48rem}.race-hero{min-height:clamp(360px,58vh,540px)}.race-base-stat{padding:6px}.race-base-stat-top{font-size:.68rem}}
+@media(max-width:620px){.race-select-layout{grid-template-columns:minmax(105px,.72fr) minmax(0,1.3fr) minmax(112px,.76fr);gap:5px}.race-side{padding:5px}.race-side-title{font-size:.58rem;letter-spacing:.08em}.race-card{grid-template-columns:1fr;height:74px;padding:3px;gap:2px}.race-card img{display:none}.race-card .race-copy{padding:4px}.race-card strong{font-size:.68rem}.race-card small{font-size:.58rem}.race-card .tag{font-size:.43rem}.race-hero{min-height:clamp(330px,58vh,470px)}.race-hero>img{padding:4px 0 0}.race-hero-caption{padding:9px}.race-hero-caption h3{font-size:1.1rem}.race-hero-caption>div:nth-child(3){font-size:.8rem}.race-hero-caption p{font-size:.72rem;line-height:1.35}.race-hero-caption .race-bonuses span{font-size:.55rem;padding:3px 5px}.race-base-note{font-size:.64rem}.race-base-stats{gap:5px}.race-base-stat{padding:5px}.race-base-stat-top{font-size:.61rem}.race-base-stat-top strong{font-size:.72rem}.race-base-track{height:4px;margin-top:4px}.race-base-vitals{gap:4px;margin-top:7px}.race-base-vital{font-size:.6rem;padding:5px}}
+@media(max-width:390px){.race-select-layout{grid-template-columns:92px minmax(0,1fr) 100px;gap:4px}.race-side{padding:4px}.race-card{height:68px}.race-card strong{font-size:.62rem}.race-card small{font-size:.53rem}.race-card .tag{font-size:.4rem}.race-hero{min-height:320px}.race-base-stat-top{font-size:.56rem}.race-base-vital{font-size:.55rem;padding:4px}}
+@media(orientation:landscape) and (max-height:600px){.race-select-layout{grid-template-columns:minmax(145px,.72fr) minmax(240px,1.5fr) minmax(155px,.78fr);gap:8px;margin:8px 0}.race-side{padding:7px}.race-card{grid-template-columns:48px minmax(0,1fr);height:clamp(48px,12vh,66px)}.race-card img{display:block}.race-hero{min-height:clamp(280px,72vh,430px)}.race-hero-caption{padding:10px 14px}.race-hero-caption p{font-size:.75rem;margin:5px 0}.race-base-stats{gap:5px}.race-base-stat{padding:5px 7px}.race-base-vitals{gap:4px;margin-top:6px}.race-base-vital{padding:5px 7px}}
+@media(min-width:1000px){.race-select-layout{grid-template-columns:minmax(190px,.72fr) minmax(380px,1.55fr) minmax(210px,.78fr)}}
 </style></head>
 <body><main>
 <section class="panel" id="create">
 <div class="creator-header"><h2>Criação do personagem</h2><div class="top"><div><div class="sub">O véu da eternidade</div><h1 id="realmTitle">Lithernia</h1></div><button id="menuBtn">Voltar ao título</button></div></div>
 <p class="race-intro">Toda jornada começa com uma origem. Escolha uma raça para definir seus talentos naturais, suas forças e suas limitações. Nenhuma escolha bloqueia caminhos de classe ou estilo de jogo.</p>
-<div id="raceStep"><div class="race-grid" id="raceGrid" aria-label="Escolha uma raça"></div><div class="race-detail" id="raceDetail" aria-live="polite"></div><p class="muted" id="creationHint">Escolha uma raça para continuar. Seus atributos iniciais serão ajustados pela origem escolhida.</p><button class="primary" id="toStats" disabled>Continuar para atributos →</button></div>
+<div id="raceStep">
+<div class="race-select-layout">
+ <section class="race-side race-side-left"><div class="race-side-title">ESCOLHA SUA RAÇA</div><div class="race-grid" id="raceGrid" aria-label="Escolha uma raça"></div></section>
+ <section class="race-hero" aria-live="polite"><img id="raceHeroPortrait" alt="Personagem da raça selecionada"><div class="race-hero-shade"></div><div class="race-hero-caption"><div class="race-hero-kicker">LINHAGEM SELECIONADA</div><h3 id="raceHeroName">Humano</h3><div id="raceHeroTitle">Versatilidade e adaptação</div><p id="raceHeroDesc"></p><div class="race-bonuses" id="raceHeroBonuses"></div><p class="race-hero-passive" id="raceHeroPassive"></p></div></section>
+ <section class="race-side race-side-right"><div class="race-side-title">STATUS INICIAIS</div><p class="race-base-note">Atributos base da raça · não editáveis</p><div id="raceBaseStats" class="race-base-stats"></div><div class="race-base-vitals" id="raceBaseVitals"></div></section>
+</div>
+<p class="muted" id="creationHint">Escolha uma raça para visualizar seu personagem e seus atributos iniciais.</p><button class="primary" id="toStats" disabled>Continuar para atributos →</button>
+</div>
 <div id="statusStep" class="hidden"><div class="status-head"><div><h2>Ficha do aventureiro</h2><p class="muted" id="statusRaceNote"></p></div><div class="points-left"><b id="pointsLeft">12</b><span>pontos livres</span></div></div><p class="race-intro">Distribua seus pontos e observe as barras mudarem. Os bônus naturais da raça já estão incluídos.</p><div class="status-layout"><section class="status-column status-left"><div class="status-group-title">ATRIBUTOS E STATUS</div><div class="attribute-list" id="attributeList"></div><div class="derived-panel"><h3>Recursos vitais</h3><div class="derived-grid" id="derivedGrid"></div></div></section><aside class="status-portrait"><img id="statusPortrait" alt="Personagem escolhido"><div class="portrait-caption"><strong id="statusCharacterRace">Raça escolhida</strong><span id="statusCharacterTitle">Nível 1 · Aventureiro</span><p id="statusPassive"></p></div></aside><section class="status-column status-graph"><div class="status-group-title">PERFIL DO AVENTUREIRO</div><div class="radar-wrap"><svg id="attributeRadar" viewBox="0 0 320 300" role="img" aria-label="Gráfico radar com cinco dimensões do personagem"></svg></div><div class="radar-legend"><span><i class="legend-base"></i>Base geral</span><span><i class="legend-build"></i>Sua build</span></div><p class="radar-note">Estimativa inicial baseada nos atributos e bônus raciais.</p></section></div><label class="creator-label" for="heroName">Nome do aventureiro</label><input id="heroName" maxlength="24" value="Aventureiro" autocomplete="nickname" placeholder="Como será chamado?"><p class="muted" id="statusHint">Distribua todos os pontos para confirmar seu personagem.</p><button id="backRace">← Voltar às raças</button><button class="primary" id="begin" disabled>Confirmar personagem e iniciar</button></div>
 </section>
 <section class="panel hidden" id="hud"><div class="top"><div><h2 id="heroLabel">Aventureiro</h2><div class="muted" id="realmLabel"></div></div><div>Nível <b id="level">1</b></div></div>
@@ -358,13 +350,25 @@ fae:'https://images.stockcake.com/public/3/b/c/3bcb045e-380d-4dd0-bd8a-3fd0d6983
 function portrait(r){return raceArt[r.id]||'';}
 function chooseRace(r){
 selectedRace=r;document.querySelectorAll('.race-card').forEach(b=>b.classList.toggle('selected',b.dataset.race===r.id));
-const detail=$('#raceDetail');detail.dataset.race=r.id;detail.innerHTML='<img alt="Arte de fantasia: '+r.name+'" referrerpolicy="no-referrer" src="'+portrait(r)+'"><div><div class="status-group-title">LINHAGEM SELECIONADA</div><h3>'+r.name+' — '+r.title+'</h3><p>'+r.desc+'</p><p><b>Talento racial:</b> '+r.passive+'</p><div class="race-bonuses">'+r.bonuses.map(x=>'<span>'+x+'</span>').join('')+'</div></div>';
-$('#creationHint').textContent='Raça selecionada: '+r.name+'. Você poderá desenvolver qualquer estilo de combate ou profissão.';
+$('#raceHeroPortrait').src=portrait(r);$('#raceHeroPortrait').alt='Personagem '+r.name+' em corpo inteiro';
+$('#raceHeroName').textContent=r.name;$('#raceHeroTitle').textContent=r.title;$('#raceHeroDesc').textContent=r.desc;
+$('#raceHeroBonuses').innerHTML=r.bonuses.map(x=>'<span>'+x+'</span>').join('');
+$('#raceHeroPassive').textContent='Talento racial: '+r.passive;
+renderRaceBaseStats(r);
+$('#creationHint').textContent='Raça selecionada: '+r.name+'. Os atributos à direita mostram somente os valores iniciais, sem distribuição de pontos.';
 $('#toStats').disabled=false;
 }
 races.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='race-card';b.dataset.race=r.id;b.innerHTML='<img alt="Arte de '+r.name+'" loading="eager" referrerpolicy="no-referrer" src="'+portrait(r)+'"><div class="race-copy"><strong>'+r.name+'</strong><small>'+r.title+'</small><span class="tag">✦ Escolher linhagem ✦</span></div>';b.onclick=()=>chooseRace(r);$('#raceGrid').append(b);});
 const ATTRS=[{id:'strength',name:'Força',desc:'Dano físico, armas pesadas e capacidade de carga.'},{id:'agility',name:'Agilidade',desc:'Precisão, esquiva, velocidade e iniciativa.'},{id:'vitality',name:'Vitalidade',desc:'Saúde, resistência a ferimentos, venenos e esforço.'},{id:'intelligence',name:'Inteligência',desc:'Conhecimento, técnicas complexas e poder arcano.'},{id:'wisdom',name:'Sabedoria',desc:'Percepção, concentração, controle de mana e resistência mental.'},{id:'luck',name:'Sorte',desc:'Acertos críticos, achados raros e eventos favoráveis.'}];
 const baseAttributes={strength:5,agility:5,vitality:5,intelligence:5,wisdom:5,luck:5},allocated={strength:0,agility:0,vitality:0,intelligence:0,wisdom:0,luck:0};let pointsRemaining=12;
+function renderRaceBaseStats(r){
+ const names={strength:'Força',agility:'Agilidade',vitality:'Vitalidade',intelligence:'Inteligência',wisdom:'Sabedoria',luck:'Sorte'};
+ $('#raceBaseStats').innerHTML=Object.keys(names).map(k=>{const v=baseAttributes[k]+(r.stats[k]||0),pct=Math.max(0,Math.min(100,v/15*100));return '<div class="race-base-stat"><div class="race-base-stat-top"><b>'+names[k]+'</b><strong>'+v+'</strong></div><div class="race-base-track"><div class="race-base-fill" style="width:'+pct+'%"></div></div></div>';}).join('');
+ const hp=30+(baseAttributes.vitality+(r.stats.vitality||0))*5;
+ const mp=20+(baseAttributes.intelligence+(r.stats.intelligence||0)+baseAttributes.wisdom+(r.stats.wisdom||0))*3;
+ const stamina=20+(baseAttributes.strength+(r.stats.strength||0)+baseAttributes.agility+(r.stats.agility||0))*2;
+ $('#raceBaseVitals').innerHTML='<div class="race-base-vital"><span>PV máximo</span><b>'+hp+'</b></div><div class="race-base-vital"><span>Mana máxima</span><b>'+mp+'</b></div><div class="race-base-vital"><span>Vigor máximo</span><b>'+stamina+'</b></div>';
+}
 function effective(k){return baseAttributes[k]+(selectedRace.stats[k]||0)+allocated[k];}
 function renderRadar(){
 const values=[
