@@ -196,11 +196,25 @@ button.primary:not(:disabled):active{transform:scale(.98)}
  .race-grid{max-width:1500px;margin-left:auto;margin-right:auto}
 }
 
+
+/* Cabeçalho da criação: título à esquerda, reino e retorno à direita */
+.creator-header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:12px}
+.creator-header>h2{margin:0;flex:1}
+.creator-header>.top{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin:0;padding:0;flex:0 1 auto}
+.creator-header .top h1{font-size:clamp(1.05rem,2.2vw,1.7rem);margin:2px 0}
+.creator-header .top .sub{font-size:.68rem}
+.creator-header #menuBtn{white-space:nowrap}
+@media(max-width:620px){
+ .creator-header{align-items:flex-start;gap:8px}
+ .creator-header>.top{gap:7px;flex-wrap:wrap}
+ .creator-header>h2{font-size:1.05rem}
+ .creator-header #menuBtn{font-size:.72rem;padding:8px}
+}
+
 </style></head>
 <body><main>
-<div class="top"><div><div class="sub">O véu da eternidade</div><h1 id="realmTitle">Lithernia</h1></div><button id="menuBtn">Voltar ao título</button></div>
 <section class="panel" id="create">
-<h2>Criação do personagem</h2>
+<div class="creator-header"><h2>Criação do personagem</h2><div class="top"><div><div class="sub">O véu da eternidade</div><h1 id="realmTitle">Lithernia</h1></div><button id="menuBtn">Voltar ao título</button></div></div>
 <p class="race-intro">Toda jornada começa com uma origem. Escolha uma raça para definir seus talentos naturais, suas forças e suas limitações. Nenhuma escolha bloqueia caminhos de classe ou estilo de jogo.</p>
 <div id="raceStep"><div class="race-grid" id="raceGrid" aria-label="Escolha uma raça"></div><div class="race-detail" id="raceDetail" aria-live="polite"></div><p class="muted" id="creationHint">Escolha uma raça para continuar. Seus atributos iniciais serão ajustados pela origem escolhida.</p><button class="primary" id="toStats" disabled>Continuar para atributos →</button></div>
 <div id="statusStep" class="hidden"><div class="status-head"><div><h2>Ficha do aventureiro</h2><p class="muted" id="statusRaceNote"></p></div><div class="points-left"><b id="pointsLeft">12</b><span>pontos livres</span></div></div><p class="race-intro">Distribua seus pontos e observe as barras mudarem. Os bônus naturais da raça já estão incluídos.</p><div class="status-layout"><section class="status-column status-left"><div class="status-group-title">ATRIBUTOS E STATUS</div><div class="attribute-list" id="attributeList"></div><div class="derived-panel"><h3>Recursos vitais</h3><div class="derived-grid" id="derivedGrid"></div></div></section><aside class="status-portrait"><img id="statusPortrait" alt="Personagem escolhido"><div class="portrait-caption"><strong id="statusCharacterRace">Raça escolhida</strong><span id="statusCharacterTitle">Nível 1 · Aventureiro</span><p id="statusPassive"></p></div></aside><section class="status-column status-graph"><div class="status-group-title">PERFIL DO AVENTUREIRO</div><div class="radar-wrap"><svg id="attributeRadar" viewBox="0 0 320 300" role="img" aria-label="Gráfico radar com cinco dimensões do personagem"></svg></div><div class="radar-legend"><span><i class="legend-base"></i>Base geral</span><span><i class="legend-build"></i>Sua build</span></div><p class="radar-note">Estimativa inicial baseada nos atributos e bônus raciais.</p></section></div><label class="creator-label" for="heroName">Nome do aventureiro</label><input id="heroName" maxlength="24" value="Aventureiro" autocomplete="nickname" placeholder="Como será chamado?"><p class="muted" id="statusHint">Distribua todos os pontos para confirmar seu personagem.</p><button id="backRace">← Voltar às raças</button><button class="primary" id="begin" disabled>Confirmar personagem e iniciar</button></div>
