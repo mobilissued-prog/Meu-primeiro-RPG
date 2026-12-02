@@ -1,4 +1,5 @@
-/* v26: atlas expandido e enquadramento preenchendo a tela. */\n/* v8: completa as respostas das opções de exploração. */
+/* v26: atlas expandido e enquadramento preenchendo a tela. */
+/* v8: completa as respostas das opções de exploração. */
 /* v15: atlas-múndi interativo em pergaminho. */
 const $=(id)=>{const el=document.getElementById(id);if(!el)throw new Error("Elemento não encontrado: #"+id);return el;}, $opt=(id)=>document.getElementById(id), KEY="lithernia_world_v1", CHAR_KEY="lithernia_character_v1";
 const PERIODOS=["amanhecer","manha","tarde","entardecer","noite"], PERIOD_LABEL={amanhecer:"🌅 Amanhecer",manha:"☀️ Manhã",tarde:"🌤️ Tarde",entardecer:"🌇 Entardecer",noite:"🌙 Noite"}, ICON={ferraria:"⚒",guilda:"📜",taverna:"🍺",corte:"♛",mercado:"⚖",floresta:"🌲"};
