@@ -200,3 +200,10 @@
 .world-map-art .lith-map-canvas{flex:none;width:1000px;height:706px;min-width:1000px;min-height:706px;transform-origin:top left}
 .world-map:not(.map-info-hidden) .world-map-body{grid-template-columns:minmax(0,1fr) min(28vw,220px)!important}
 @media(max-width:560px){.world-map:not(.map-info-hidden) .world-map-body{grid-template-columns:minmax(0,1fr) min(32vw,155px)!important}}
+
+/* v27 — floresta sem brasas e controles sempre acessíveis */
+.scene-art[data-type="floresta"] .embers{display:none!important;visibility:hidden!important;opacity:0!important}
+.scene-art[data-type="floresta"] .scene-overlay,.scene-art[data-type="floresta"] .scene-placeholder,.scene-art[data-type="floresta"] .scene-image{pointer-events:none!important}
+.scene-art .embers,.scene-art .scene-overlay,.scene-art:before{pointer-events:none!important}
+#openMap,#sendAction,.choice-footer,.choices{position:relative;z-index:6;pointer-events:auto}
+#openMap{touch-action:manipulation;cursor:pointer}
