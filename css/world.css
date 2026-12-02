@@ -47,3 +47,5 @@
 .choice-footer{max-height:28dvh;overflow:hidden}
 .choices{max-width:100%}
 @media(max-height:430px) and (orientation:landscape){.free-input{margin-top:3px}.free-input input{height:28px}.free-input button{min-width:55px}.choice-footer{max-height:31dvh}}
+
+/* v6 — seleção de classe na criação do personagem */
