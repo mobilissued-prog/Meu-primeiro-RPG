@@ -26,9 +26,11 @@ export default {async fetch(request,env){
   if(upstream.ok)break;
   const status=upstream.status;
   const msg=body?.error?.message||"A Gemini recusou a solicitação sem explicar o motivo.";
-  if(status===429)return json({erro:"limite",statusGemini:429,codigoGemini:body?.error?.status||"RESOURCE_EXHAUSTED",mensagem:msg},429);
-  if(![500,502,503,504].includes(status))return json({erro:"gemini",statusGemini:status,codigoGemini:body?.error?.status||"sem código",mensagem:msg,modelo,detalhes:JSON.stringify(body?.error?.details||[]).slice(0,1200)},502);
-  ultimoErro="HTTP "+status+" em "+modelo+": "+msg;
+  if(status===429||status===404||[500,502,503,504].includes(status)){
+   ultimoErro="HTTP "+status+" em "+modelo+": "+msg;
+   continue;
+  }
+  return json({erro:"gemini",statusGemini:status,codigoGemini:body?.error?.status||"sem código",mensagem:msg,modelo,detalhes:JSON.stringify(body?.error?.details||[]).slice(0,1200)},502);
  }
  if(!upstream?.ok){
   return json({erro:"gemini_indisponivel",statusGemini:upstream?.status||502,mensagem:"Os modelos do Mestre estão temporariamente sobrecarregados. O sistema tentou automaticamente mais de um modelo. Tente novamente em instantes.",detalhe:ultimoErro,modelosTentados:modelos},502);
