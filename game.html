@@ -104,6 +104,98 @@ input{width:100%;padding:12px;background:#0a101a;color:white;border:1px solid va
 }
 
 @media (min-width:700px){.status-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr) minmax(0,1fr)!important;gap:12px!important}.status-left,.status-graph{grid-column:auto!important;grid-row:auto!important}.status-portrait{grid-column:auto!important;grid-row:auto!important}}
+
+/* LITHERNIA — camada de imersão para a criação de personagem */
+html,body{width:100%;height:100%;min-height:100%;padding:0!important;margin:0;overflow-x:hidden}
+body{min-height:100svh;background:#030711;color:#f4ead1}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:
+radial-gradient(ellipse at 18% 22%,rgba(54,91,105,.38),transparent 38%),
+radial-gradient(ellipse at 82% 18%,rgba(91,63,94,.25),transparent 34%),
+linear-gradient(180deg,rgba(3,8,17,.12),rgba(2,5,12,.72)),
+url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2400&q=85') center/cover no-repeat;
+filter:saturate(.82) brightness(.66);transform:scale(1.025)}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+linear-gradient(90deg,rgba(2,5,12,.7),transparent 22%,transparent 78%,rgba(2,5,12,.7)),
+linear-gradient(0deg,rgba(2,5,12,.82),transparent 38%,rgba(2,5,12,.25)),
+radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.42) 100%)}
+main{width:100%;max-width:none;min-height:100svh;margin:0;padding:clamp(14px,2.2vw,34px);display:flex;flex-direction:column;gap:14px}
+main>.top{flex:0 0 auto;padding:4px 8px;align-items:center}
+.top h1{font-size:clamp(1.5rem,3vw,2.4rem);text-shadow:0 3px 22px #000}
+.top .sub{letter-spacing:.28em;text-transform:uppercase;color:#e8d4a3;font-size:.78rem}
+#menuBtn{background:rgba(5,9,17,.48);backdrop-filter:blur(8px);border-color:rgba(233,196,106,.48)}
+.panel{background:linear-gradient(135deg,rgba(7,13,23,.72),rgba(7,10,19,.52));border:1px solid rgba(233,196,106,.28);backdrop-filter:blur(10px);box-shadow:0 22px 70px #0009,inset 0 1px #ffffff12;border-radius:3px}
+#create{position:relative;flex:1;margin:0;padding:clamp(16px,2.4vw,34px);overflow:visible}
+#create:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(233,196,106,.045),transparent 35%,rgba(93,135,158,.045));border-radius:inherit}
+#create>h2{font-size:clamp(1.15rem,2.3vw,1.8rem);letter-spacing:.24em;text-shadow:0 0 22px #e9c46a35}
+.race-intro{max-width:900px;color:#e2dac8;font-size:clamp(.95rem,1.2vw,1.08rem);text-shadow:0 2px 8px #000}
+.race-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.2vw,18px);margin:clamp(16px,2.4vh,28px) 0}
+.race-card{position:relative;min-height:clamp(220px,38vh,410px);border:1px solid rgba(231,207,151,.32);background:#080e18;box-shadow:0 12px 30px #0008;transition:transform .35s,border-color .35s,box-shadow .35s}
+.race-card:after{content:"";position:absolute;inset:35% 0 0;pointer-events:none;background:linear-gradient(transparent,rgba(3,7,13,.96))}
+.race-card img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center 25%;filter:saturate(.82) contrast(1.08);transition:transform .7s,filter .4s}
+.race-card .race-copy{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:16px 12px 14px;text-align:center}
+.race-card strong{font-size:clamp(.88rem,1.25vw,1.12rem);letter-spacing:.13em;text-shadow:0 2px 8px #000}
+.race-card small{min-height:0;font-size:clamp(.72rem,.9vw,.84rem);color:#e4ddcf}
+.race-card .tag{font-size:.62rem;letter-spacing:.12em;color:#e9c46a}
+.race-card.selected{border:2px solid #f0cf7b;transform:translateY(-5px);box-shadow:0 0 0 1px #e9c46a44,0 0 34px #e9c46a55,0 18px 35px #000b}
+.race-card.selected img{transform:scale(1.045);filter:saturate(1.08) contrast(1.1)}
+.race-detail{grid-template-columns:minmax(180px,25%) 1fr;gap:clamp(16px,2vw,28px);padding:clamp(12px,1.6vw,22px);margin:18px 0;background:linear-gradient(110deg,rgba(5,10,18,.88),rgba(14,22,32,.68));border:1px solid rgba(233,196,106,.38);box-shadow:0 14px 40px #0008}
+.race-detail img{width:100%;max-height:250px;aspect-ratio:4/5;object-fit:cover;object-position:center 22%;border:1px solid rgba(233,196,106,.5);box-shadow:0 8px 26px #0009}
+.race-detail h3{font-size:clamp(1.05rem,1.7vw,1.5rem);letter-spacing:.08em}
+.race-detail p{font-size:clamp(.9rem,1.1vw,1.05rem);color:#e4dccb;line-height:1.65}
+.race-bonuses span{background:rgba(233,196,106,.1);border-color:rgba(233,196,106,.42);color:#f3dfae}
+.creator-label{letter-spacing:.12em;text-transform:uppercase}
+button{transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+button.primary{background:linear-gradient(135deg,#72572a,#392b19);border-color:#f0d184;box-shadow:0 0 20px #e9c46a22}
+button.primary:not(:disabled):active{transform:scale(.98)}
+#toStats,#begin{padding:14px 24px;letter-spacing:.1em}
+#statusStep{animation:sceneEnter .65s ease both}
+#raceStep{animation:sceneEnter .65s ease both}
+@keyframes sceneEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.status-layout{gap:clamp(10px,1.4vw,20px)}
+.status-column{background:rgba(5,10,18,.68);border-color:rgba(233,196,106,.26)}
+.status-portrait{box-shadow:inset 0 0 55px #0008,0 14px 38px #0008}
+.status-graph{background:rgba(5,10,18,.76)}
+#hud,#scene,#savePanel{background:rgba(5,10,18,.78)}
+@media(max-width:900px){
+ main{padding:12px;gap:10px}
+ .race-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .race-card{min-height:clamp(190px,32vh,300px)}
+}
+@media(max-width:600px){
+ main{padding:8px;gap:8px}
+ main>.top{padding:2px 5px}
+ #create{padding:14px 11px}
+ .race-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .race-card{min-height:clamp(190px,31vh,270px)}
+ .race-card .race-copy{padding:10px 7px}
+ .race-detail{grid-template-columns:105px 1fr;gap:10px;padding:9px}
+ .race-detail img{max-height:180px}
+ .race-detail p{font-size:.86rem}
+}
+@media(max-width:390px){
+ .race-card{min-height:190px}
+ .race-card small{font-size:.72rem}
+ .race-detail{grid-template-columns:88px 1fr}
+}
+@media(orientation:landscape) and (max-height:600px){
+ main{padding:7px;gap:6px}
+ #create{padding:10px 14px}
+ .race-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:8px 0}
+ .race-card{min-height:clamp(150px,48vh,230px)}
+ .race-card .race-copy{padding:8px 5px}
+ .race-card strong{font-size:.78rem}
+ .race-card small{font-size:.65rem}
+ .race-card .tag{font-size:.55rem}
+ .race-detail{grid-template-columns:130px 1fr;margin:8px 0;padding:8px}
+ .race-detail img{max-height:150px}
+ .race-intro{font-size:.78rem;margin:5px 0}
+}
+@media(min-width:1000px){
+ main{padding:clamp(20px,2.5vw,42px)}
+ #create{padding:clamp(24px,3vw,46px)}
+ .race-grid{max-width:1500px;margin-left:auto;margin-right:auto}
+}
+
 </style></head>
 <body><main>
 <div class="top"><div><div class="sub">O véu da eternidade</div><h1 id="realmTitle">Lithernia</h1></div><button id="menuBtn">Voltar ao título</button></div>
@@ -168,11 +260,11 @@ fae:'https://images.stockcake.com/public/3/b/c/3bcb045e-380d-4dd0-bd8a-3fd0d6983
 function portrait(r){return raceArt[r.id]||'';}
 function chooseRace(r){
 selectedRace=r;document.querySelectorAll('.race-card').forEach(b=>b.classList.toggle('selected',b.dataset.race===r.id));
-const detail=$('#raceDetail');detail.innerHTML='<img alt="Arte de fantasia: '+r.name+'" referrerpolicy="no-referrer" src="'+portrait(r)+'"><div><h3>'+r.name+' — '+r.title+'</h3><p>'+r.desc+'</p><p><b>Talento racial:</b> '+r.passive+'</p><div class="race-bonuses">'+r.bonuses.map(x=>'<span>'+x+'</span>').join('')+'</div></div>';
+const detail=$('#raceDetail');detail.innerHTML='<img alt="Arte de fantasia: '+r.name+'" referrerpolicy="no-referrer" src="'+portrait(r)+'"><div><div class="status-group-title">LINHAGEM SELECIONADA</div><h3>'+r.name+' — '+r.title+'</h3><p>'+r.desc+'</p><p><b>Talento racial:</b> '+r.passive+'</p><div class="race-bonuses">'+r.bonuses.map(x=>'<span>'+x+'</span>').join('')+'</div></div>';
 $('#creationHint').textContent='Raça selecionada: '+r.name+'. Você poderá desenvolver qualquer estilo de combate ou profissão.';
 $('#toStats').disabled=false;
 }
-races.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='race-card';b.dataset.race=r.id;b.innerHTML='<img alt="Arte de '+r.name+'" loading="eager" referrerpolicy="no-referrer" src="'+portrait(r)+'"><div class="race-copy"><strong>'+r.name+'</strong><small>'+r.title+'</small><span class="tag">Ver detalhes e bônus</span></div>';b.onclick=()=>chooseRace(r);$('#raceGrid').append(b);});
+races.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='race-card';b.dataset.race=r.id;b.innerHTML='<img alt="Arte de '+r.name+'" loading="eager" referrerpolicy="no-referrer" src="'+portrait(r)+'"><div class="race-copy"><strong>'+r.name+'</strong><small>'+r.title+'</small><span class="tag">✦ Escolher linhagem ✦</span></div>';b.onclick=()=>chooseRace(r);$('#raceGrid').append(b);});
 const ATTRS=[{id:'strength',name:'Força',desc:'Dano físico, armas pesadas e capacidade de carga.'},{id:'agility',name:'Agilidade',desc:'Precisão, esquiva, velocidade e iniciativa.'},{id:'vitality',name:'Vitalidade',desc:'Saúde, resistência a ferimentos, venenos e esforço.'},{id:'intelligence',name:'Inteligência',desc:'Conhecimento, técnicas complexas e poder arcano.'},{id:'wisdom',name:'Sabedoria',desc:'Percepção, concentração, controle de mana e resistência mental.'},{id:'luck',name:'Sorte',desc:'Acertos críticos, achados raros e eventos favoráveis.'}];
 const baseAttributes={strength:5,agility:5,vitality:5,intelligence:5,wisdom:5,luck:5},allocated={strength:0,agility:0,vitality:0,intelligence:0,wisdom:0,luck:0};let pointsRemaining=12;
 function effective(k){return baseAttributes[k]+(selectedRace.stats[k]||0)+allocated[k];}
