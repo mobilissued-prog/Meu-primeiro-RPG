@@ -75,10 +75,12 @@ export class WorldScene extends Phaser.Scene {
     this.status.setText("Você acertou o slime! Dano: "+damage+".");
     this.tweens.add({targets:this.enemy,x:this.enemy.x+Phaser.Math.Between(-12,12),angle:Phaser.Math.Between(-5,5),duration:75,yoyo:true,repeat:2});
     const slash=this.add.graphics();slash.lineStyle(7,0xffe6a1,.95);slash.beginPath();slash.arc(this.enemy.x,this.enemy.y-15,38,Phaser.Math.DegToRad(205),Phaser.Math.DegToRad(320),false);slash.strokePath();this.tweens.add({targets:slash,alpha:0,scale:1.4,duration:220,onComplete:()=>slash.destroy()});
-    this.enemyLabel.setText("SLIME · "+this.enemyHp+" PV");
+    this.enemyLabel.setText("SLIME · "+this.enemyHp+" PV");\n    const enemyBar=document.getElementById("enemy-bar");if(enemyBar)enemyBar.style.width=(this.enemyHp/GAME_CONFIG.enemyMaxHp*100)+"%";\n    const enemyHp=document.getElementById("enemy-hp");if(enemyHp)enemyHp.textContent=this.enemyHp+" / "+GAME_CONFIG.enemyMaxHp+" PV";
     if(this.enemyHp<=0){this.xp+=15; if(this.xp>=this.xpNext){this.xp-=this.xpNext;this.level++;this.xpNext+=20;this.status.setText("Nível aumentado! Você alcançou o nível "+this.level+".");} this.enemy.setVisible(false);this.enemyLabel.setText("SLIME DERROTADO");this.status.setText("Vitória! Você derrotou o slime da clareira. Próximo passo: construir o sistema de combate.");}
     else {this.time.delayedCall(500,()=>{if(this.hp>0&&this.enemyHp>0){this.hp=Math.max(0,this.hp-3);this.updateHud();this.status.setText("O slime contra-atacou: 3 de dano.");if(this.hp<=0)this.status.setText("Você foi derrotado. Recarregue a página para reiniciar.");}});}
     this.updateHud();
+    const enemyBar=document.getElementById("enemy-bar");if(enemyBar)enemyBar.style.width="100%";
+    const enemyHp=document.getElementById("enemy-hp");if(enemyHp)enemyHp.textContent=this.enemyHp+" / "+GAME_CONFIG.enemyMaxHp+" PV";
   }
 
   updateHud(){
