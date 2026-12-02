@@ -59,6 +59,7 @@ const MAP_PLACES=[
 ];
 let selectedMapPlace=null;
 function getMapPlayerPosition(){const id=String(state?.localAtual||"");const spots={floresta_eldrador:{x:255,y:300},floresta_galvorn:{x:505,y:435},floresta_moridhul:{x:700,y:235},ferraria_galvorn:{x:555,y:405},guilda_galvorn:{x:520,y:370}};return spots[id]||({eldrador:{x:255,y:300},galvorn:{x:505,y:435},moridhul:{x:700,y:235}}[String(state?.personagem?.realmId||"eldrador").toLowerCase()]||{x:255,y:300})}
+window.__litherniaMapSvgOriginal=mapSvg;
 function mapSvg(){
  const pins=MAP_PLACES.map(p=>'<g class="map-place '+p.kind+'" data-map-place="'+p.id+'" tabindex="0" role="button" aria-label="'+esc(p.name)+'"><circle class="pin" cx="'+p.x+'" cy="'+p.y+'" r="'+(p.kind==="city"?13:9)+'"/><circle cx="'+p.x+'" cy="'+p.y+'" r="3" fill="#f3dfb2"/><text x="'+(p.x+17)+'" y="'+(p.y+5)+'">'+esc(p.name)+'</text></g>').join("");
  const pos=getMapPlayerPosition();const playerPin='<g pointer-events="none"><circle cx="'+pos.x+'" cy="'+pos.y+'" r="18" fill="#2879a5" opacity=".22"/><circle cx="'+pos.x+'" cy="'+pos.y+'" r="8" fill="#236d9b" stroke="#fff4c9" stroke-width="3"/><text x="'+(pos.x+15)+'" y="'+(pos.y-13)+'" font-family="Cinzel,Georgia" font-size="13" font-weight="bold" fill="#174d70" stroke="#f3e5c4" stroke-width="4" paint-order="stroke">VOCÊ</text></g>';
@@ -183,3 +184,47 @@ async function init(){try{await loadData();let saved=null;try{saved=JSON.parse(l
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>init(),{once:true});else init();
 
 /* v16 — versão sincronizada com a barra de ação reorganizada. */
+
+
+/* v17 — protótipo alternativo: mapa de Aethelia (não substitui Lithernia). */
+const AETHELIA_PLACES=[
+{id:"aethelgard",name:"Aethelgard City",kind:"city",x:475,y:285,region:"Eldrador",subtitle:"Capital de Eldrador",desc:"A grande capital do reino verde, erguida junto ao principal rio e às antigas estradas do norte.",terrain:"Planícies férteis e margens de rio"},
+{id:"stoneheart",name:"Citadel Stoneheart",kind:"fortress",x:610,y:145,region:"Eldrador",desc:"Uma cidadela de pedra que vigia os passos das montanhas setentrionais.",terrain:"Montanhas e penhascos"},
+{id:"oakhaven",name:"Oakhaven",kind:"village",x:330,y:245,region:"Eldrador",desc:"Vilarejo cercado por carvalhos, campos e pequenas propriedades rurais.",terrain:"Bosques e campos"},
+{id:"riverbend",name:"Riverbend",kind:"village",x:535,y:365,region:"Eldrador",desc:"Povoado construído na curva de um rio navegável.",terrain:"Margens de rio"},
+{id:"elderwood",name:"Elderwood",kind:"forest",x:235,y:175,region:"Eldrador",desc:"Floresta ancestral de árvores colossais e caminhos antigos.",terrain:"Floresta antiga"},
+{id:"whispering-woods",name:"Whispering Woods",kind:"forest",x:365,y:390,region:"Eldrador",desc:"Bosques silenciosos onde o vento parece carregar vozes distantes.",terrain:"Bosque fechado"},
+{id:"blackwood",name:"Blackwood",kind:"forest",x:150,y:315,region:"Eldrador",desc:"Mata escura e densa, evitada por viajantes durante a noite.",terrain:"Floresta sombria"},
+{id:"lagodas-lificas",name:"Lagodas Lificas",kind:"lake",x:690,y:350,region:"Eldrador",desc:"Lagos de águas profundas e margens cobertas por vegetação.",terrain:"Lagos e pântanos"},
+{id:"grimfang",name:"Mount Grimfang",kind:"mountain",x:730,y:155,region:"Eldrador",desc:"Pico rochoso de aparência ameaçadora, cercado por trilhas perigosas.",terrain:"Montanhas"},
+{id:"frozen-xylos",name:"The Frozen Xylos",kind:"mountain",x:455,y:85,region:"Eldrador",desc:"Extensão gelada de geleiras, neve e ventos cortantes.",terrain:"Tundra e gelo"},
+{id:"mire-despair",name:"Mire of Despair",kind:"swamp",x:810,y:410,region:"Eldrador",desc:"Pântano traiçoeiro de águas escuras e névoa persistente.",terrain:"Pântano"},
+{id:"wastes-xylos",name:"The Wastes of Xylos",kind:"ruin",x:290,y:90,region:"Eldrador",desc:"Terras áridas e desoladas na fronteira gelada de Xylos.",terrain:"Ermos frios"},
+{id:"port-varr",name:"Port Varr",kind:"city",x:500,y:535,region:"Galvorn",subtitle:"Grande porto mercante",desc:"Porto fortificado que recebe navios, caravanas e mercadores de terras distantes.",terrain:"Costa e docas"},
+{id:"merchants-bay",name:"Merchants' Bay",kind:"port",x:665,y:570,region:"Galvorn",desc:"Baía movimentada por embarcações comerciais e entrepostos.",terrain:"Baía costeira"},
+{id:"isle-serpents",name:"Isle of Serpents",kind:"island",x:835,y:535,region:"Galvorn",desc:"Ilha cercada por recifes e histórias de criaturas marinhas.",terrain:"Ilha e recifes"},
+{id:"serpents-tooth",name:"Serpent's Tooth",kind:"island",x:920,y:465,region:"Galvorn",desc:"Agulha rochosa que emerge do mar como um dente.",terrain:"Rocha costeira"},
+{id:"mar-jade",name:"Mar de Jade",kind:"sea",x:730,y:650,region:"Galvorn",desc:"Águas esverdeadas que banham as rotas comerciais do sul.",terrain:"Mar"},
+{id:"oceano-eterno",name:"Oceano Eterno",kind:"sea",x:150,y:590,region:"Galvorn",desc:"O vasto oceano que se estende além das rotas conhecidas.",terrain:"Oceano aberto"}
+];
+let aetheliaMapMode=false;
+function mapSvg(){
+ if(!aetheliaMapMode)return window.__litherniaMapSvgOriginal();
+ const pins=AETHELIA_PLACES.map(p=>'<g class="map-place '+p.kind+'" data-map-place="'+p.id+'" tabindex="0" role="button" aria-label="'+esc(p.name)+'"><circle class="pin" cx="'+p.x+'" cy="'+p.y+'" r="'+(p.kind==="city"?12:8)+'"/><circle cx="'+p.x+'" cy="'+p.y+'" r="2.5" fill="#f3dfb2"/><text x="'+(p.x+12)+'" y="'+(p.y+4)+'">'+esc(p.name)+'</text></g>').join("");
+ const pos=getMapPlayerPosition();
+ return '<svg viewBox="0 0 1000 700" role="img" aria-label="Mapa experimental de Aethelia" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="aethelGrain" width="31" height="31" patternUnits="userSpaceOnUse"><circle cx="4" cy="8" r="1" fill="#8d7048" opacity=".2"/><path d="M0 26L31 23" stroke="#98794e" opacity=".12"/></pattern><pattern id="aethelSea" width="65" height="32" patternUnits="userSpaceOnUse"><path d="M0 10q16 -7 32 0t33 0M-12 26q16 -7 32 0t33 0" fill="none" stroke="#648c88" opacity=".35"/></pattern></defs><rect width="1000" height="700" fill="#b9c9b4"/><rect width="1000" height="700" fill="url(#aethelSea)"/><rect width="1000" height="700" fill="url(#aethelGrain)"/><path class="map-land-shadow" d="M100 90L200 35 360 45 510 25 700 75 835 155 900 285 850 420 760 470 650 455 550 490 410 455 260 475 130 390 70 245Z"/><path class="map-land" d="M90 85L195 35 360 48 510 28 690 72 825 150 870 270 835 395 750 455 640 440 540 475 400 440 255 460 125 380 65 240Z"/><path class="map-land" d="M290 470Q390 435 500 465L650 455 760 490 820 560 780 635 660 660 520 640 420 675 330 625 270 545Z"/><path d="M145 260Q260 210 365 265T560 290T740 240" fill="none" stroke="#6b9b9b" stroke-width="13" opacity=".8"/><path d="M145 260Q260 210 365 265T560 290T740 240" fill="none" stroke="#e0e7c9" stroke-width="4"/><g fill="#f3f0dd" stroke="#9b9b8a" stroke-width="2"><path d="M420 75l22 -42 22 42-22 -13zM465 83l24 -48 24 48-24 -14zM510 75l20 -40 20 40-20 -12zM555 92l22 -43 22 43-22 -13z"/></g><g fill="#54744f"><path d="M160 180l13 -28 13 28-13 -8zM190 205l14 -31 14 31-14 -8zM220 175l13 -28 13 28-13 -8zM260 205l14 -30 14 30-14 -8zM315 330l14 -30 14 30-14 -8zM350 350l13 -28 13 28-13 -8zM390 370l14 -30 14 30-14 -8z"/></g><g fill="#6c6857" opacity=".85"><path d="M720 125l16 -33 16 33-16 -9zM760 145l18 -36 18 36-18 -10zM800 170l15 -31 15 31-15 -9z"/></g><text class="map-region-label" x="350" y="215">ELDRADOR</text><text class="map-region-label" x="500" y="515">GALVORN</text><text class="map-sea-label" x="75" y="630">OCEANO ETERNO</text><text class="map-sea-label" x="760" y="680">MAR DE JADE</text><g transform="translate(930 70)" stroke="#654b2c" fill="none" stroke-width="3"><path d="M0 45V0M-12 15L0 0 12 15M-12 30L0 15 12 30"/><text x="0" y="63" text-anchor="middle" fill="#654b2c" stroke="none" font-family="Georgia" font-size="16">N</text></g><g fill="#4d3a26" font-family="Georgia" font-size="12"><text x="500" y="690" text-anchor="middle">THE WORLD OF AETHELIA · ESCALA ILUSTRATIVA 100 KM</text><path d="M40 660h100m-100 -5v10m100 -10v10" stroke="#4d3a26" stroke-width="3"/></g><path class="map-route" id="mapRoutePreview" d="" style="display:none"/> <g pointer-events="none"><circle cx="'+pos.x+'" cy="'+pos.y+'" r="15" fill="#2879a5" opacity=".22"/><circle cx="'+pos.x+'" cy="'+pos.y+'" r="7" fill="#236d9b" stroke="#fff4c9" stroke-width="3"/><text x="'+(pos.x+12)+'" y="'+(pos.y-12)+'" font-size="12" font-weight="bold" fill="#174d70" stroke="#f3e5c4" stroke-width="4" paint-order="stroke">VOCÊ</text></g>'+pins+'</svg>';
+}
+function showMapPlace(id){
+ const p=AETHELIA_PLACES.find(x=>x.id===id)||MAP_PLACES.find(x=>x.id===id);if(!p)return;selectedMapPlace=id;
+ document.querySelectorAll(".map-place").forEach(n=>n.classList.toggle("selected",n.dataset.mapPlace===id));
+ const kinds={city:"Cidade principal",fortress:"Fortaleza",village:"Vilarejo",forest:"Floresta",mountain:"Montanha",lake:"Região lacustre",swamp:"Pântano",ruin:"Ermos / ruínas",port:"Porto mercante",island:"Ilha",sea:"Mar / oceano"};
+ const info=$("worldMapInfo");info.innerHTML='<div class="map-info-kicker">'+esc(p.region)+'</div><h2 class="map-info-title">'+esc(p.name)+'</h2><span class="map-info-type">'+(kinds[p.kind]||"Local")+'</span>'+(p.subtitle?'<p><b>'+esc(p.subtitle)+'</b></p>':'')+'<p class="map-info-copy">'+esc(p.desc)+'</p><div class="map-info-meta"><b>Terreno:</b> '+esc(p.terrain)+'<br><b>Região:</b> '+esc(p.region)+'<br><b>Mapa:</b> '+(aetheliaMapMode?"Protótipo Aethelia":"Lithernia")+'</div><button class="map-route-btn" id="mapTraceRoute">Traçar rota no mapa</button><div class="map-route-note" id="mapRouteNote">Rota ilustrativa; ainda não inicia uma viagem real.</div>';
+ $("mapTraceRoute").onclick=()=>traceMapRoute(p);
+}
+function openWorldMap(){
+ const modal=$("worldMap");modal.classList.add("open");modal.setAttribute("aria-hidden","false");$("worldMapArt").innerHTML=mapSvg();selectedMapPlace=null;
+ $("worldMapInfo").innerHTML='<div class="map-info-empty"><span>✦</span><b>Mapa '+(aetheliaMapMode?"experimental de Aethelia":"de Lithernia")+'</b><p>Toque em um local para ver sua descrição e traçar uma rota ilustrativa.</p></div>';
+ $("worldMapArt").querySelectorAll("[data-map-place]").forEach(el=>{el.addEventListener("click",()=>showMapPlace(el.dataset.mapPlace));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showMapPlace(el.dataset.mapPlace)}})});
+ const toggle=$opt("mapModeToggle");if(toggle)toggle.textContent=aetheliaMapMode?"Voltar a Lithernia":"Testar Aethelia";
+ const kicker=$opt("mapAtlasKicker"),title=$opt("mapAtlasTitle");if(kicker)kicker.textContent=aetheliaMapMode?"ATLAS EXPERIMENTAL":"ATLAS DE LITHERNIA";if(title)title.textContent=aetheliaMapMode?"THE WORLD OF AETHELIA":"O MUNDO CONHECIDO";
+}
