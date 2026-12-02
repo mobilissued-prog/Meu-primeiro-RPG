@@ -131,3 +131,17 @@
 @media(max-width:760px){.world-map-body{grid-template-columns:minmax(0,1fr) 190px}}
 @media(max-width:560px){.world-map-body{grid-template-columns:minmax(0,1fr) 155px}}
 @media(max-height:430px) and (orientation:landscape){.world-map-body{grid-template-columns:minmax(0,1fr) 190px}}
+
+/* v19 — mapa em imagem real com camada cartográfica interativa */
+.world-map-art{overflow:auto!important;overscroll-behavior:contain;touch-action:pan-x pan-y;cursor:grab;background:#c9b88e}
+.world-map-art:active{cursor:grabbing}
+.lith-map-canvas{position:relative;width:1000px;height:706px;min-width:1000px;min-height:706px;overflow:hidden;background:#d7c49b}
+.lith-map-base{position:absolute;inset:0;width:1000px;height:706px;object-fit:fill;user-select:none;pointer-events:none}
+.lith-map-canvas>svg{position:absolute;inset:0;width:1000px;height:706px;display:block;max-width:none;overflow:visible}
+.lith-map-credit{position:absolute;right:12px;bottom:9px;z-index:2;padding:4px 7px;background:#21180dcc;color:#f0d7a1;border:1px solid #9c7946;font:10px Georgia,serif;pointer-events:none}
+.map-borders path{fill:none;stroke:#8b3028;stroke-width:3;stroke-dasharray:12 8;opacity:.72}
+.map-kingdom-labels text{font:700 22px 'Cinzel',Georgia,serif;letter-spacing:4px;fill:#6b3927;paint-order:stroke;stroke:#ead8ae;stroke-width:5px;stroke-linejoin:round;opacity:.88}
+.map-cartography text{font:italic 14px Georgia,serif;letter-spacing:2px;fill:#4c5d58;paint-order:stroke;stroke:#e6d6ad;stroke-width:4px}
+.map-road{fill:none;stroke:#9b6b3b;stroke-width:4;stroke-dasharray:10 8;opacity:.8}
+.world-map-art .map-place text{font:600 14px 'Cinzel',Georgia,serif;fill:#382719;paint-order:stroke;stroke:#f0dfb8;stroke-width:4px;stroke-linejoin:round}
+.world-map-art .map-place .pin{stroke:#f5e4bd;stroke-width:3}
