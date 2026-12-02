@@ -33,9 +33,7 @@ export class WorldScene extends Phaser.Scene {
 
   drawWorld() {
     if (this.ground) this.ground.destroy();
-    this.ground = this.add.graphics();
-    this.ground.fillGradientStyle(0x244b3b,0x244b3b,0x152f2b,0x152f2b,1);
-    this.ground.fillRect(0,0,GAME_CONFIG.width,GAME_CONFIG.height);
+    this.ground = this.add.image(0,0,"forest-clearing").setOrigin(0,0).setDisplaySize(GAME_CONFIG.width,GAME_CONFIG.height);
     for (let i=0;i<34;i++) {
       const x=(i*173+37)%960, y=(i*97+21)%540;
       this.ground.fillStyle(i%2?0x356447:0x294f3d,1);
