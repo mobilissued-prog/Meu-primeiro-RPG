@@ -5,7 +5,7 @@ export class WorldScene extends Phaser.Scene {
 
   create() {
     this.mode = "top";
-    this.hp = GAME_CONFIG.playerMaxHp;
+    this.hp = GAME_CONFIG.playerMaxHp;\n    this.mp = 12; this.maxMp = 12; this.stamina = 20; this.maxStamina = 20; this.xp = 0; this.level = 1; this.xpNext = 30;
     this.enemyHp = GAME_CONFIG.enemyMaxHp;
     this.attackReady = true;
     this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,SPACE");
@@ -83,10 +83,18 @@ export class WorldScene extends Phaser.Scene {
     this.status.setText("Você acertou o slime! Dano: "+damage+".");
     this.tweens.add({targets:this.enemy,x:this.enemy.x+Phaser.Math.Between(-9,9),duration:80,yoyo:true,repeat:2});
     this.enemyLabel.setText("SLIME · "+this.enemyHp+" PV");
-    if(this.enemyHp<=0){this.enemy.setVisible(false);this.enemyLabel.setText("SLIME DERROTADO");this.status.setText("Vitória! Você derrotou o slime da clareira. Próximo passo: construir o sistema de combate.");}
+    if(this.enemyHp<=0){this.xp+=15; if(this.xp>=this.xpNext){this.xp-=this.xpNext;this.level++;this.xpNext+=20;this.status.setText("Nível aumentado! Você alcançou o nível "+this.level+".");} this.enemy.setVisible(false);this.enemyLabel.setText("SLIME DERROTADO");this.status.setText("Vitória! Você derrotou o slime da clareira. Próximo passo: construir o sistema de combate.");}
     else {this.time.delayedCall(500,()=>{if(this.hp>0&&this.enemyHp>0){this.hp=Math.max(0,this.hp-3);this.updateHud();this.status.setText("O slime contra-atacou: 3 de dano.");if(this.hp<=0)this.status.setText("Você foi derrotado. Recarregue a página para reiniciar.");}});}
     this.updateHud();
   }
 
-  updateHud(){this.hpLabel.setText("PV: "+this.hp+"/"+GAME_CONFIG.playerMaxHp);const hp=document.getElementById("hp-value");if(hp)hp.textContent=this.hp+"/"+GAME_CONFIG.playerMaxHp;}
+  updateHud(){
+    this.hpLabel.setText("PV: "+this.hp+"/"+GAME_CONFIG.playerMaxHp);
+    const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+    const bar=(id,value,max)=>{const el=document.getElementById(id);if(el)el.style.width=(Math.max(0,value)/max*100)+"%";};
+    set("hp-value",this.hp+"/"+GAME_CONFIG.playerMaxHp);set("sheet-hp",this.hp+"/"+GAME_CONFIG.playerMaxHp);
+    set("mp-value",this.mp+"/"+this.maxMp);set("stamina-value",this.stamina+"/"+this.maxStamina);
+    set("xp-value",this.xp+"/"+this.xpNext);set("level-value","Nível "+this.level);
+    bar("hp-bar",this.hp,GAME_CONFIG.playerMaxHp);bar("mp-bar",this.mp,this.maxMp);bar("stamina-bar",this.stamina,this.maxStamina);bar("xp-bar",this.xp,this.xpNext);
+  }
 }
