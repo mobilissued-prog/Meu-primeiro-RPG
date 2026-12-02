@@ -1,25 +1,30 @@
 # Meu Primeiro RPG
 
-Projeto de RPG de fantasia para navegador, desenvolvido progressivamente com foco em funcionar bem em dispositivos móveis.
+RPG de fantasia para navegador, pensado para funcionar em celular e computador.
 
-## Direção visual e de gameplay
+## Direção aprovada
+- **Visual:** 2D com profundidade 2.5D.
+- **Câmera híbrida:** alternância entre visão superior e diagonal/isométrica conforme a cena.
+- **Combate híbrido:** exploração em tempo real com possibilidade de aprofundar os encontros em sistemas táticos.
+- **Plataforma:** navegador mobile e desktop.
 
-- **Câmera híbrida:** alternar entre visão isométrica/diagonal e visão superior conforme o ambiente e a necessidade de exploração.
-- **Combate híbrido:** exploração em tempo real, com encontros que podem usar ação direta e momentos de combate mais táticos/estratégicos.
-- **Estética:** jogo 2D com sensação de profundidade (2.5D), cenários em camadas, iluminação, sombras e animações.
-- **Plataforma inicial:** navegador mobile e desktop.
+## Tecnologia
+- HTML e CSS para a interface.
+- JavaScript em módulos separados.
+- Phaser 3 como motor 2D (carregado por CDN).
 
-## Tecnologia planejada
-
-- HTML, CSS e JavaScript.
-- Phaser 3 como motor 2D.
-- Projeto organizado em módulos e arquivos separados, evitando concentrar toda a lógica em um único HTML.
+## Estrutura atual
+- `index.html`: página que inicia o jogo.
+- `style.css`: aparência da interface e controles para celular.
+- `src/config.js`: configurações centrais.
+- `src/main.js`: inicialização do Phaser e ligação dos controles.
+- `src/scenes/BootScene.js`: entrada da cena.
+- `src/scenes/WorldScene.js`: primeira clareira explorável, personagem, slime, movimento, câmera e ataque básico.
 
 ## Sistemas planejados
-
 - Personagem, atributos, PV, mana, vigor, experiência e níveis.
 - Raças, classes, habilidades e progressão.
-- Combate, inimigos, chefes, fraquezas e efeitos.
+- Combate, inimigos, chefes, fraquezas, efeitos e sinergias.
 - Inventário, equipamentos, consumíveis e lojas.
 - Exploração, mapas, cidades, masmorras e viagens.
 - NPCs com rotinas, memória, relações e objetivos.
@@ -27,18 +32,20 @@ Projeto de RPG de fantasia para navegador, desenvolvido progressivamente com foc
 - Missões, reputação, calendário, clima e eventos.
 - Salvamento e carregamento do progresso.
 
-## Estado atual
-
+## Progresso
 - [x] Repositório criado.
-- [x] Primeira versão jogável em `index.html`.
-- [x] Salvamento local básico no navegador.
-- [x] Decidida a câmera híbrida.
-- [x] Decidido o combate híbrido.
-- [ ] Preparar estrutura modular do projeto.
-- [ ] Integrar Phaser 3.
-- [ ] Criar primeira cena explorável.
+- [x] Primeira versão jogável inicial.
+- [x] Estrutura modular criada.
+- [x] Phaser 3 integrado ao ponto de entrada.
+- [x] Primeira cena de exploração implementada.
+- [x] Alternância visual entre visão superior e diagonal.
+- [x] Movimento por teclado e botões de toque.
+- [x] Ataque básico contra o slime.
+- [ ] Testar no navegador do celular.
+- [ ] Melhorar a câmera diagonal para projeção isométrica real.
+- [ ] Criar sistema completo de combate híbrido.
+- [ ] Criar sistema de salvamento modular.
 - [ ] Publicar com GitHub Pages.
 
-## Observação
-
-A câmera híbrida e o combate híbrido são as decisões padrão do projeto. Novas cenas e sistemas devem respeitar essas escolhas, sem impedir ajustes futuros.
+## Nota
+A câmera híbrida e o combate híbrido são as decisões padrão do projeto. Esta é uma fundação inicial: sistemas maiores serão adicionados em módulos para manter o projeto organizado.
