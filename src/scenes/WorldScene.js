@@ -4,8 +4,9 @@ export class WorldScene extends Phaser.Scene {
   constructor() { super("WorldScene"); }
 
   create() {
-    this.mode = "top";
-    this.hp = GAME_CONFIG.playerMaxHp;\n    this.mp = 12; this.maxMp = 12; this.stamina = 20; this.maxStamina = 20; this.xp = 0; this.level = 1; this.xpNext = 30;
+    this.mode = "iso";
+    this.hp = GAME_CONFIG.playerMaxHp;
+    this.mp = 12; this.maxMp = 12; this.stamina = 20; this.maxStamina = 20; this.xp = 0; this.level = 1; this.xpNext = 30;
     this.enemyHp = GAME_CONFIG.enemyMaxHp;
     this.attackReady = true;
     this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,SPACE");
@@ -33,20 +34,10 @@ export class WorldScene extends Phaser.Scene {
 
   drawWorld() {
     if (this.ground) this.ground.destroy();
-    this.ground = this.add.image(0,0,"forest-clearing").setOrigin(0,0).setDisplaySize(GAME_CONFIG.width,GAME_CONFIG.height);
-    for (let i=0;i<34;i++) {
-      const x=(i*173+37)%960, y=(i*97+21)%540;
-      this.ground.fillStyle(i%2?0x356447:0x294f3d,1);
-      if (this.mode==="iso") {
-        this.ground.fillPoints([{x:x,y:y-12},{x:x+23,y:y},{x:x,y:y+12},{x:x-23,y:y}],true);
-      } else this.ground.fillCircle(x,y,2+(i%3));
-    }
-    for (const [x,y] of [[90,110],[850,100],[120,420],[850,420],[330,85],[590,455]]) {
-      this.ground.fillStyle(0x183526,1); this.ground.fillEllipse(x,y+18,66,23);
-      this.ground.fillStyle(0x315e3d,1); this.ground.fillCircle(x,y,28);
-      this.ground.fillStyle(0x47784b,1); this.ground.fillCircle(x-8,y-9,17);
-    }
-    this.ground.setDepth(-10);
+    this.ground = this.add.image(0,0,"forest-clearing")
+      .setOrigin(0,0)
+      .setDisplaySize(GAME_CONFIG.width,GAME_CONFIG.height)
+      .setDepth(-10);
   }
 
   setCameraMode(mode) {
