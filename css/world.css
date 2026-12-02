@@ -230,3 +230,8 @@
 .lith-map-canvas{width:1600px!important;height:880px!important;min-width:1600px!important;min-height:880px!important}
 .lith-map-base{width:1600px!important;height:880px!important;object-fit:fill!important}
 .world-map-art .lith-map-canvas>svg{width:1600px!important;height:880px!important;min-width:1600px!important;min-height:880px!important}
+
+#worldMapArt .lith-map-canvas{min-width:0!important;min-height:0!important;zoom:1!important}
+#worldMapArt .lith-map-canvas .lith-map-base{width:100%!important;height:100%!important;object-fit:fill!important}
+#worldMapArt .lith-map-canvas>svg{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important}
+#worldMapArt .lith-map-credit{font-size:7px!important;padding:2px 4px!important;opacity:.7;pointer-events:none}
