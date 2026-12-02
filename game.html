@@ -20,12 +20,12 @@ input{width:100%;padding:12px;background:#0a101a;color:white;border:1px solid va
 .race-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
 .race-card{margin:0;padding:0;overflow:hidden;text-align:left;background:linear-gradient(180deg,#1a2633,#101722);border:1px solid #ffffff24;transition:.2s;min-width:0}
 .race-card.selected{border:2px solid var(--gold);box-shadow:0 0 22px #e9c46a35;transform:translateY(-2px)}
-.race-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#101522}
+.race-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 25%;background:#101522;filter:saturate(.92) contrast(1.04)}
 .race-card .race-copy{padding:11px}.race-card strong{display:block;color:var(--gold);font-size:.92rem;margin-bottom:5px}
 .race-card small{display:block;font: .84rem Georgia;color:#d4d0c7;line-height:1.45;min-height:38px}
 .race-card .tag{display:inline-block;margin-top:8px;font-size:.68rem;letter-spacing:.08em;color:#9fc6dc;text-transform:uppercase}
 .race-detail{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;padding:14px;background:#ffffff09;border:1px solid #ffffff20;margin:14px 0}
-.race-detail img{width:100%;border:1px solid var(--line);border-radius:4px}
+.race-detail img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 25%;border:1px solid var(--line);border-radius:4px}
 .race-detail h3{margin:0 0 6px;color:var(--gold)}
 .race-detail p{font: .95rem Georgia;line-height:1.5;margin:5px 0}
 .race-bonuses{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
@@ -81,18 +81,22 @@ const races=[
 {id:'fae',name:'Feérico',title:'Afinidade com o véu',desc:'Seres tocados por forças antigas. Sua ligação com o véu facilita magia e percepção sobrenatural.',passive:'Passo do véu: pequena chance de evitar efeitos mágicos',stats:{strength:-2,agility:1,vitality:-1,intelligence:3,hp:-3,mp:10,stamina:0},bonuses:['+3 Inteligência','+10 Mana máxima','+1 Agilidade'],colors:['#7669b5','#c6b8ff'],shape:'fae'}
 ];
 let selectedRace=null;
-function portrait(r){
-const [a,b]=r.colors;const ear=r.shape==='elf'||r.shape==='fae';const horns=r.shape==='dragon';const animal=r.shape==='beast';
-const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="#111827"/></linearGradient><radialGradient id="l"><stop stop-color="'+b+'" stop-opacity=".55"/><stop offset="1" stop-color="'+a+'" stop-opacity="0"/></radialGradient></defs><rect width="480" height="360" fill="url(#g)"/><circle cx="240" cy="145" r="155" fill="url(#l)"/><path d="M75 360 Q95 250 180 230 L300 230 Q390 260 405 360" fill="#17202d" stroke="'+b+'" stroke-width="5"/><path d="M168 125 Q170 45 240 45 Q315 45 312 135 L300 235 Q240 290 180 235Z" fill="#c58e68" stroke="#432f2b" stroke-width="7"/>'+(ear?'<path d="M180 125 L85 60 L150 180 M300 125 L395 60 L330 180" fill="#c58e68" stroke="'+b+'" stroke-width="8"/>':'')+(horns?'<path d="M180 83 Q125 10 112 20 Q118 90 170 120 M300 83 Q355 10 368 20 Q362 90 310 120" fill="#3c2927" stroke="'+b+'" stroke-width="8"/>':'')+(animal?'<path d="M175 85 Q120 5 105 60 L150 160 M305 85 Q360 5 375 60 L330 160" fill="#8d5b39" stroke="'+b+'" stroke-width="8"/>':'')+'<path d="M190 160 Q210 145 226 160 M254 160 Q270 145 290 160" fill="none" stroke="#241c20" stroke-width="9" stroke-linecap="round"/><path d="M220 205 Q240 220 260 205" fill="none" stroke="#6b3434" stroke-width="7" stroke-linecap="round"/><path d="M175 245 Q240 285 305 245" fill="none" stroke="'+b+'" stroke-width="8"/><path d="M205 95 Q240 65 275 95" fill="none" stroke="#35252a" stroke-width="12"/><circle cx="210" cy="160" r="5" fill="'+b+'"/><circle cx="270" cy="160" r="5" fill="'+b+'"/><text x="240" y="330" fill="#fff" opacity=".8" text-anchor="middle" font-family="serif" font-size="18" letter-spacing="5">'+r.name.toUpperCase()+'</text></svg>';
-return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
-}
+const raceArt={
+human:'https://images.stockcake.com/public/2/5/0/2503de9d-ab78-470f-92c3-a408465cc5fc_medium/knight-gazing-upward-stockcake.jpg',
+elf:'https://images.stockcake.com/public/8/1/9/819b5f73-2c2d-4c61-8ac5-9d62e4e6f4a8_medium/ethereal-elven-portrait-stockcake.jpg',
+dwarf:'https://images.stockcake.com/public/0/1/9/019d9570-e234-4192-9171-cb751f826d90_medium/weathered-dwarf-warrior-stockcake.jpg',
+dragonkin:'https://images.stockcake.com/public/0/a/c/0ac20fc8-c6df-4e6f-af1c-cc6aa8b842f8_medium/arcane-dragon-power-stockcake.jpg',
+beastkin:'https://images.stockcake.com/public/8/3/e/83e83101-e996-441f-9a8c-c3bc87bb0b17_large/armored-wolf-warrior-stockcake.jpg',
+fae:'https://images.stockcake.com/public/b/c/e/bce86a27-72bc-449b-926f-8b3e3384135a_medium/gothic-fairy-queen-stockcake.jpg'
+};
+function portrait(r){return raceArt[r.id]||'';}
 function chooseRace(r){
 selectedRace=r;document.querySelectorAll('.race-card').forEach(b=>b.classList.toggle('selected',b.dataset.race===r.id));
-const detail=$('#raceDetail');detail.innerHTML='<img alt="Retrato ilustrado: '+r.name+'" src="'+portrait(r)+'"><div><h3>'+r.name+' — '+r.title+'</h3><p>'+r.desc+'</p><p><b>Talento racial:</b> '+r.passive+'</p><div class="race-bonuses">'+r.bonuses.map(x=>'<span>'+x+'</span>').join('')+'</div></div>';
+const detail=$('#raceDetail');detail.innerHTML='<img alt="Arte de fantasia: '+r.name+'" src="'+portrait(r)+'"><div><h3>'+r.name+' — '+r.title+'</h3><p>'+r.desc+'</p><p><b>Talento racial:</b> '+r.passive+'</p><div class="race-bonuses">'+r.bonuses.map(x=>'<span>'+x+'</span>').join('')+'</div></div>';
 $('#creationHint').textContent='Raça selecionada: '+r.name+'. Você poderá desenvolver qualquer estilo de combate ou profissão.';
 $('#begin').disabled=false;
 }
-races.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='race-card';b.dataset.race=r.id;b.innerHTML='<img alt="" src="'+portrait(r)+'"><div class="race-copy"><strong>'+r.name+'</strong><small>'+r.title+'</small><span class="tag">Ver detalhes e bônus</span></div>';b.onclick=()=>chooseRace(r);$('#raceGrid').append(b);});
+races.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='race-card';b.dataset.race=r.id;b.innerHTML='<img alt="Arte de '+r.name+'" loading="lazy" src="'+portrait(r)+'"><div class="race-copy"><strong>'+r.name+'</strong><small>'+r.title+'</small><span class="tag">Ver detalhes e bônus</span></div>';b.onclick=()=>chooseRace(r);$('#raceGrid').append(b);});
 chooseRace(races[0]);
 $('#begin').onclick=start;$('#menuBtn').onclick=()=>location.href='index.html';$('#saveBtn').onclick=persist;$('#resetBtn').onclick=()=>{if(confirm('Apagar todo o progresso salvo neste aparelho?')){localStorage.removeItem(KEY);location.href='index.html';}};
 $('#realmTitle').textContent=realm[0];if(qs.has('novo')){$('#heroName').value='Aventureiro';}else if(!load()){$('#create').classList.remove('hidden');}
