@@ -57,3 +57,5 @@
 /* v10 — correção de migração do prólogo. */
 /* v11 — reforço da migração de salvamentos sem progresso de IA. */
 .choice:disabled,.free-input button:disabled{opacity:.45;cursor:wait}.free-input input:disabled{opacity:.6;cursor:wait}
+
+/* v13 — diagnóstico detalhado da conexão com o Mestre. */
