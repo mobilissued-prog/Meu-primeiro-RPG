@@ -207,3 +207,16 @@
 .scene-art .embers,.scene-art .scene-overlay,.scene-art:before{pointer-events:none!important}
 #openMap,#sendAction,.choice-footer,.choices{position:relative;z-index:6;pointer-events:auto}
 #openMap{touch-action:manipulation;cursor:pointer}
+
+
+/* v28 — cena de floresta limpa e controles de toque acima das camadas */
+.scene-art[data-type="floresta"]{background:linear-gradient(180deg,#829b70 0%,#405f47 42%,#1b342c 78%,#101b1b 100%)!important}
+.scene-art[data-type="floresta"]:before{display:none!important;content:none!important;animation:none!important}
+.scene-art[data-type="floresta"] .embers,.scene-art[data-type="floresta"] .scene-overlay{display:none!important;visibility:hidden!important;opacity:0!important}
+.scene-art[data-type="floresta"] .scene-placeholder,.scene-art[data-type="floresta"] .scene-image{pointer-events:none!important}
+.scene-art{pointer-events:none!important;z-index:0}
+.chat{position:relative;z-index:1}
+.choice-footer{position:relative!important;z-index:8!important;isolation:isolate;pointer-events:auto!important}
+.choice-footer .choices,.choice-footer .choice,.choice-footer .free-input,.choice-footer .free-input>*{position:relative;z-index:9;pointer-events:auto!important;touch-action:manipulation}
+#openMap,#sendAction{min-height:32px;cursor:pointer;pointer-events:auto!important;touch-action:manipulation;z-index:10}
+.free-input input{pointer-events:auto!important;touch-action:manipulation}
