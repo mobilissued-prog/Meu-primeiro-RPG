@@ -237,6 +237,64 @@ button.primary:not(:disabled):active{transform:scale(.98)}
 @keyframes idle-ready{0%{transform:scale(1) rotate(0)}25%{transform:scale(1.018) rotate(-.5deg)}55%{transform:scale(1.01) rotate(.4deg)}100%{transform:scale(1) rotate(0)}}
 @keyframes idle-magic{0%{transform:translateY(0) scale(1);filter:brightness(1)}35%{transform:translateY(-7px) scale(1.015);filter:brightness(1.12)}70%{transform:translateY(-3px) scale(1.008);filter:brightness(1.04)}100%{transform:translateY(0) scale(1);filter:brightness(1)}}
 @media(prefers-reduced-motion:reduce){.status-portrait img{animation:none!important;transform:none!important}}
+
+/* LITHERNIA — personagem humano em destaque na seleção de raças */
+.race-card[data-race="human"]{
+  grid-column:span 2;
+  min-height:clamp(260px,42vh,460px);
+  border-color:rgba(240,207,123,.72);
+  box-shadow:0 16px 42px #000b, inset 0 0 35px rgba(233,196,106,.08);
+  background:radial-gradient(ellipse at 50% 35%,#354353,#080e18 72%);
+}
+.race-card[data-race="human"]:before{
+  content:"LINHAGEM RECOMENDADA · VERSATILIDADE";
+  position:absolute;z-index:2;top:13px;left:13px;
+  padding:7px 10px;border:1px solid rgba(233,196,106,.55);
+  background:rgba(5,9,16,.72);color:#f0d184;
+  font: .62rem Georgia,serif;letter-spacing:.13em;
+}
+.race-card[data-race="human"] img{
+  object-fit:contain;object-position:center bottom;
+  padding:8px 8px 0;
+  filter:saturate(.9) contrast(1.08) drop-shadow(0 12px 20px #000b);
+}
+.race-card[data-race="human"]:after{
+  inset:48% 0 0;
+  background:linear-gradient(transparent,rgba(3,7,13,.98));
+}
+.race-card[data-race="human"] .race-copy{padding:18px 14px 16px}
+.race-card[data-race="human"] strong{font-size:clamp(1.05rem,1.55vw,1.35rem)}
+.race-card[data-race="human"] small{font-size:clamp(.78rem,1vw,.92rem)}
+.race-detail[data-race="human"]{
+  grid-template-columns:minmax(220px,32%) 1fr;
+  background:linear-gradient(110deg,rgba(5,10,18,.94),rgba(22,31,43,.78));
+  border-color:rgba(240,207,123,.58);
+  box-shadow:0 18px 48px #000a,inset 0 0 30px rgba(233,196,106,.06);
+}
+.race-detail[data-race="human"] img{
+  max-height:310px;aspect-ratio:3/4;object-fit:contain;
+  object-position:center bottom;background:radial-gradient(ellipse at 50% 35%,#354353,#080e18 75%);
+  box-shadow:0 10px 28px #000b;
+}
+@media(max-width:900px){
+ .race-card[data-race="human"]{min-height:clamp(230px,36vh,340px)}
+}
+@media(max-width:600px){
+ .race-card[data-race="human"]{grid-column:span 2;min-height:clamp(250px,39vh,330px)}
+ .race-card[data-race="human"] img{padding:4px 12px 0}
+ .race-detail[data-race="human"]{grid-template-columns:115px 1fr}
+ .race-detail[data-race="human"] img{max-height:190px}
+}
+@media(max-width:390px){
+ .race-card[data-race="human"]{min-height:245px}
+ .race-detail[data-race="human"]{grid-template-columns:96px 1fr}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .race-card[data-race="human"]{min-height:clamp(150px,48vh,230px)}
+ .race-detail[data-race="human"]{grid-template-columns:150px 1fr}
+ .race-detail[data-race="human"] img{max-height:155px}
+}
+
 </style></head>
 <body><main>
 <section class="panel" id="create">
@@ -300,7 +358,7 @@ fae:'https://images.stockcake.com/public/3/b/c/3bcb045e-380d-4dd0-bd8a-3fd0d6983
 function portrait(r){return raceArt[r.id]||'';}
 function chooseRace(r){
 selectedRace=r;document.querySelectorAll('.race-card').forEach(b=>b.classList.toggle('selected',b.dataset.race===r.id));
-const detail=$('#raceDetail');detail.innerHTML='<img alt="Arte de fantasia: '+r.name+'" referrerpolicy="no-referrer" src="'+portrait(r)+'"><div><div class="status-group-title">LINHAGEM SELECIONADA</div><h3>'+r.name+' — '+r.title+'</h3><p>'+r.desc+'</p><p><b>Talento racial:</b> '+r.passive+'</p><div class="race-bonuses">'+r.bonuses.map(x=>'<span>'+x+'</span>').join('')+'</div></div>';
+const detail=$('#raceDetail');detail.dataset.race=r.id;detail.innerHTML='<img alt="Arte de fantasia: '+r.name+'" referrerpolicy="no-referrer" src="'+portrait(r)+'"><div><div class="status-group-title">LINHAGEM SELECIONADA</div><h3>'+r.name+' — '+r.title+'</h3><p>'+r.desc+'</p><p><b>Talento racial:</b> '+r.passive+'</p><div class="race-bonuses">'+r.bonuses.map(x=>'<span>'+x+'</span>').join('')+'</div></div>';
 $('#creationHint').textContent='Raça selecionada: '+r.name+'. Você poderá desenvolver qualquer estilo de combate ou profissão.';
 $('#toStats').disabled=false;
 }
