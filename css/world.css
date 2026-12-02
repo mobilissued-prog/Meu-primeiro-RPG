@@ -55,4 +55,5 @@
 /* v8 — sincronização com as opções de exploração do prólogo. */
 /* v9 — estado de espera da IA e botões desativados. */
 /* v10 — correção de migração do prólogo. */
+/* v11 — reforço da migração de salvamentos sem progresso de IA. */
 .choice:disabled,.free-input button:disabled{opacity:.45;cursor:wait}.free-input input:disabled{opacity:.6;cursor:wait}
