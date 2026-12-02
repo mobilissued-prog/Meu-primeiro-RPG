@@ -83,7 +83,7 @@ const races=[
 let selectedRace=null;
 const raceArt={
 human:'https://img.itch.zone/aW1hZ2UvMTkzNzkzNC8xMTM5NTA2Ni5wbmc%3D/original/mM5JbU.png',
-elf:'https://dreamlayer.io/marketing/tabletop/05_elf_ranger-1200.webp',
+elf:'https://images.stockcake.com/public/8/1/1/8118b236-6f31-470c-9e33-33ee939e4ac9_medium/elven-warrior-poised-stockcake.jpg',
 dwarf:'https://images.stockcake.com/public/0/1/9/019d9570-e234-4192-9171-cb751f826d90_medium/weathered-dwarf-warrior-stockcake.jpg',
 dragonkin:'https://www.runicdice.com/cdn/shop/articles/Dragonborn_in_D_D_5e_Complete_Guide_to_Lore_Abilities_and_Best_Classes_600x600_crop_center.png?v=1771502087',
 beastkin:'https://images.stockcake.com/public/8/3/e/83e83101-e996-441f-9a8c-c3bc87bb0b17_large/armored-wolf-warrior-stockcake.jpg',
@@ -92,11 +92,11 @@ fae:'https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/1fb896dd-cba1-4c0
 function portrait(r){return raceArt[r.id]||'';}
 function chooseRace(r){
 selectedRace=r;document.querySelectorAll('.race-card').forEach(b=>b.classList.toggle('selected',b.dataset.race===r.id));
-const detail=$('#raceDetail');detail.innerHTML='<img alt="Arte de fantasia: '+r.name+'" src="'+portrait(r)+'"><div><h3>'+r.name+' — '+r.title+'</h3><p>'+r.desc+'</p><p><b>Talento racial:</b> '+r.passive+'</p><div class="race-bonuses">'+r.bonuses.map(x=>'<span>'+x+'</span>').join('')+'</div></div>';
+const detail=$('#raceDetail');detail.innerHTML='<img alt="Arte de fantasia: '+r.name+'" referrerpolicy="no-referrer" src="'+portrait(r)+'"><div><h3>'+r.name+' — '+r.title+'</h3><p>'+r.desc+'</p><p><b>Talento racial:</b> '+r.passive+'</p><div class="race-bonuses">'+r.bonuses.map(x=>'<span>'+x+'</span>').join('')+'</div></div>';
 $('#creationHint').textContent='Raça selecionada: '+r.name+'. Você poderá desenvolver qualquer estilo de combate ou profissão.';
 $('#begin').disabled=false;
 }
-races.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='race-card';b.dataset.race=r.id;b.innerHTML='<img alt="Arte de '+r.name+'" loading="lazy" src="'+portrait(r)+'"><div class="race-copy"><strong>'+r.name+'</strong><small>'+r.title+'</small><span class="tag">Ver detalhes e bônus</span></div>';b.onclick=()=>chooseRace(r);$('#raceGrid').append(b);});
+races.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='race-card';b.dataset.race=r.id;b.innerHTML='<img alt="Arte de '+r.name+'" loading="eager" referrerpolicy="no-referrer" referrerpolicy="no-referrer" src="'+portrait(r)+'"><div class="race-copy"><strong>'+r.name+'</strong><small>'+r.title+'</small><span class="tag">Ver detalhes e bônus</span></div>';b.onclick=()=>chooseRace(r);$('#raceGrid').append(b);});
 chooseRace(races[0]);
 $('#begin').onclick=start;$('#menuBtn').onclick=()=>location.href='index.html';$('#saveBtn').onclick=persist;$('#resetBtn').onclick=()=>{if(confirm('Apagar todo o progresso salvo neste aparelho?')){localStorage.removeItem(KEY);location.href='index.html';}};
 $('#realmTitle').textContent=realm[0];if(qs.has('novo')){$('#heroName').value='Aventureiro';}else if(!load()){$('#create').classList.remove('hidden');}
