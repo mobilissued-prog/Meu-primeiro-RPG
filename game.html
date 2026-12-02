@@ -16,10 +16,36 @@ button,input{font:inherit}button{background:#171d29;border:1px solid var(--line)
 input{width:100%;padding:12px;background:#0a101a;color:white;border:1px solid var(--line);margin:8px 0 14px}
 .choice{display:block;width:100%;text-align:left;padding:15px;margin:10px 0;background:#111a25}.muted{opacity:.7;font:1rem Georgia;line-height:1.6}.log{min-height:60px;line-height:1.6;font:1rem Georgia}.hidden{display:none!important}
 @media(max-width:600px){body{padding:12px}.stats{grid-template-columns:repeat(2,1fr)}.panel{padding:15px}}
+.race-intro{font:1rem Georgia;line-height:1.6;color:#d9d0b9;max-width:720px}
+.race-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.race-card{margin:0;padding:0;overflow:hidden;text-align:left;background:linear-gradient(180deg,#1a2633,#101722);border:1px solid #ffffff24;transition:.2s;min-width:0}
+.race-card.selected{border:2px solid var(--gold);box-shadow:0 0 22px #e9c46a35;transform:translateY(-2px)}
+.race-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#101522}
+.race-card .race-copy{padding:11px}.race-card strong{display:block;color:var(--gold);font-size:.92rem;margin-bottom:5px}
+.race-card small{display:block;font: .84rem Georgia;color:#d4d0c7;line-height:1.45;min-height:38px}
+.race-card .tag{display:inline-block;margin-top:8px;font-size:.68rem;letter-spacing:.08em;color:#9fc6dc;text-transform:uppercase}
+.race-detail{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;padding:14px;background:#ffffff09;border:1px solid #ffffff20;margin:14px 0}
+.race-detail img{width:100%;border:1px solid var(--line);border-radius:4px}
+.race-detail h3{margin:0 0 6px;color:var(--gold)}
+.race-detail p{font: .95rem Georgia;line-height:1.5;margin:5px 0}
+.race-bonuses{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.race-bonuses span{font-size:.75rem;background:#e9c46a18;border:1px solid #e9c46a55;padding:5px 8px}
+.creator-label{display:block;margin:16px 0 4px;color:var(--gold);font-size:.85rem}
+@media(max-width:600px){.race-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.race-card .race-copy{padding:9px}.race-card small{font-size:.78rem;min-height:52px}.race-detail{grid-template-columns:92px 1fr;gap:10px;padding:10px}}
+@media(max-width:360px){.race-grid{grid-template-columns:1fr 1fr}.race-card small{min-height:64px}}
 </style></head>
 <body><main>
 <div class="top"><div><div class="sub">O véu da eternidade</div><h1 id="realmTitle">Lithernia</h1></div><button id="menuBtn">Voltar ao título</button></div>
-<section class="panel" id="create"><h2>Uma nova jornada</h2><p class="muted">Antes de atravessar o véu, escolha como será chamado. Sua jornada será salva automaticamente neste aparelho.</p><label for="heroName">Nome do aventureiro</label><input id="heroName" maxlength="24" value="Aventureiro" autocomplete="nickname"><button class="primary" id="begin">Começar aventura</button></section>
+<section class="panel" id="create">
+<h2>Criação do personagem</h2>
+<p class="race-intro">Toda jornada começa com uma origem. Escolha uma raça para definir seus talentos naturais, suas forças e suas limitações. Nenhuma escolha bloqueia caminhos de classe ou estilo de jogo.</p>
+<div class="race-grid" id="raceGrid" aria-label="Escolha uma raça"></div>
+<div class="race-detail" id="raceDetail" aria-live="polite"></div>
+<label class="creator-label" for="heroName">Nome do aventureiro</label>
+<input id="heroName" maxlength="24" value="Aventureiro" autocomplete="nickname" placeholder="Como será chamado?">
+<p class="muted" id="creationHint">Escolha uma raça para continuar. Seus atributos iniciais serão ajustados pela origem escolhida.</p>
+<button class="primary" id="begin" disabled>Confirmar raça e começar</button>
+</section>
 <section class="panel hidden" id="hud"><div class="top"><div><h2 id="heroLabel">Aventureiro</h2><div class="muted" id="realmLabel"></div></div><div>Nível <b id="level">1</b></div></div>
 <div class="stats">
 <div class="stat"><b>PV <span id="hpText">30/30</span></b><div class="track"><div class="fill" id="hpBar"></div></div></div>
@@ -44,8 +70,30 @@ function arrival(){save.scene='arrival';persist();showScene('A chegada','Uma bri
 {label:'Examinar os arredores',run:()=>{save.xp=Math.min(100,save.xp+10);$('#log').textContent='Você observa marcas recentes na terra e encontra o caminho mais seguro. +10 XP.';persist();render();}},
 {label:'Seguir pela estrada até o povoado',run:()=>{save.scene='road';save.xp=Math.min(100,save.xp+5);$('#log').textContent='Você decide avançar com cautela. +5 XP.';persist();render();showScene('A estrada','A trilha se abre diante de você. O povoado ainda está distante, mas uma fumaça fina sobe atrás das colinas.',[{label:'Continuar explorando a região',run:()=>{save.hp=Math.max(1,save.hp-2);save.xp=Math.min(100,save.xp+15);$('#log').textContent='Uma queda leve numa encosta: -2 PV. Você aprende com o terreno: +15 XP.';persist();render();}},{label:'Voltar ao ponto de chegada',run:arrival}]);}}
 ]);}
-function start(){save={version:1,realmId:id,realmName:realm[0],characterName:($('#heroName').value.trim()||'Aventureiro'),level:1,xp:0,hp:30,maxHp:30,mp:20,maxMp:20,stamina:20,maxStamina:20,scene:'arrival',createdAt:Date.now(),updatedAt:Date.now()};$('#create').classList.add('hidden');$('#hud').classList.remove('hidden');$('#scene').classList.remove('hidden');$('#savePanel').classList.remove('hidden');render();arrival();}
+function start(){if(!selectedRace)return;const r=selectedRace;save={version:2,realmId:id,realmName:realm[0],characterName:($('#heroName').value.trim()||'Aventureiro'),raceId:r.id,raceName:r.name,racePassive:r.passive,attributes:{strength:5+r.stats.strength,agility:5+r.stats.agility,vitality:10+r.stats.vitality,intelligence:6+r.stats.intelligence},level:1,xp:0,hp:30+r.stats.hp,maxHp:30+r.stats.hp,mp:20+r.stats.mp,maxMp:20+r.stats.mp,stamina:20+r.stats.stamina,maxStamina:20+r.stats.stamina,scene:'arrival',createdAt:Date.now(),updatedAt:Date.now()};$('#create').classList.add('hidden');$('#hud').classList.remove('hidden');$('#scene').classList.remove('hidden');$('#savePanel').classList.remove('hidden');render();arrival();}
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.realmId){save=x;const r=realms[x.realmId]||realm;$('#realmTitle').textContent=r[0];$('#create').classList.add('hidden');$('#hud').classList.remove('hidden');$('#scene').classList.remove('hidden');$('#savePanel').classList.remove('hidden');render();if(save.scene==='road')showScene('A estrada','Você está na estrada a caminho do povoado. A jornada continua.',[{label:'Voltar ao ponto de chegada',run:arrival},{label:'Explorar a estrada',run:()=>{save.xp=Math.min(100,save.xp+10);persist();render();$('#log').textContent='+10 XP por explorar.';}}]);else arrival();return true;}}catch(e){}return false;}
+const races=[
+{id:'human',name:'Humano',title:'Versatilidade e adaptação',desc:'Adaptáveis e determinados, humanos aprendem rápido e encontram caminhos onde outros veem limites.',passive:'Aprendizado rápido: +5% de XP recebido',stats:{strength:0,agility:0,vitality:0,intelligence:1,hp:0,mp:2,stamina:2},bonuses:['+1 Inteligência','+2 Mana máxima','+2 Vigor máximo'],colors:['#b98255','#e9c46a'],shape:'human'},
+{id:'elf',name:'Elfo',title:'Herdeiros da antiga magia',desc:'De vida longa e sentidos aguçados, elfos têm afinidade natural com magia, precisão e percepção.',passive:'Sentidos élficos: maior percepção em exploração',stats:{strength:-1,agility:2,vitality:0,intelligence:2,hp:-2,mp:7,stamina:0},bonuses:['+2 Agilidade','+2 Inteligência','+7 Mana máxima'],colors:['#6d9d78','#b8e3c2'],shape:'elf'},
+{id:'dwarf',name:'Anão',title:'Resistência das montanhas',desc:'Forjados por ambientes severos, anões são resistentes, firmes e habilidosos com ferramentas e metais.',passive:'Tenacidade: resistência aumentada a venenos e exaustão',stats:{strength:2,agility:-1,vitality:3,intelligence:0,hp:9,mp:-2,stamina:4},bonuses:['+2 Força','+3 Vitalidade','+9 PV máxima'],colors:['#a66b42','#e2b47b'],shape:'dwarf'},
+{id:'dragonkin',name:'Draconiano',title:'Sangue dos dragões',desc:'Descendentes de linhagens dracônicas, carregam escamas resistentes e uma energia elemental adormecida.',passive:'Sangue dracônico: resistência natural a um elemento',stats:{strength:2,agility:0,vitality:2,intelligence:0,hp:7,mp:2,stamina:1},bonuses:['+2 Força','+2 Vitalidade','+7 PV máxima'],colors:['#9c5145','#e7a36c'],shape:'dragon'},
+{id:'beastkin',name:'Feral',title:'Instinto e liberdade',desc:'Povos de traços animais, conhecidos por reflexos, faro e mobilidade excepcionais.',passive:'Instinto aguçado: vantagem em rastreamento e emboscadas',stats:{strength:1,agility:3,vitality:0,intelligence:-1,hp:0,mp:-2,stamina:7},bonuses:['+3 Agilidade','+7 Vigor máximo','+1 Força'],colors:['#b17b42','#e8c18a'],shape:'beast'},
+{id:'fae',name:'Feérico',title:'Afinidade com o véu',desc:'Seres tocados por forças antigas. Sua ligação com o véu facilita magia e percepção sobrenatural.',passive:'Passo do véu: pequena chance de evitar efeitos mágicos',stats:{strength:-2,agility:1,vitality:-1,intelligence:3,hp:-3,mp:10,stamina:0},bonuses:['+3 Inteligência','+10 Mana máxima','+1 Agilidade'],colors:['#7669b5','#c6b8ff'],shape:'fae'}
+];
+let selectedRace=null;
+function portrait(r){
+const [a,b]=r.colors;const ear=r.shape==='elf'||r.shape==='fae';const horns=r.shape==='dragon';const animal=r.shape==='beast';
+const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="#111827"/></linearGradient><radialGradient id="l"><stop stop-color="'+b+'" stop-opacity=".55"/><stop offset="1" stop-color="'+a+'" stop-opacity="0"/></radialGradient></defs><rect width="480" height="360" fill="url(#g)"/><circle cx="240" cy="145" r="155" fill="url(#l)"/><path d="M75 360 Q95 250 180 230 L300 230 Q390 260 405 360" fill="#17202d" stroke="'+b+'" stroke-width="5"/><path d="M168 125 Q170 45 240 45 Q315 45 312 135 L300 235 Q240 290 180 235Z" fill="#c58e68" stroke="#432f2b" stroke-width="7"/>'+(ear?'<path d="M180 125 L85 60 L150 180 M300 125 L395 60 L330 180" fill="#c58e68" stroke="'+b+'" stroke-width="8"/>':'')+(horns?'<path d="M180 83 Q125 10 112 20 Q118 90 170 120 M300 83 Q355 10 368 20 Q362 90 310 120" fill="#3c2927" stroke="'+b+'" stroke-width="8"/>':'')+(animal?'<path d="M175 85 Q120 5 105 60 L150 160 M305 85 Q360 5 375 60 L330 160" fill="#8d5b39" stroke="'+b+'" stroke-width="8"/>':'')+'<path d="M190 160 Q210 145 226 160 M254 160 Q270 145 290 160" fill="none" stroke="#241c20" stroke-width="9" stroke-linecap="round"/><path d="M220 205 Q240 220 260 205" fill="none" stroke="#6b3434" stroke-width="7" stroke-linecap="round"/><path d="M175 245 Q240 285 305 245" fill="none" stroke="'+b+'" stroke-width="8"/><path d="M205 95 Q240 65 275 95" fill="none" stroke="#35252a" stroke-width="12"/><circle cx="210" cy="160" r="5" fill="'+b+'"/><circle cx="270" cy="160" r="5" fill="'+b+'"/><text x="240" y="330" fill="#fff" opacity=".8" text-anchor="middle" font-family="serif" font-size="18" letter-spacing="5">'+r.name.toUpperCase()+'</text></svg>';
+return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+}
+function chooseRace(r){
+selectedRace=r;document.querySelectorAll('.race-card').forEach(b=>b.classList.toggle('selected',b.dataset.race===r.id));
+const detail=$('#raceDetail');detail.innerHTML='<img alt="Retrato ilustrado: '+r.name+'" src="'+portrait(r)+'"><div><h3>'+r.name+' — '+r.title+'</h3><p>'+r.desc+'</p><p><b>Talento racial:</b> '+r.passive+'</p><div class="race-bonuses">'+r.bonuses.map(x=>'<span>'+x+'</span>').join('')+'</div></div>';
+$('#creationHint').textContent='Raça selecionada: '+r.name+'. Você poderá desenvolver qualquer estilo de combate ou profissão.';
+$('#begin').disabled=false;
+}
+races.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='race-card';b.dataset.race=r.id;b.innerHTML='<img alt="" src="'+portrait(r)+'"><div class="race-copy"><strong>'+r.name+'</strong><small>'+r.title+'</small><span class="tag">Ver detalhes e bônus</span></div>';b.onclick=()=>chooseRace(r);$('#raceGrid').append(b);});
+chooseRace(races[0]);
 $('#begin').onclick=start;$('#menuBtn').onclick=()=>location.href='index.html';$('#saveBtn').onclick=persist;$('#resetBtn').onclick=()=>{if(confirm('Apagar todo o progresso salvo neste aparelho?')){localStorage.removeItem(KEY);location.href='index.html';}};
 $('#realmTitle').textContent=realm[0];if(qs.has('novo')){$('#heroName').value='Aventureiro';}else if(!load()){$('#create').classList.remove('hidden');}
 })();
