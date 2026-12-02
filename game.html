@@ -1058,6 +1058,107 @@ main{width:100%;max-width:none;height:100svh;min-height:0;margin:0;padding:0;dis
  #raceStep .race-radar-heading{font-size:10px}
 }
 
+
+/* STATUS — alinhamento centralizado, seguindo a composição da seleção de raça */
+#statusStep{
+  width:min(100%,1500px)!important;max-width:1500px!important;
+  margin:0 auto!important;padding:clamp(8px,1.3vw,18px)!important;
+  display:flex;flex-direction:column;align-items:stretch;gap:clamp(6px,1vh,12px);
+  background:linear-gradient(145deg,rgba(5,11,20,.82),rgba(8,13,22,.68));
+  border:1px solid rgba(233,196,106,.3);box-shadow:0 18px 55px #0008;
+}
+#statusStep .status-head{
+  width:100%;margin:0 auto;display:flex;justify-content:space-between;
+  align-items:center;gap:12px;padding:3px 8px 8px;
+  border-bottom:1px solid rgba(233,196,106,.25)
+}
+#statusStep .status-head h2{margin:0;text-align:left;font-size:clamp(16px,2.4svh,25px)}
+#statusStep .status-head .muted{margin:4px 0 0;font-size:clamp(10px,1.2svh,13px)}
+#statusStep .points-left{flex:0 0 auto;padding:5px 14px;min-width:76px}
+#statusStep .points-left b{font-size:clamp(20px,3svh,30px)}
+#statusStep .race-intro{margin:0;text-align:center;color:#d9cfba;font:clamp(10px,1.15svh,12px) Georgia,serif}
+#statusStep .status-layout{
+  width:100%;max-width:1320px;margin:0 auto!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr) minmax(0,1fr)!important;
+  gap:clamp(8px,1.2vw,16px)!important;align-items:stretch;
+}
+#statusStep .status-column{
+  min-width:0;min-height:0;padding:clamp(7px,1vw,12px)!important;
+  background:linear-gradient(145deg,rgba(8,15,27,.95),rgba(13,20,31,.86));
+  border:1px solid rgba(233,196,106,.25);border-radius:4px;
+}
+#statusStep .status-group-title{
+  margin:0 0 8px;padding:5px 0;text-align:center;
+  color:#e9c46a;font-size:clamp(10px,1.25svh,13px);letter-spacing:.14em
+}
+#statusStep .status-left .attribute-list{margin:0;gap:clamp(4px,.65svh,8px)}
+#statusStep .status-left .attribute-row{min-height:0;padding:clamp(5px,.8svh,9px);grid-template-columns:26px minmax(0,1fr) auto;gap:6px}
+#statusStep .status-left .attribute-info strong{font-size:clamp(11px,1.35svh,14px)}
+#statusStep .status-left .attribute-controls button{width:clamp(23px,3svh,30px);height:clamp(23px,3svh,30px)}
+#statusStep .status-left .derived-panel{margin:8px 0 0;padding:7px}
+#statusStep .status-left .derived-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#statusStep .status-left .derived-item{padding:6px 2px}
+#statusStep .status-left .derived-item b{font-size:clamp(11px,1.4svh,15px)}
+#statusStep .status-left .derived-item span{font-size:clamp(8px,1svh,10px)}
+#statusStep .status-portrait{
+  min-width:0;min-height:0;height:100%;max-height:none;aspect-ratio:auto;
+  background:radial-gradient(ellipse at 50% 35%,#344354,#0b111b 72%);
+  border:1px solid rgba(233,196,106,.42);border-radius:4px;overflow:hidden
+}
+#statusStep .status-portrait img{
+  inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+  padding:4% 4% 17%;mask-image:linear-gradient(to bottom,#000 86%,transparent 100%)
+}
+#statusStep .portrait-caption{padding:clamp(8px,1.2svh,14px);text-align:center}
+#statusStep .portrait-caption strong{font-size:clamp(15px,2.2svh,23px)}
+#statusStep .portrait-caption span{font-size:clamp(10px,1.2svh,13px)}
+#statusStep .portrait-caption p{font-size:clamp(9px,1.1svh,12px)}
+#statusStep .status-graph{display:flex;flex-direction:column;align-items:center}
+#statusStep .status-graph .radar-wrap{width:100%;max-width:100%;flex:1;display:flex;align-items:center;justify-content:center}
+#statusStep .status-graph #attributeRadar{width:100%;max-height:100%;height:auto}
+#statusStep .status-graph .radar-legend{margin:5px 0;gap:8px;font-size:clamp(9px,1.1svh,11px)}
+#statusStep .status-graph .radar-note{margin:4px 0;font-size:clamp(9px,1.05svh,11px)}
+#statusStep .creator-label{display:block;width:min(100%,520px);margin:2px auto 0;color:#e9c46a;font-size:clamp(11px,1.2svh,13px)}
+#statusStep #heroName{display:block;width:min(100%,520px);margin:0 auto;padding:clamp(7px,1svh,11px);text-align:center;background:#080e18;border:1px solid rgba(233,196,106,.35)}
+#statusStep #statusHint{margin:0;text-align:center;font-size:clamp(10px,1.1svh,12px)}
+#statusStep #backRace,#statusStep #begin{align-self:center;min-width:min(210px,42%);margin:0;padding:clamp(7px,1svh,12px) 18px}
+#statusStep #begin{min-width:min(300px,60%)}
+@media(orientation:landscape) and (max-width:1100px){
+  #statusStep{height:calc(100dvh - 6px)!important;max-height:calc(100dvh - 6px);overflow:hidden;gap:4px;padding:5px!important}
+  #statusStep .status-layout{flex:1;min-height:0}
+  #statusStep .status-column{overflow:hidden}
+  #statusStep .status-portrait{height:100%;min-height:0}
+  #statusStep .status-head{padding:1px 5px 4px}
+  #statusStep .race-intro{font-size:9px}
+  #statusStep .status-left .attribute-list{gap:3px}
+  #statusStep .status-left .attribute-row{padding:3px 5px}
+  #statusStep .status-left .derived-panel{margin-top:4px;padding:4px}
+  #statusStep .creator-label{margin-top:0}
+  #statusStep #heroName{padding:5px}
+}
+@media(orientation:landscape) and (max-height:430px) and (max-width:1100px){
+  #statusStep{gap:3px;padding:3px!important}
+  #statusStep .status-head h2{font-size:14px}
+  #statusStep .status-head .muted{display:none}
+  #statusStep .status-group-title{margin-bottom:3px;padding:2px}
+  #statusStep .status-left .attribute-row{padding:2px 4px}
+  #statusStep .status-left .attribute-controls button{width:20px;height:20px}
+  #statusStep .status-graph .radar-legend,#statusStep .status-graph .radar-note{font-size:8px;margin:1px}
+  #statusStep #backRace,#statusStep #begin{padding:4px 12px}
+}
+@media(max-width:620px){
+  #statusStep .status-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+  #statusStep .status-portrait{grid-column:1/-1;grid-row:1;min-height:240px;height:32svh}
+  #statusStep .status-left{grid-column:1;grid-row:2}
+  #statusStep .status-graph{grid-column:2;grid-row:2}
+}
+@media(max-width:390px){
+  #statusStep .status-layout{grid-template-columns:1fr!important}
+  #statusStep .status-portrait{grid-column:1;grid-row:1;height:30svh}
+  #statusStep .status-left{grid-column:1;grid-row:2}
+  #statusStep .status-graph{grid-column:1;grid-row:3}
+}
+
 </style></head>
 <body><main>
 <section class="panel" id="create">
