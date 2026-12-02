@@ -119,3 +119,15 @@
 .world-map-art svg .map-place text{font-size:12px}
 @media(max-width:760px){.world-map-body{grid-template-columns:minmax(0,1fr) 205px}.map-head-actions button{padding:6px 7px;font-size:9px}.world-map-head strong{font-size:13px}}
 @media(max-width:560px){.world-map-body{grid-template-columns:minmax(0,1fr) 165px}.world-map-info{padding:8px;font-size:11px}.map-info-title{font-size:15px}.world-map-head{padding:6px}.world-map-head strong{font-size:11px}.map-head-actions button{font-size:8px;padding:5px}}
+
+/* v18 — mapa Aethelia como mapa principal, com navegação livre */
+.world-map-body{grid-template-columns:minmax(0,1fr) 230px;min-width:0}
+.world-map-art{overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;cursor:grab;scrollbar-width:thin;scrollbar-color:#8b704b #d4c29b}
+.world-map-art:active{cursor:grabbing}
+.world-map-art svg{width:1000px;height:700px;min-width:1000px;min-height:700px;max-width:none;display:block}
+.world-map-art::-webkit-scrollbar{width:10px;height:10px}
+.world-map-art::-webkit-scrollbar-track{background:#d4c29b}
+.world-map-art::-webkit-scrollbar-thumb{background:#8b704b;border:2px solid #d4c29b;border-radius:8px}
+@media(max-width:760px){.world-map-body{grid-template-columns:minmax(0,1fr) 190px}}
+@media(max-width:560px){.world-map-body{grid-template-columns:minmax(0,1fr) 155px}}
+@media(max-height:430px) and (orientation:landscape){.world-map-body{grid-template-columns:minmax(0,1fr) 190px}}
