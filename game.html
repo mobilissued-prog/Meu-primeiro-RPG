@@ -1041,6 +1041,23 @@ main{width:100%;max-width:none;height:100svh;min-height:0;margin:0;padding:0;dis
   #raceStep .race-mini-radar-legend{font-size:8px;gap:2px}
 }
 
+
+/* Seleção de raça: gráfico estático dos seis atributos naturais */
+#raceStep .race-side-right .race-points{display:none!important}
+#raceStep .race-base-stats{display:flex;align-items:center;justify-content:center;min-height:0;height:calc(100% - 34px);padding:4px}
+#raceStep .race-radar-panel{width:100%;height:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#raceStep .race-radar-heading{color:var(--race-gold,#e9c46a);font:clamp(10px,1.35svh,14px) Cinzel,Georgia,serif;letter-spacing:.16em;text-align:center}
+#raceStep .race-radar-chart{width:min(100%,36vh);height:min(100%,36vh);min-height:0;aspect-ratio:1}
+#raceStep .race-radar-chart svg{display:block;width:100%;height:100%;overflow:visible}
+#raceStep .race-radar-caption{font:clamp(8px,1.05svh,10px) Georgia,serif;color:#c9c3b4;text-align:center}
+#raceStep .race-base-vitals{display:none!important}
+#raceStep #toStats{opacity:1}
+@media(orientation:landscape) and (max-height:430px){
+ #raceStep .race-base-stats{height:calc(100% - 20px);padding:0}
+ #raceStep .race-radar-chart{width:min(100%,34vh);height:min(100%,34vh)}
+ #raceStep .race-radar-heading{font-size:10px}
+}
+
 </style></head>
 <body><main>
 <section class="panel" id="create">
@@ -1054,10 +1071,10 @@ main{width:100%;max-width:none;height:100svh;min-height:0;margin:0;padding:0;dis
 <div class="race-bottom-bar">
  <div class="race-lore-panel"><div class="race-lore-sigil" id="raceLoreSigil">✦</div><div class="race-lore-copy"><span>LINHAGEM</span><h3 id="raceLoreTitle">A linhagem escolhida</h3><p id="raceLoreText">Cada povo carrega uma história antiga.</p></div></div>
  <div class="race-base-vitals" id="raceBaseVitals"></div>
- <div class="race-confirm"><p class="muted" id="creationHint">Escolha uma raça e distribua seus pontos.</p><button class="primary" id="toStats" disabled>✓ Confirmar raça</button></div>
+ <div class="race-confirm"><p class="muted" id="creationHint">Escolha uma raça para visualizar seus atributos naturais.</p><button class="primary" id="toStats" disabled>✓ Confirmar raça</button></div>
 </div>
 </div>
-<div id="statusStep" class="hidden"><div class="status-head"><div><h2>Ficha do aventureiro</h2><p class="muted" id="statusRaceNote"></p></div><div class="points-left"><b id="pointsLeft">12</b><span>pontos livres</span></div></div><p class="race-intro">Distribua seus pontos e observe as barras mudarem. Os bônus naturais da raça já estão incluídos.</p><div class="status-layout"><section class="status-column status-left"><div class="status-group-title">ATRIBUTOS E STATUS</div><div class="attribute-list" id="attributeList"></div><div class="derived-panel"><h3>Recursos vitais</h3><div class="derived-grid" id="derivedGrid"></div></div></section><aside class="status-portrait"><img id="statusPortrait" alt="Personagem escolhido"><div class="portrait-caption"><strong id="statusCharacterRace">Raça escolhida</strong><span id="statusCharacterTitle">Nível 1 · Aventureiro</span><p id="statusPassive"></p></div></aside><section class="status-column status-graph"><div class="status-group-title">PERFIL DO AVENTUREIRO</div><div class="radar-wrap"><svg id="attributeRadar" viewBox="0 0 320 300" role="img" aria-label="Gráfico radar com cinco dimensões do personagem"></svg></div><div class="radar-legend"><span><i class="legend-base"></i>Base geral</span><span><i class="legend-build"></i>Sua build</span></div><p class="radar-note">Estimativa inicial baseada nos atributos e bônus raciais.</p></section></div><label class="creator-label" for="heroName">Nome do aventureiro</label><input id="heroName" maxlength="24" value="Aventureiro" autocomplete="nickname" placeholder="Como será chamado?"><p class="muted" id="statusHint">Distribua todos os pontos para confirmar seu personagem.</p><button id="backRace">← Voltar às raças</button><button class="primary" id="begin" disabled>Confirmar personagem e iniciar</button></div>
+<div id="statusStep" class="hidden"><div class="status-head"><div><h2>Ficha do aventureiro</h2><p class="muted" id="statusRaceNote"></p></div><div class="points-left"><b id="pointsLeft">12</b><span>pontos livres</span></div></div><p class="race-intro">Os atributos iniciais e os bônus naturais da raça estão representados no gráfico.</p><div class="status-layout"><section class="status-column status-left"><div class="status-group-title">ATRIBUTOS E STATUS</div><div class="attribute-list" id="attributeList"></div><div class="derived-panel"><h3>Recursos vitais</h3><div class="derived-grid" id="derivedGrid"></div></div></section><aside class="status-portrait"><img id="statusPortrait" alt="Personagem escolhido"><div class="portrait-caption"><strong id="statusCharacterRace">Raça escolhida</strong><span id="statusCharacterTitle">Nível 1 · Aventureiro</span><p id="statusPassive"></p></div></aside><section class="status-column status-graph"><div class="status-group-title">PERFIL DO AVENTUREIRO</div><div class="radar-wrap"><svg id="attributeRadar" viewBox="0 0 320 300" role="img" aria-label="Gráfico radar com cinco dimensões do personagem"></svg></div><div class="radar-legend"><span><i class="legend-base"></i>Base geral</span><span><i class="legend-build"></i>Sua build</span></div><p class="radar-note">Estimativa inicial baseada nos atributos e bônus raciais.</p></section></div><label class="creator-label" for="heroName">Nome do aventureiro</label><input id="heroName" maxlength="24" value="Aventureiro" autocomplete="nickname" placeholder="Como será chamado?"><p class="muted" id="statusHint">Distribua todos os pontos para confirmar seu personagem.</p><button id="backRace">← Voltar às raças</button><button class="primary" id="begin" disabled>Confirmar personagem e iniciar</button></div>
 </section>
 <section class="panel hidden" id="hud"><div class="top"><div><h2 id="heroLabel">Aventureiro</h2><div class="muted" id="realmLabel"></div></div><div>Nível <b id="level">1</b></div></div>
 <div class="stats">
@@ -1121,42 +1138,36 @@ $('#raceHeroPassive').textContent='Talento racial: '+r.passive;
 $('#raceLoreTitle').textContent=r.name+' — '+r.title;
 $('#raceLoreText').textContent=r.desc+' '+r.passive+'.';
 $('#raceLoreSigil').textContent=({human:'✥',elf:'ᛝ',dwarf:'⚒',dragonkin:'♜',beastkin:'❖',fae:'✧'})[r.id]||'✦';
-$('#creationHint').textContent='Distribua os 12 pontos de atributo e confirme sua linhagem.';
+$('#creationHint').textContent='Escolha sua linhagem e confira os atributos naturais.';
 renderRaceBaseStats(r);
 }
 races.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='race-card';b.dataset.race=r.id;b.innerHTML='<img alt="Arte de '+r.name+'" loading="eager" referrerpolicy="no-referrer" src="'+portrait(r)+'"><div class="race-copy"><strong>'+r.name+'</strong><small>'+r.title+'</small><span class="tag">✦ Escolher linhagem ✦</span></div>';b.onclick=()=>chooseRace(r);$('#raceGrid').append(b);});
 const ATTRS=[{id:'strength',name:'Força',desc:'Dano físico, armas pesadas e capacidade de carga.'},{id:'agility',name:'Agilidade',desc:'Precisão, esquiva, velocidade e iniciativa.'},{id:'vitality',name:'Vitalidade',desc:'Saúde, resistência a ferimentos, venenos e esforço.'},{id:'intelligence',name:'Inteligência',desc:'Conhecimento, técnicas complexas e poder arcano.'},{id:'wisdom',name:'Sabedoria',desc:'Percepção, concentração, controle de mana e resistência mental.'},{id:'luck',name:'Sorte',desc:'Acertos críticos, achados raros e eventos favoráveis.'}];
 const baseAttributes={strength:5,agility:5,vitality:5,intelligence:5,wisdom:5,luck:5},allocated={strength:0,agility:0,vitality:0,intelligence:0,wisdom:0,luck:0};let pointsRemaining=12;
 function renderRaceBaseStats(r){
- const names={strength:'Força',agility:'Destreza',vitality:'Vitalidade',intelligence:'Inteligência',wisdom:'Sabedoria',luck:'Sorte'};
- const statIcons={strength:'⚔️',agility:'🪽',vitality:'❤️',intelligence:'🧠',wisdom:'✴️',luck:'🍀'};
- const statDesc={strength:'Poder físico',agility:'Reflexos e precisão',vitality:'Saúde e resistência',intelligence:'Conhecimento',wisdom:'Percepção arcana',luck:'Acasos favoráveis'};
- $('#racePointsLeft').textContent=pointsRemaining;
- $('#raceBaseStats').innerHTML=Object.keys(names).map(k=>{const v=baseAttributes[k]+(r.stats[k]||0)+allocated[k],pct=Math.max(0,Math.min(100,v/15*100));return '<div class="race-base-stat"><span class="race-stat-icon">'+statIcons[k]+'</span><div class="race-base-stat-main"><div class="race-base-stat-top"><b>'+names[k]+'</b><strong>'+v+'</strong></div><small class="race-stat-desc">'+statDesc[k]+'</small><div class="race-base-track"><div class="race-base-fill" style="width:'+pct+'%"></div></div></div><div class="race-stat-controls"><button type="button" data-race-stat="'+k+'" data-delta="-1" '+(allocated[k]===0?'disabled':'')+'>−</button><button type="button" data-race-stat="'+k+'" data-delta="1" '+(pointsRemaining===0||v>=15?'disabled':'')+'>+</button></div></div>';}).join('');
- $('#raceBaseStats').querySelectorAll('button[data-race-stat]').forEach(btn=>btn.onclick=()=>{const k=btn.dataset.raceStat,d=Number(btn.dataset.delta);if(d>0&&pointsRemaining>0&&effective(k)<15){allocated[k]++;pointsRemaining--;}else if(d<0&&allocated[k]>0){allocated[k]--;pointsRemaining++;}renderRaceBaseStats(selectedRace);renderAttributes();});
- const hp=30+(effective('vitality'))*5,mp=20+(effective('intelligence')+effective('wisdom'))*3,stamina=20+(effective('strength')+effective('agility'))*2;
- renderRadar();
- $('#raceBaseVitals').innerHTML='<div class="race-mini-radar"><div class="race-mini-radar-title">PERFIL DA BUILD</div><svg viewBox="0 0 320 300" role="img" aria-label="Gráfico em teia do perfil do personagem">'+$('#attributeRadar').innerHTML+'</svg><div class="race-mini-radar-legend"><span>Base geral</span><span>Sua build</span></div></div>';
- $('#toStats').disabled=pointsRemaining!==0;
+  const values={};
+  ATTRS.forEach(x=>values[x.id]=baseAttributes[x.id]+(r.stats[x.id]||0));
+  renderRadar();
+  $('#raceBaseStats').innerHTML='<div class="race-radar-panel"><div class="race-radar-heading">ATRIBUTOS NATURAIS</div><div class="race-radar-chart"><svg viewBox="0 0 320 300" role="img" aria-label="Gráfico em teia dos seis atributos básicos da raça">'+$('#attributeRadar').innerHTML+'</svg></div><div class="race-radar-caption">Valores iniciais · bônus raciais incluídos</div></div>';
+  $('#raceBaseVitals').innerHTML='';
+  $('#racePointsLeft').parentElement.style.display='none';
+  $('#toStats').disabled=false;
+  $('#creationHint').textContent='Escolha sua linhagem. Os atributos exibidos são valores iniciais e não podem ser alterados nesta etapa.';
 }
 function effective(k){return baseAttributes[k]+(selectedRace.stats[k]||0)+allocated[k];}
 function renderRadar(){
-const values=[
-Math.round((effective('strength')*.42+effective('agility')*.28+effective('intelligence')*.18+effective('vitality')*.12)/15*100),
-Math.round((effective('vitality')*.42+effective('wisdom')*.22+effective('agility')*.16+effective('strength')*.12+effective('luck')*.08)/15*100),
-Math.round((effective('wisdom')*.28+effective('intelligence')*.25+effective('luck')*.2+effective('vitality')*.15+effective('agility')*.12)/15*100),
-Math.round((effective('wisdom')*.34+effective('agility')*.25+effective('luck')*.25+effective('intelligence')*.16)/15*100),
-Math.round((effective('luck')*.4+effective('intelligence')*.2+effective('strength')*.15+effective('wisdom')*.15+effective('vitality')*.1)/15*100)
-];
-const labels=['Combate','Sobrevivência','Cooperação','Busca','Patrimônio'],base=Array(5).fill(Math.round(5/15*100));
-const cx=160,cy=137,R=91,angle=i=>-Math.PI/2+i*Math.PI*2/5;
+const ids=['strength','agility','vitality','intelligence','wisdom','luck'];
+const labels=['Força','Agilidade','Vitalidade','Inteligência','Sabedoria','Sorte'];
+const values=ids.map(k=>Math.round(effective(k)/15*100));
+const base=Array(6).fill(Math.round(5/15*100));
+const cx=160,cy=137,R=91,angle=i=>-Math.PI/2+i*Math.PI*2/6;
 const pt=(v,i)=>[cx+Math.cos(angle(i))*R*v/100,cy+Math.sin(angle(i))*R*v/100];
 let svg='';
 for(let level=20;level<=100;level+=20){const pts=labels.map((_,i)=>pt(level,i).join(',')).join(' ');svg+='<polygon points="'+pts+'" fill="none" stroke="#ffffff26" stroke-width="1"/>';}
-for(let i=0;i<5;i++){const p=pt(100,i);svg+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#ffffff30"/>';const lp=[cx+Math.cos(angle(i))*119,cy+Math.sin(angle(i))*119];svg+='<text x="'+lp[0]+'" y="'+(lp[1]+4)+'" fill="#e8dfca" font-size="10" text-anchor="middle">'+labels[i]+'</text>';}
+for(let i=0;i<6;i++){const p=pt(100,i);svg+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#ffffff30"/>';const lp=[cx+Math.cos(angle(i))*119,cy+Math.sin(angle(i))*119];svg+='<text x="'+lp[0]+'" y="'+(lp[1]+4)+'" fill="#e8dfca" font-size="10" text-anchor="middle">'+labels[i]+'</text>';}
 const polygon=(arr,color,opacity)=>'<polygon points="'+arr.map((v,i)=>pt(v,i).join(',')).join(' ')+'" fill="'+color+'" fill-opacity="'+opacity+'" stroke="'+color+'" stroke-width="2.5"/>';
 svg+=polygon(base,'#b9c5d0','.12')+polygon(values,'#e9c46a','.28');
-values.forEach((v,i)=>{const p=pt(v,i);svg+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#ffe09a" stroke="#17130b" stroke-width="1"/><text x="'+p[0]+'" y="'+(p[1]-8)+'" text-anchor="middle" fill="#fff1c4" font-size="10" font-weight="bold">'+v+'</text>';});
+values.forEach((v,i)=>{const p=pt(v,i);svg+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#ffe09a" stroke="#17130b" stroke-width="1"/><text x="'+p[0]+'" y="'+(p[1]-8)+'" text-anchor="middle" fill="#fff1c4" font-size="10" font-weight="bold">'+Math.round(v/100*15)+'</text>';});
 $('#attributeRadar').innerHTML=svg;
 }
 let portraitIdleTimer=null,portraitIdleRace='';
