@@ -59,3 +59,5 @@
 .choice:disabled,.free-input button:disabled{opacity:.45;cursor:wait}.free-input input:disabled{opacity:.6;cursor:wait}
 
 /* v13 — diagnóstico detalhado da conexão com o Mestre. */
+
+/* v14 — exibir código HTTP e detalhes da resposta do Mestre. */
