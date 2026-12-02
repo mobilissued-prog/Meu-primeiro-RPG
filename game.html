@@ -1181,7 +1181,7 @@ main{width:100%;height:100vh;height:100dvh;min-height:0;margin:0;padding:0;overf
 #raceStep .race-hero-caption .race-bonuses span{font-size:clamp(9px,1.15svh,12px)}
 #raceStep .race-hero-passive{display:none!important}
 #raceStep .race-side-title{font-size:clamp(10px,1.55svh,15px);margin-bottom:4px;padding-bottom:4px}
-#raceStep .race-grid{display:grid;grid-template-rows:repeat(6,minmax(0,1fr));gap:clamp(3px,.6svh,6px);overflow-y:auto;overscroll-behavior:contain;padding:2px}
+#raceStep .race-grid{display:grid;grid-template-rows:repeat(6,minmax(clamp(30px,8svh,38px),1fr));gap:clamp(3px,.6svh,6px);overflow-y:auto;overscroll-behavior:contain;padding:2px}
 #raceStep .race-card{grid-template-columns:clamp(30px,5svh,44px) minmax(0,1fr);gap:5px;padding:3px 5px}
 #raceStep .race-card strong{font-size:clamp(10px,1.5svh,14px)}#raceStep .race-card small{font-size:clamp(9px,1.2svh,11px);line-height:1.15}
 #raceStep .race-side-right .race-points{display:none!important}
@@ -1205,7 +1205,7 @@ main{width:100%;height:100vh;height:100dvh;min-height:0;margin:0;padding:0;overf
  #raceStep{grid-template-rows:minmax(0,1fr) clamp(34px,10svh,42px);gap:3px}
  #raceStep .race-side{padding:clamp(3px,1svh,6px)}#raceStep .race-card{grid-template-columns:clamp(27px,7svh,36px) minmax(0,1fr);gap:3px;padding:2px 3px}
  #raceStep .race-card strong{font-size:clamp(9px,2.8svh,12px)}#raceStep .race-card small{font-size:clamp(8px,2.4svh,10px)}
- #raceStep .race-hero>img{height:58%}#raceStep .race-hero-caption{max-height:46%;padding:3px 5px}
+ #raceStep .race-hero>img{height:54%}#raceStep .race-hero-caption{max-height:46%;padding:3px 5px}
  #raceStep .race-hero-caption h3{font-size:clamp(13px,3.7svh,18px)}#raceStep .race-hero-caption p{font-size:clamp(9px,2.5svh,11px);line-height:1.16}
  #raceStep .race-hero-caption .race-bonuses{gap:2px;margin-top:3px}#raceStep .race-hero-caption .race-bonuses span{font-size:clamp(8px,2.4svh,10px);padding:2px 4px}
  #raceStep .race-radar-chart{width:min(100%,32svh);max-height:calc(100% - 18px)}#raceStep .race-radar-caption{font-size:clamp(8px,2.3svh,10px)}
@@ -1214,7 +1214,7 @@ main{width:100%;height:100vh;height:100dvh;min-height:0;margin:0;padding:0;overf
  #raceStep .race-confirm .muted{font-size:clamp(9px,2.6svh,11px)}#raceStep .race-confirm #toStats{font-size:clamp(10px,2.8svh,13px)}
 }
 /* Status three columns; portrait tabs */
-#statusStep{width:100%;height:100vh;height:100dvh;min-height:0;max-height:100dvh;margin:0;padding:calc(4px + var(--safe-t)) calc(5px + var(--safe-r)) calc(5px + var(--safe-b)) calc(5px + var(--safe-l))!important;display:flex;flex-direction:column;gap:5px;overflow:hidden;background:linear-gradient(135deg,#060c15f5,#090f19ed);border:1px solid #e9c46a38}
+#statusStep{flex:1;height:100%;min-height:0;max-height:100%;margin:0;padding:calc(4px + var(--safe-t)) calc(5px + var(--safe-r)) calc(5px + var(--safe-b)) calc(5px + var(--safe-l))!important;display:flex;flex-direction:column;gap:5px;overflow:hidden;background:linear-gradient(135deg,#060c15f5,#090f19ed);border:1px solid #e9c46a38}
 #statusStep .status-head{flex:0 0 clamp(30px,7svh,42px);min-height:0;padding:2px 8px;align-items:center;border-bottom:1px solid #e9c46a35}
 #statusStep .status-head h2{margin:0;font-size:clamp(13px,2.4svh,22px)}#statusStep .status-head .muted{margin:2px 0 0;font-size:clamp(9px,1.2svh,12px)}
 #statusStep .points-left{min-width:70px;padding:3px 10px}#statusStep .points-left b{font-size:clamp(18px,3svh,28px)}
@@ -1273,6 +1273,20 @@ main{width:100%;height:100vh;height:100dvh;min-height:0;margin:0;padding:0;overf
  #statusStep .equipment-cards{grid-template-rows:repeat(3,minmax(0,1fr))}
  #statusStep .status-footer{grid-template-columns:minmax(0,1fr) minmax(0,1fr);flex-basis:auto;padding:5px 2px}
  #statusStep .status-footer .muted{grid-column:1/-1;grid-row:1}#statusStep .status-footer #backRace{grid-column:1;grid-row:2}#statusStep .status-footer #begin{grid-column:2;grid-row:2}
+}
+
+
+/* Guardas finais para viewport e rolagem dos painéis */
+#statusStep{flex:1;height:100%;max-height:100%;min-height:0}
+#statusStep .status-column,#statusStep .status-layout,#statusStep .attribute-list,#statusStep .equipment-cards{min-height:0}
+#raceStep .race-grid{grid-template-rows:repeat(6,minmax(clamp(30px,8svh,38px),1fr))}
+@media(orientation:landscape) and (max-height:500px){
+ #raceStep .race-grid{grid-template-rows:repeat(6,minmax(clamp(28px,7.5svh,34px),1fr))}
+ #raceStep .race-radar-chart{width:min(100%,36svh);max-height:calc(100% - 18px)}
+ #raceStep .race-radar-chart svg text{font-size:16px!important}
+ #statusStep .status-radar svg text{font-size:16px!important}
+ #statusStep .status-center{overflow-y:auto}
+ #statusStep .status-equipment{overflow-y:auto}
 }
 
 </style></head>
@@ -1354,7 +1368,7 @@ const baseAttributes={strength:5,agility:5,vitality:5,intelligence:5,wisdom:5,lu
 function renderRaceBaseStats(r){
   const values={};
   ATTRS.forEach(x=>values[x.id]=baseAttributes[x.id]+(r.stats[x.id]||0));
-  renderRadar();
+  const savedAllocation={...allocated};Object.keys(allocated).forEach(k=>allocated[k]=0);renderRadar();Object.assign(allocated,savedAllocation);
   $('#raceBaseStats').innerHTML='<div class="race-radar-panel"><div class="race-radar-heading">ATRIBUTOS NATURAIS</div><div class="race-radar-chart"><svg viewBox="0 0 320 300" role="img" aria-label="Gráfico em teia dos seis atributos básicos da raça">'+$('#attributeRadar').innerHTML+'</svg></div><div class="race-radar-caption">Valores iniciais · bônus raciais incluídos</div></div>';
   $('#raceBaseVitals').innerHTML='';
   $('#racePointsLeft').parentElement.style.display='none';
@@ -1393,8 +1407,8 @@ function renderAttributes(){
  const icons={strength:'⚔',agility:'➶',vitality:'♥',intelligence:'✧',wisdom:'◈',luck:'✦'};
  $('#attributeList').innerHTML=ATTRS.map(x=>{const v=effective(x.id),pct=Math.max(0,Math.min(100,v/15*100));return '<div class="attribute-row"><span class="attribute-icon">'+icons[x.id]+'</span><strong class="attribute-name">'+x.name+'</strong><div class="attribute-controls"><button type="button" data-stat="'+x.id+'" data-delta="-1" '+(allocated[x.id]===0?'disabled':'')+'>−</button><span class="attribute-value">'+v+'</span><button type="button" data-stat="'+x.id+'" data-delta="1" '+(pointsRemaining===0||v>=15?'disabled':'')+'>+</button></div><div class="attribute-track"><div class="attribute-fill" style="width:'+pct+'%"></div></div></div>';}).join('');
  $('#derivedGrid').innerHTML='<div class="derived-item"><b>'+(30+effective('vitality')*5)+'</b><span>PV máximos</span></div><div class="derived-item"><b>'+(20+(effective('intelligence')+effective('wisdom'))*3)+'</b><span>Mana máxima</span></div><div class="derived-item"><b>'+(20+(effective('strength')+effective('agility'))*2)+'</b><span>Vigor máximo</span></div>';renderRadar();
- const canUndo=equipmentSwapped&&pointsRemaining>=EQUIP_SWAP_POINTS;$('#undoEquipment').hidden=!equipmentSwapped;$('#undoEquipment').disabled=equipmentSwapped&&!canUndo;
- $('#equipmentMessage').textContent=swapWarning||(equipmentDecision==='pending'?'Escolha aceitar o kit ou trocá-lo por pontos.':equipmentDecision==='accepted'?'Kit aceito. Você começará com estes três itens.':'Kit recusado. Você começará sem equipamento e recebeu +'+EQUIP_SWAP_POINTS+' pontos.');
+ const canUndo=equipmentSwapped&&pointsRemaining>=EQUIP_SWAP_POINTS;$('#undoEquipment').hidden=!equipmentSwapped;$('#undoEquipment').disabled=false;
+ $('#equipmentMessage').textContent=swapWarning||(equipmentSwapped&&pointsRemaining<EQUIP_SWAP_POINTS?'Devolva os pontos extras para recuperar o equipamento':equipmentDecision==='pending'?'Escolha aceitar o kit ou trocá-lo por pontos.':equipmentDecision==='accepted'?'Kit aceito. Você começará com estes três itens.':'Kit recusado. Você começará sem equipamento e recebeu +'+EQUIP_SWAP_POINTS+' pontos.');
  $('#statusHint').textContent=pointsRemaining>0?'Ainda faltam '+pointsRemaining+' pontos para distribuir.':equipmentDecision==='pending'?'Escolha aceitar ou trocar o equipamento.':!$('#heroName').value.trim()?'Digite o nome do aventureiro.':'Tudo pronto para confirmar seu personagem.';
  $('#begin').disabled=pointsRemaining!==0||equipmentDecision==='pending'||!$('#heroName').value.trim();
  $('#attributeList').querySelectorAll('button[data-stat]').forEach(btn=>btn.onclick=()=>{const k=btn.dataset.stat,d=Number(btn.dataset.delta),min=baseAttributes[k]+(selectedRace.stats[k]||0);if(d>0&&pointsRemaining>0&&effective(k)<15){allocated[k]++;pointsRemaining--;}else if(d<0&&allocated[k]>0&&effective(k)>min){allocated[k]--;pointsRemaining++;}swapWarning='';renderAttributes();});
