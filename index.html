@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827">
+<title>Meu Primeiro RPG</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#172338;--line:#34445f;--gold:#e7bd70;--muted:#aab8ca;--red:#e45c65;--blue:#4b9bea}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#203653,#0b1220 65%);color:#f5f2e9;font:16px/1.5 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:22px 15px 40px}.eyebrow,.tag{color:var(--gold);font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(2rem,8vw,3rem);line-height:1.08;margin:8px 0}.muted{color:var(--muted)}.panel{background:linear-gradient(145deg,#1b2a42,#121d30);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 12px 30px #0004}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.avatar{font-size:3rem}.stat{margin:12px 0}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:.88rem;margin-bottom:5px}.bar{height:11px;background:#080e18;border-radius:20px;overflow:hidden}.fill{height:100%;transition:width .25s}.hp{background:var(--red)}.mp{background:var(--blue)}.xp{background:var(--gold)}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}button{border:1px solid #536783;background:#263a58;color:white;padding:12px;border-radius:12px;font-weight:700;font-size:.95rem}button.primary{background:#8b642e;border-color:#d6a64e}button:disabled{opacity:.4}.enemy{font-size:2.6rem}.log{min-height:75px;color:var(--muted);font-size:.92rem}.log p{margin:5px 0}@media(min-width:560px){.actions{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body><main>
+<div class="eyebrow">Uma nova aventura começa</div><h1>Meu Primeiro RPG</h1><p class="muted">Uma aventura de fantasia feita por você. Esta é a primeira versão jogável!</p>
+<section class="panel"><div class="row"><div><div class="tag">Aventureiro · nível <span id="level">1</span></div><h2 style="margin:4px 0">Sued</h2><div class="muted">Humano · Aprendiz</div></div><div class="avatar">🧙</div></div>
+<div class="stat"><div class="stathead"><span>❤️ Vida</span><b id="hpText">30 / 30</b></div><div class="bar"><div id="hpBar" class="fill hp" style="width:100%"></div></div></div>
+<div class="stat"><div class="stathead"><span>🔷 Mana</span><b id="mpText">12 / 12</b></div><div class="bar"><div id="mpBar" class="fill mp" style="width:100%"></div></div></div>
+<div class="stat"><div class="stathead"><span>✨ Experiência</span><b id="xpText">0 / 30</b></div><div class="bar"><div id="xpBar" class="fill xp" style="width:0%"></div></div></div></section>
+<section class="panel"><div class="row"><div><div class="tag">Encontro</div><h2 style="margin:4px 0">Slime da Floresta</h2><div class="muted">Uma criatura gelatinosa bloqueia o caminho.</div></div><div class="enemy">🟢</div></div>
+<div class="stat"><div class="stathead"><span>❤️ Vida do inimigo</span><b id="enemyText">20 / 20</b></div><div class="bar"><div id="enemyBar" class="fill hp" style="width:100%"></div></div></div>
+<div class="actions"><button class="primary" id="attack">⚔️ Ataque básico</button><button id="spell">🔮 Faísca mágica (4 MP)</button><button id="potion">🧪 Poção (+10 PV)</button></div></section>
+<section class="panel"><div class="row"><h3 style="margin:0">📜 Registro da aventura</h3><button id="restart">Recomeçar</button></div><div class="log" id="log" aria-live="polite"><p>Você entrou na floresta. O slime se aproxima!</p></div></section>
+<p class="muted" style="text-align:center;font-size:.8rem">Versão 0.1 · Feito para aprender passo a passo.</p></main>
+<script>
+const initial={hp:30,mp:12,xp:0,level:1,enemy:20,potions:2,won:false};let s={...initial};const el=id=>document.getElementById(id);
+function say(t){const p=document.createElement('p');p.textContent=t;el('log').prepend(p)}
+function render(){el('level').textContent=s.level;el('hpText').textContent=s.hp+' / 30';el('mpText').textContent=s.mp+' / 12';el('xpText').textContent=s.xp+' / 30';el('enemyText').textContent=Math.max(0,s.enemy)+' / 20';el('hpBar').style.width=s.hp/30*100+'%';el('mpBar').style.width=s.mp/12*100+'%';el('xpBar').style.width=s.xp/30*100+'%';el('enemyBar').style.width=Math.max(0,s.enemy)/20*100+'%';let done=s.hp<=0||s.won;['attack','spell','potion'].forEach(id=>el(id).disabled=done);el('spell').disabled=done||s.mp<4;el('potion').disabled=done||s.potions<1||s.hp>=30}
+function enemyTurn(){if(s.enemy<=0||s.hp<=0)return;s.hp=Math.max(0,s.hp-4);say('O slime ataca e causa 4 de dano.');if(!s.hp)say('Você desmaiou! Toque em Recomeçar para tentar novamente.');render()}
+function victory(){if(s.enemy<=0&&!s.won){s.won=true;s.xp+=15;say('Vitória! Você ganhou 15 XP.');if(s.xp>=30){s.level++;s.xp-=30;say('Você subiu para o nível '+s.level+'!')}}}
+el('attack').onclick=()=>{let d=5+Math.floor(Math.random()*4);s.enemy=Math.max(0,s.enemy-d);say('Você ataca e causa '+d+' de dano.');victory();if(!s.won)enemyTurn();render()};
+el('spell').onclick=()=>{if(s.mp<4)return;s.mp-=4;let d=9+Math.floor(Math.random()*5);s.enemy=Math.max(0,s.enemy-d);say('Sua faísca mágica causa '+d+' de dano!');victory();if(!s.won)enemyTurn();render()};
+el('potion').onclick=()=>{if(!s.potions||s.hp>=30)return;s.potions--;s.hp=Math.min(30,s.hp+10);say('Você usou uma poção. Restam '+s.potions+'.');enemyTurn();render()};
+el('restart').onclick=()=>{s={...initial};el('log').innerHTML='';say('Você voltou ao início da floresta. O slime se aproxima!');render()};render();
+</script></body></html>
