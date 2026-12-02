@@ -471,6 +471,7 @@ button.primary:not(:disabled):active{transform:scale(.98)}
 #raceStep .race-card .tag{display:none}
 #raceStep .race-card.selected{border:2px solid #ffc95e;background:linear-gradient(90deg,#68451c,#1c1710 85%);box-shadow:0 0 15px #ffbd3c99,inset 0 0 12px #f4c35b44}
 #raceStep .race-card.selected:before{border-color:#ffe39c;box-shadow:0 0 14px #ffc45d}
+#raceStep .race-hero:before,#raceStep .race-hero:after{display:none!important}
 #raceStep .race-hero{position:relative;min-width:0;min-height:0;height:100%;overflow:hidden;border:0;background:linear-gradient(180deg,#26313c,#10151c 66%,#090a0d);box-shadow:none;isolation:isolate}
 #raceStep .race-hero-world{position:absolute;inset:0;background:linear-gradient(90deg,#090d14a8,transparent 35%,transparent 70%,#090d14a8),linear-gradient(0deg,#080a0ee8,transparent 30%),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=85') center/cover;z-index:-2}
 #raceStep .race-hero-runes{position:absolute;left:50%;bottom:3%;width:min(78%,520px);aspect-ratio:1;border:3px solid #e8ad39;border-radius:50%;transform:translateX(-50%);background:repeating-radial-gradient(circle,transparent 0 34px,#e6a62b24 35px 37px),conic-gradient(from 0deg,transparent,#f3bd4d55,transparent,#f3bd4d55,transparent);box-shadow:0 0 15px #f0ad32,0 0 50px #e6a52e66,inset 0 0 28px #f0ad3244;z-index:-1}
@@ -641,7 +642,6 @@ $('#raceHeroPassive').textContent='Talento racial: '+r.passive;
 $('#raceLoreTitle').textContent=r.name+' — '+r.title;
 $('#raceLoreText').textContent=r.desc+' '+r.passive+'.';
 $('#raceLoreSigil').textContent=({human:'✥',elf:'ᛝ',dwarf:'⚒',dragonkin:'♜',beastkin:'❖',fae:'✧'})[r.id]||'✦';
-renderRaceBaseStats(r);
 $('#creationHint').textContent='Distribua os 12 pontos de atributo e confirme sua linhagem.';
 renderRaceBaseStats(r);
 }
