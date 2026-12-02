@@ -1289,6 +1289,17 @@ main{width:100%;height:100vh;height:100dvh;min-height:0;margin:0;padding:0;overf
  #statusStep .status-equipment{overflow-y:auto}
 }
 
+
+@media(orientation:portrait){
+ body.status-active #create>*{visibility:visible!important}
+ body.status-active #create:after{display:none!important}
+ body.status-active #raceStep{display:none!important}
+ body.status-active #statusStep{visibility:visible!important;display:flex!important}
+ body.status-active .creator-header{display:none!important}
+}
+body.status-active .creator-header{display:none!important}
+body.status-active #statusStep{flex:1;height:100%;max-height:100%;min-height:0}
+
 </style></head>
 <body><main>
 <section class="panel" id="create">
@@ -1413,11 +1424,11 @@ function renderAttributes(){
  $('#begin').disabled=pointsRemaining!==0||equipmentDecision==='pending'||!$('#heroName').value.trim();
  $('#attributeList').querySelectorAll('button[data-stat]').forEach(btn=>btn.onclick=()=>{const k=btn.dataset.stat,d=Number(btn.dataset.delta),min=baseAttributes[k]+(selectedRace.stats[k]||0);if(d>0&&pointsRemaining>0&&effective(k)<15){allocated[k]++;pointsRemaining--;}else if(d<0&&allocated[k]>0&&effective(k)>min){allocated[k]--;pointsRemaining++;}swapWarning='';renderAttributes();});
 }
-function enterStats(){if(!selectedRace)return;equipmentKit=rollEquipment(selectedRace);equipmentDecision='pending';equipmentSwapped=false;extraSwapPoints=0;swapWarning='';$('#raceStep').classList.add('hidden');$('#statusStep').classList.remove('hidden');renderEquipment();renderAttributes();setStatusTab('character');}
+function enterStats(){if(!selectedRace)return;equipmentKit=rollEquipment(selectedRace);equipmentDecision='pending';equipmentSwapped=false;extraSwapPoints=0;swapWarning='';$('#raceStep').classList.add('hidden');$('#statusStep').classList.remove('hidden');document.body.classList.add('status-active');renderEquipment();renderAttributes();setStatusTab('character');}
 function setStatusTab(tab){document.querySelectorAll('[data-status-tab]').forEach(b=>b.classList.toggle('active',b.dataset.statusTab===tab));document.querySelectorAll('[data-status-panel]').forEach(p=>p.classList.toggle('active',p.dataset.statusPanel===tab));}
 function rollEquipment(r){const weapons=[{name:'Espada curta gasta',bonus:'+1 em ataques corpo a corpo'},{name:'Adaga simples',bonus:'+1 em iniciativa'},{name:'Cajado de madeira',bonus:'+1 em foco arcano'},{name:'Arco simples',bonus:'+1 em ataques à distância'},{name:'Machado de mão',bonus:'+1 em impacto'}],armor=[{name:'Túnica reforçada',bonus:'+1 proteção leve'},{name:'Colete de couro',bonus:'+1 defesa física'}],items=[{name:'Poção pequena de cura',bonus:'Recupera uma pequena quantidade de PV'},{name:'Tocha',bonus:'Ilumina áreas escuras'},{name:'Corda resistente',bonus:'+1 em utilidade durante exploração'}];const pick=a=>a[Math.floor(Math.random()*a.length)];let wp=weapons.slice();if(r.id==='dwarf')wp=[weapons[4],weapons[0],weapons[1],weapons[2],weapons[3]];if(r.id==='elf'||r.id==='fae')wp=[weapons[2],weapons[3],weapons[1],weapons[0],weapons[4]];return [{slot:'Arma',...pick(wp)},{slot:'Armadura',...pick(armor)},{slot:'Item',...pick(items)}].map(x=>({...x,rarity:'Comum'}));}
 function renderEquipment(){$('#equipCards').innerHTML=equipmentKit.map(x=>'<article class="equipment-card"><div class="equipment-art"><span>ARTE DO ITEM</span></div><div class="equipment-card-info"><span class="equipment-slot">'+x.slot+'</span><h3>'+x.name+'</h3><span class="equipment-rarity">Comum</span><p>'+x.bonus+'</p></div></article>').join('');$('#equipCards').classList.toggle('refused',equipmentSwapped);$('#acceptEquipment').disabled=equipmentDecision==='accepted'||equipmentSwapped;$('#swapEquipment').disabled=equipmentSwapped||equipmentDecision==='accepted';}
-$('#toStats').onclick=enterStats;$('#backRace').onclick=()=>{$('#statusStep').classList.add('hidden');$('#raceStep').classList.remove('hidden');};
+$('#toStats').onclick=enterStats;$('#backRace').onclick=()=>{$('#statusStep').classList.add('hidden');$('#raceStep').classList.remove('hidden');document.body.classList.remove('status-active');};
 document.querySelectorAll('[data-status-tab]').forEach(b=>b.onclick=()=>setStatusTab(b.dataset.statusTab));
 $('#acceptEquipment').onclick=()=>{equipmentDecision='accepted';equipmentSwapped=false;extraSwapPoints=0;swapWarning='';renderEquipment();renderAttributes();};
 $('#swapEquipment').onclick=()=>{if(equipmentDecision==='accepted')return;equipmentDecision='swapped';equipmentSwapped=true;extraSwapPoints=EQUIP_SWAP_POINTS;pointsRemaining+=EQUIP_SWAP_POINTS;swapWarning='';renderEquipment();renderAttributes();};
