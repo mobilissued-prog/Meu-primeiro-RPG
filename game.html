@@ -1009,6 +1009,38 @@ main{width:100%;max-width:none;height:100svh;min-height:0;margin:0;padding:0;dis
 @keyframes raceHeroBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){#raceStep .race-hero>img{animation:none}}
 
+
+/* Gráfico em teia compacto no lugar da barra de recursos da criação */
+#raceStep .race-base-vitals{
+  grid-column:3;grid-row:3;min-width:0;min-height:0;
+  display:flex;align-items:center;justify-content:center;
+  padding:2px 6px;overflow:hidden;
+  background:linear-gradient(145deg,rgba(8,15,27,.97),rgba(17,25,37,.94));
+  border:1px solid var(--race-line)
+}
+#raceStep .race-mini-radar{
+  width:100%;height:100%;min-width:0;min-height:0;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:14px minmax(0,1fr);align-items:center;gap:0 6px
+}
+#raceStep .race-mini-radar-title{
+  grid-column:1/-1;text-align:center;color:var(--race-gold);
+  font:clamp(8px,1.05svh,10px) Cinzel,Georgia,serif;letter-spacing:.13em
+}
+#raceStep .race-mini-radar svg{
+  grid-column:1;grid-row:2;display:block;width:100%;height:100%;
+  max-height:100%;overflow:visible
+}
+#raceStep .race-mini-radar-legend{
+  grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:5px;
+  color:var(--race-muted);font:clamp(8px,1svh,10px) Georgia,serif;white-space:nowrap
+}
+#raceStep .race-mini-radar-legend span:last-child{color:var(--race-gold-light)}
+@media(orientation:landscape) and (max-height:430px){
+  #raceStep .race-mini-radar{grid-template-rows:11px minmax(0,1fr);gap:0 3px}
+  #raceStep .race-mini-radar-legend{font-size:8px;gap:2px}
+}
+
 </style></head>
 <body><main>
 <section class="panel" id="create">
@@ -1103,7 +1135,8 @@ function renderRaceBaseStats(r){
  $('#raceBaseStats').innerHTML=Object.keys(names).map(k=>{const v=baseAttributes[k]+(r.stats[k]||0)+allocated[k],pct=Math.max(0,Math.min(100,v/15*100));return '<div class="race-base-stat"><span class="race-stat-icon">'+statIcons[k]+'</span><div class="race-base-stat-main"><div class="race-base-stat-top"><b>'+names[k]+'</b><strong>'+v+'</strong></div><small class="race-stat-desc">'+statDesc[k]+'</small><div class="race-base-track"><div class="race-base-fill" style="width:'+pct+'%"></div></div></div><div class="race-stat-controls"><button type="button" data-race-stat="'+k+'" data-delta="-1" '+(allocated[k]===0?'disabled':'')+'>−</button><button type="button" data-race-stat="'+k+'" data-delta="1" '+(pointsRemaining===0||v>=15?'disabled':'')+'>+</button></div></div>';}).join('');
  $('#raceBaseStats').querySelectorAll('button[data-race-stat]').forEach(btn=>btn.onclick=()=>{const k=btn.dataset.raceStat,d=Number(btn.dataset.delta);if(d>0&&pointsRemaining>0&&effective(k)<15){allocated[k]++;pointsRemaining--;}else if(d<0&&allocated[k]>0){allocated[k]--;pointsRemaining++;}renderRaceBaseStats(selectedRace);renderAttributes();});
  const hp=30+(effective('vitality'))*5,mp=20+(effective('intelligence')+effective('wisdom'))*3,stamina=20+(effective('strength')+effective('agility'))*2;
- $('#raceBaseVitals').innerHTML='<div class="race-base-vital"><span>❤️ PV</span><b>'+hp+'</b></div><div class="race-base-vital"><span>💎 Mana</span><b>'+mp+'</b></div><div class="race-base-vital"><span>❖ Vigor</span><b>'+stamina+'</b></div><div class="race-base-vital"><span>✦ XP</span><b>0 / 100</b></div>';
+ renderRadar();
+ $('#raceBaseVitals').innerHTML='<div class="race-mini-radar"><div class="race-mini-radar-title">PERFIL DA BUILD</div><svg viewBox="0 0 320 300" role="img" aria-label="Gráfico em teia do perfil do personagem">'+$('#attributeRadar').innerHTML+'</svg><div class="race-mini-radar-legend"><span>Base geral</span><span>Sua build</span></div></div>';
  $('#toStats').disabled=pointsRemaining!==0;
 }
 function effective(k){return baseAttributes[k]+(selectedRace.stats[k]||0)+allocated[k];}
