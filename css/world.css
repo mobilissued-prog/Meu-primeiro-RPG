@@ -181,3 +181,14 @@
 .world-map.map-info-hidden .world-map-info{display:none!important}
 .world-map:not(.map-info-hidden) .world-map-body{grid-template-columns:minmax(0,1fr) 145px!important}
 @media(max-width:560px){.world-map:not(.map-info-hidden) .world-map-body{grid-template-columns:minmax(0,1fr) 125px!important}}
+
+
+/* v25: mapa enquadrado na tela inteira; descrição contextual ao selecionar */
+.world-map.map-info-hidden .world-map-body{grid-template-columns:minmax(0,1fr)!important}
+.world-map.map-info-hidden .world-map-info{display:none!important}
+.world-map:not(.map-info-hidden) .world-map-body{grid-template-columns:minmax(0,1fr) min(30vw,230px)!important}
+.world-map-art{width:100%;height:100%;min-width:0;min-height:0;overflow:auto!important;touch-action:none!important;background:#c9b88e}
+.world-map-art .lith-map-canvas{position:relative;width:1000px;height:706px;transform-origin:top left}
+.world-map-art .lith-map-base{position:absolute;inset:0;width:1000px;height:706px;object-fit:cover}
+.world-map-art .lith-map-canvas>svg{position:absolute;inset:0;width:1000px!important;height:706px!important;min-width:1000px!important;min-height:706px!important}
+@media(max-width:560px){.world-map:not(.map-info-hidden) .world-map-body{grid-template-columns:minmax(0,1fr) min(34vw,165px)!important}}
