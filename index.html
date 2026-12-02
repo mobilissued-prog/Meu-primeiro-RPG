@@ -219,9 +219,10 @@
 <nav class="dock menu" id="menu">
   <button class="btn" style="--i:0" data-action="play">Jogar</button>
   <button class="btn" style="--i:1" data-action="load" id="btnLoad">Carregar jogo</button>
-  <button class="btn" style="--i:2" data-action="options">Opções</button>
-  <button class="btn" style="--i:3" data-action="credits">Créditos</button>
-  <button class="btn" style="--i:4" data-action="quit">Sair</button>
+  <button class="btn" style="--i:2" data-action="deleteSave" id="btnDeleteSave">Excluir jogo salvo</button>
+  <button class="btn" style="--i:3" data-action="options">Opções</button>
+  <button class="btn" style="--i:4" data-action="credits">Créditos</button>
+  <button class="btn" style="--i:5" data-action="quit">Sair</button>
 </nav>
 
 <!-- Escolha do reino -->
@@ -450,6 +451,7 @@ const hasCampaignSave = () => {
   } catch(e) { return false; }
 };
 $('#btnLoad').disabled = false;
+$('#btnDeleteSave').disabled = !hasCampaignSave();
 
 function requestLandscape(){
   try {
@@ -501,6 +503,22 @@ function loadGame(){
     return;
   }
   location.href = 'world.html';
+}
+function deleteSavedGame(){
+  if(!hasCampaignSave()) {
+    openPanel('Nenhum jogo salvo', '<p>Nenhum jogo salvo.</p>');
+    return;
+  }
+  if(!window.confirm('Excluir a campanha salva? Esta ação apagará seu personagem e todo o progresso.')) return;
+  try {
+    localStorage.removeItem('lithernia_character_v1');
+    localStorage.removeItem('lithernia_world_v1');
+    localStorage.removeItem(GAME.saveKey);
+    $('#btnDeleteSave').disabled = true;
+    openPanel('Jogo salvo excluído', '<p>A campanha foi apagada deste aparelho.</p>');
+  } catch(e) {
+    openPanel('Não foi possível excluir', '<p>O armazenamento do navegador não permitiu apagar a campanha. Tente novamente.</p>');
+  }
 }
 function quitGame(){
   try { window.close(); } catch(e){}
@@ -561,6 +579,7 @@ document.querySelectorAll('#menu .btn').forEach(b => {
       setView('realms');
     }
     else if(a === 'load') loadGame();
+    else if(a === 'deleteSave') deleteSavedGame();
     else if(a === 'options') showOptions();
     else if(a === 'credits') openPanel('Créditos', `<p>${GAME.credits}</p>`);
     else if(a === 'quit') quitGame();
