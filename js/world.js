@@ -181,3 +181,5 @@ function startOpeningAction(){const input=$opt("freeActionInput");if(!input)retu
 
 async function init(){try{await loadData();let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){diagnostic(KEY,e)}state=normalize(saved);state.aiResumo=state.aiResumo||"";state.aiHistorico=Array.isArray(state.aiHistorico)?state.aiHistorico:[];state.aiInteracoes=Number(state.aiInteracoes)||0;state.aiEscolhas=Array.isArray(state.aiEscolhas)?state.aiEscolhas:[];state.aiLocalNome=state.aiLocalNome||"";state.aiBusy=false;wire();renderHeader();renderCharacter();renderLocation();startIntro();save(true)}catch(e){diagnostic("js/world.js · função init()",e);const chat=document.getElementById("chat"),choices=document.getElementById("choices");if(chat)chat.innerHTML='<div class="bubble narrator">A jornada não pôde ser iniciada. Veja o diagnóstico exibido na tela.</div>';if(choices)choices.innerHTML='<button class="choice" onclick="location.reload()">Tentar novamente</button>'}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>init(),{once:true});else init();
+
+/* v16 — versão sincronizada com a barra de ação reorganizada. */
