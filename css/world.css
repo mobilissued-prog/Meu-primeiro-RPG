@@ -113,3 +113,9 @@
 .free-input #openMap{order:0}
 .free-input input{order:1}
 .free-input #sendAction{order:2}
+
+.map-head-actions{display:flex;align-items:center;gap:6px}.map-head-actions button{padding:7px 10px;border:1px solid #b08a51;background:#17120e;color:#f0d7a1;font:10px 'Cinzel',serif;white-space:nowrap}
+.map-place.fortress .pin{fill:#4b505c}.map-place.lake .pin{fill:#4d8990}.map-place.swamp .pin{fill:#48533b}.map-place.port .pin{fill:#8a5730}.map-place.sea .pin{fill:#397b91}.map-place.mountain .pin{fill:#68717c}
+.world-map-art svg .map-place text{font-size:12px}
+@media(max-width:760px){.world-map-body{grid-template-columns:minmax(0,1fr) 205px}.map-head-actions button{padding:6px 7px;font-size:9px}.world-map-head strong{font-size:13px}}
+@media(max-width:560px){.world-map-body{grid-template-columns:minmax(0,1fr) 165px}.world-map-info{padding:8px;font-size:11px}.map-info-title{font-size:15px}.world-map-head{padding:6px}.world-map-head strong{font-size:11px}.map-head-actions button{font-size:8px;padding:5px}}
