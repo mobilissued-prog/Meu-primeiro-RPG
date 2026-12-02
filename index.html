@@ -22,7 +22,7 @@
   /* ---------- Arte principal (a câmera de zoom mexe no .zoom) ---------- */
   .art-wrap { position:fixed; inset:0; overflow:hidden; }
   .zoom { position:absolute; inset:0; transform-origin:0 0; will-change:transform; }
-  .art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 42%;
+  .art { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center center;
     opacity:0; transition:opacity 2.5s ease; }
   .art.ready { opacity:1; }
 
@@ -346,7 +346,7 @@ function place(el, cxp, cyp, w, h){
 function geom(){
   DPR = Math.min(devicePixelRatio||1, 2);
   W = wrap.clientWidth; H = wrap.clientHeight; portrait = portraitMQ.matches;
-  S = Math.max(W/IW, H/IH); offX = (W-IW*S)*.5; offY = (H-IH*S)*.42;
+  S = Math.min(W/IW, H/IH); offX = (W-IW*S)*.5; offY = (H-IH*S)*.5;
   cv.width = W*DPR; cv.height = H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
   const n = reduced ? 10 : Math.min(70, Math.round(W*H/16000));
   motes = Array.from({length:n}, () => newMote(true));
@@ -368,8 +368,8 @@ function frame(now){
   cx += (tx-cx)*.04; cy += (ty-cy)*.04;
   w += (wT-w)*Math.min(1, dt*2.4); if(Math.abs(wT-w) < .001) w = wT;
 
-  const kb = 1.07 + (reduced ? 0 : .025*Math.sin(t*.07));
-  const zs = 1 + ((portrait ? 2.1 : 2.4) - 1)*w;
+  const kb = 1.015 + (reduced ? 0 : .012*Math.sin(t*.07));
+  const zs = 1 + ((portrait ? 1.28 : 1.42) - 1)*w;
   const A = zs*kb, par = 1 - .75*w;
   let Bx = zs*(W/2)*(1-kb) - cx*W*.012*par;
   let By = zs*(H/2)*(1-kb) - cy*H*.008*par;
