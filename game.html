@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d13"><title>Lithernia — Jornada</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e9c46a;--ink:#f1e6c8;--panel:rgba(9,13,20,.9);--line:rgba(233,196,106,.35)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#263342,#090d13 65%);color:var(--ink);font-family:'Cinzel',Georgia,serif;padding:18px}
+main{width:min(900px,100%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1,h2{color:var(--gold);letter-spacing:.12em}h1{font-size:clamp(1.3rem,4vw,2rem)}.sub{font:italic 1rem Georgia;opacity:.75}
+.panel{background:var(--panel);border:1px solid var(--line);padding:20px;margin:16px 0;box-shadow:0 12px 40px #0008}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#ffffff0b;padding:12px;border:1px solid #ffffff18}.stat b{display:block;margin-bottom:8px;font-size:.8rem}
+.track{height:9px;background:#ffffff20;border-radius:20px;overflow:hidden}.fill{height:100%;width:100%;background:#c94c4c}.mp{background:#378add}.st{background:#1d9e75}.xp{background:#e9a23b}
+button,input{font:inherit}button{background:#171d29;border:1px solid var(--line);color:var(--ink);padding:12px 16px;cursor:pointer;margin:5px 5px 5px 0}button.primary{background:#554322;border-color:var(--gold)}button:disabled{opacity:.4}
+input{width:100%;padding:12px;background:#0a101a;color:white;border:1px solid var(--line);margin:8px 0 14px}
+.choice{display:block;width:100%;text-align:left;padding:15px;margin:10px 0;background:#111a25}.muted{opacity:.7;font:1rem Georgia;line-height:1.6}.log{min-height:60px;line-height:1.6;font:1rem Georgia}.hidden{display:none!important}
+@media(max-width:600px){body{padding:12px}.stats{grid-template-columns:repeat(2,1fr)}.panel{padding:15px}}
+</style></head>
+<body><main>
+<div class="top"><div><div class="sub">O véu da eternidade</div><h1 id="realmTitle">Lithernia</h1></div><button id="menuBtn">Voltar ao título</button></div>
+<section class="panel" id="create"><h2>Uma nova jornada</h2><p class="muted">Antes de atravessar o véu, escolha como será chamado. Sua jornada será salva automaticamente neste aparelho.</p><label for="heroName">Nome do aventureiro</label><input id="heroName" maxlength="24" value="Aventureiro" autocomplete="nickname"><button class="primary" id="begin">Começar aventura</button></section>
+<section class="panel hidden" id="hud"><div class="top"><div><h2 id="heroLabel">Aventureiro</h2><div class="muted" id="realmLabel"></div></div><div>Nível <b id="level">1</b></div></div>
+<div class="stats">
+<div class="stat"><b>PV <span id="hpText">30/30</span></b><div class="track"><div class="fill" id="hpBar"></div></div></div>
+<div class="stat"><b>Mana <span id="mpText">20/20</span></b><div class="track"><div class="fill mp" id="mpBar"></div></div></div>
+<div class="stat"><b>Vigor <span id="stText">20/20</span></b><div class="track"><div class="fill st" id="stBar"></div></div></div>
+<div class="stat"><b>XP <span id="xpText">0/100</span></b><div class="track"><div class="fill xp" id="xpBar"></div></div></div>
+</div></section>
+<section class="panel hidden" id="scene"><h2 id="sceneTitle">A chegada</h2><p class="muted" id="story"></p><div id="choices"></div><p class="log" id="log" aria-live="polite"></p></section>
+<section class="panel hidden" id="savePanel"><button id="saveBtn">Salvar agora</button><button id="resetBtn">Apagar este progresso</button><span class="muted" id="saveStatus">Salvamento automático ativo.</span></section>
+</main>
+<script>
+(()=>{'use strict';
+const KEY='lithernia_save_v1', qs=new URLSearchParams(location.search), id=qs.get('reino')||'eldrador';
+const realms={eldrador:['Eldrador','O Reino das Raízes Antigas'],galvorn:['Galvorn','A Cidade do Lago Eterno'],moridhul:['Moridhul','A Fortaleza das Montanhas Sombrias']};
+const realm=realms[id]||realms.eldrador; let save=null;
+const $=s=>document.querySelector(s);
+function persist(){save.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(save));$('#saveStatus').textContent='Progresso salvo neste aparelho.';}catch(e){$('#saveStatus').textContent='Não foi possível salvar. Verifique o armazenamento do navegador.';}}
+function bar(key,max){const n=Math.max(0,Math.min(100,save[key]/save[max]*100));$('#'+({hp:'hpBar',mp:'mpBar',stamina:'stBar',xp:'xpBar'}[key])).style.width=n+'%';}
+function render(){$('#heroLabel').textContent=save.characterName;$('#level').textContent=save.level;$('#realmLabel').textContent=realm[0]+' · '+realm[1];$('#hpText').textContent=save.hp+'/'+save.maxHp;$('#mpText').textContent=save.mp+'/'+save.maxMp;$('#stText').textContent=save.stamina+'/'+save.maxStamina;$('#xpText').textContent=save.xp+'/100';bar('hp','maxHp');bar('mp','maxMp');bar('stamina','maxStamina');$('#xpBar').style.width=Math.min(100,save.xp)+'%';}
+function showScene(title,story,choices){$('#sceneTitle').textContent=title;$('#story').textContent=story;$('#choices').replaceChildren();choices.forEach(c=>{const b=document.createElement('button');b.className='choice';b.textContent=c.label;b.onclick=()=>c.run();$('#choices').append(b);});}
+function arrival(){save.scene='arrival';persist();showScene('A chegada','Uma brisa fria atravessa as árvores. Você desperta numa trilha antiga, sob um céu que parece desconhecido. Ao longe, uma estrada desce em direção a um povoado. O que fará?',[
+{label:'Examinar os arredores',run:()=>{save.xp=Math.min(100,save.xp+10);$('#log').textContent='Você observa marcas recentes na terra e encontra o caminho mais seguro. +10 XP.';persist();render();}},
+{label:'Seguir pela estrada até o povoado',run:()=>{save.scene='road';save.xp=Math.min(100,save.xp+5);$('#log').textContent='Você decide avançar com cautela. +5 XP.';persist();render();showScene('A estrada','A trilha se abre diante de você. O povoado ainda está distante, mas uma fumaça fina sobe atrás das colinas.',[{label:'Continuar explorando a região',run:()=>{save.hp=Math.max(1,save.hp-2);save.xp=Math.min(100,save.xp+15);$('#log').textContent='Uma queda leve numa encosta: -2 PV. Você aprende com o terreno: +15 XP.';persist();render();}},{label:'Voltar ao ponto de chegada',run:arrival}]);}}
+]);}
+function start(){save={version:1,realmId:id,realmName:realm[0],characterName:($('#heroName').value.trim()||'Aventureiro'),level:1,xp:0,hp:30,maxHp:30,mp:20,maxMp:20,stamina:20,maxStamina:20,scene:'arrival',createdAt:Date.now(),updatedAt:Date.now()};$('#create').classList.add('hidden');$('#hud').classList.remove('hidden');$('#scene').classList.remove('hidden');$('#savePanel').classList.remove('hidden');render();arrival();}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.realmId){save=x;const r=realms[x.realmId]||realm;$('#realmTitle').textContent=r[0];$('#create').classList.add('hidden');$('#hud').classList.remove('hidden');$('#scene').classList.remove('hidden');$('#savePanel').classList.remove('hidden');render();if(save.scene==='road')showScene('A estrada','Você está na estrada a caminho do povoado. A jornada continua.',[{label:'Voltar ao ponto de chegada',run:arrival},{label:'Explorar a estrada',run:()=>{save.xp=Math.min(100,save.xp+10);persist();render();$('#log').textContent='+10 XP por explorar.';}}]);else arrival();return true;}}catch(e){}return false;}
+$('#begin').onclick=start;$('#menuBtn').onclick=()=>location.href='index.html';$('#saveBtn').onclick=persist;$('#resetBtn').onclick=()=>{if(confirm('Apagar todo o progresso salvo neste aparelho?')){localStorage.removeItem(KEY);location.href='index.html';}};
+$('#realmTitle').textContent=realm[0];if(qs.has('novo')){$('#heroName').value='Aventureiro';}else if(!load()){$('#create').classList.remove('hidden');}
+})();
+</script></body></html>
