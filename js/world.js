@@ -77,10 +77,10 @@ function traceMapRoute(p){
  const path=$("mapRoutePreview");if(path){path.setAttribute("d","M"+start.x+" "+start.y+" Q"+((start.x+p.x)/2)+" "+(Math.min(start.y,p.y)-55)+" "+p.x+" "+p.y);path.style.display="block"}
  const note=$opt("mapRouteNote");if(note)note.textContent="Rota ilustrativa a partir da sua posição atual → "+p.name+". A distância e o tempo serão calculados quando o sistema de viagens estiver integrado.";
 }
-let lithMapZoom=1.45;
+let lithMapZoom=.55;
 function setLithMapZoom(next){
  const art=$("worldMapArt"),canvas=art&&art.querySelector(".lith-map-canvas");if(!canvas)return;
- const old=lithMapZoom;lithMapZoom=Math.max(.75,Math.min(3.2,next));
+ const old=lithMapZoom;lithMapZoom=Math.max(.35,Math.min(3.2,next));
  const cx=(art.scrollLeft+art.clientWidth/2)/old,cy=(art.scrollTop+art.clientHeight/2)/old;
  canvas.style.zoom=String(lithMapZoom);
  art.scrollLeft=Math.max(0,cx*lithMapZoom-art.clientWidth/2);
@@ -240,14 +240,14 @@ const AETHELIA_PLACES=[
  {id:"nordhjem",name:"Nordhjem",kind:"fortress",x:1335,y:95,region:"Reinos de Skeld",subtitle:"A Fortaleza dos Fiordes",desc:"Bastião dos clãs do extremo norte, construído sobre falésias geladas. Seus navios cruzam mares difíceis em busca de comércio e conquistas.",terrain:"Fiordes, gelo e montanhas"},
  {id:"caladorn",name:"Caladorn",kind:"city",x:1100,y:465,region:"Reino de Caladorn",subtitle:"A Cidade das Sete Pontes",desc:"Reino fluvial rico em agricultura, universidades e comércio. Suas cidades são ligadas por pontes monumentais e canais navegáveis.",terrain:"Planícies fluviais"},
  {id:"zafira",name:"Zafira",kind:"city",x:1365,y:695,region:"Sultanatos de Zafira",subtitle:"A Joia do Deserto",desc:"Cidade-estado cercada por muralhas claras, bazares e jardins irrigados. Controla caravanas que atravessam o grande deserto meridional.",terrain:"Deserto, dunas e oásis"},
- {id:"tharok",name:"Tharok",kind:"fortress",x:1090,y:825,region:"Domínios de Tharok",subtitle:"O Trono de Basalto",desc:"Fortaleza anã escavada em uma cadeia vulcânica. Suas forjas são famosas, mas suas minas profundas escondem perigos antigos.",terrain:"Vulcões e cavernas"},
+ {id:"tharok",name:"Tharok",kind:"fortress",x:1090,y:720,region:"Domínios de Tharok",subtitle:"O Trono de Basalto",desc:"Fortaleza anã escavada em uma cadeia vulcânica. Suas forjas são famosas, mas suas minas profundas escondem perigos antigos.",terrain:"Vulcões e cavernas"},
  {id:"ilhavento",name:"Ilhas do Vento",kind:"island",x:1450,y:320,region:"Liga das Ilhas Livres",desc:"Arquipélago de cidades mercantes independentes, corsários e navegadores. Nenhum rei governa todas as ilhas por muito tempo.",terrain:"Ilhas tropicais e mar aberto"},
  {id:"porto-aurora",name:"Porto da Aurora",kind:"port",x:1015,y:300,region:"Império de Sylvaran",desc:"Grande porto oriental onde chegam especiarias, seda e notícias de terras além do oceano.",terrain:"Baía protegida e falésias"},
  {id:"mosteiro-celeste",name:"Mosteiro Celeste",kind:"ruin",x:1285,y:265,region:"Altos de Skeld",desc:"Santuário abandonado no alto de uma montanha. Antigos mapas sugerem que seus monges observavam fenômenos vindos do céu.",terrain:"Montanhas e neve"},
  {id:"vale-ambar",name:"Vale Âmbar",kind:"village",x:1000,y:605,region:"Reino de Caladorn",desc:"Terras de vinhedos, pomares e pequenas fortalezas que abastecem as cidades do grande rio.",terrain:"Vales férteis"},
- {id:"oasis-lua",name:"Oásis da Lua",kind:"village",x:1455,y:835,region:"Sultanatos de Zafira",desc:"Entreposto de caravanas construído em torno de uma nascente subterrânea. Guias locais conhecem rotas secretas pelo deserto.",terrain:"Oásis e dunas"},
- {id:"garganta-tita",name:"Garganta do Titã",kind:"mountain",x:850,y:850,region:"Fronteira Meridional",desc:"Cânion colossal que separa os reinos centrais dos domínios vulcânicos. Ecos estranhos percorrem suas cavernas.",terrain:"Cânions e paredões"},
- {id:"mar-vidente",name:"Mar do Vidente",kind:"sea",x:1200,y:1000,region:"Oceano Meridional",desc:"Mar aberto associado a lendas sobre navegadores que encontraram terras que não aparecem em mapas comuns.",terrain:"Oceano profundo"}
+ {id:"oasis-lua",name:"Oásis da Lua",kind:"village",x:1455,y:735,region:"Sultanatos de Zafira",desc:"Entreposto de caravanas construído em torno de uma nascente subterrânea. Guias locais conhecem rotas secretas pelo deserto.",terrain:"Oásis e dunas"},
+ {id:"garganta-tita",name:"Garganta do Titã",kind:"mountain",x:850,y:740,region:"Fronteira Meridional",desc:"Cânion colossal que separa os reinos centrais dos domínios vulcânicos. Ecos estranhos percorrem suas cavernas.",terrain:"Cânions e paredões"},
+ {id:"mar-vidente",name:"Mar do Vidente",kind:"sea",x:1200,y:840,region:"Oceano Meridional",desc:"Mar aberto associado a lendas sobre navegadores que encontraram terras que não aparecem em mapas comuns.",terrain:"Oceano profundo"}
 ];
 let aetheliaMapMode=false;
 function getMapPlayerPosition(){
@@ -260,8 +260,8 @@ function mapSvg(){
  const pins=AETHELIA_PLACES.map(p=>'<g class="map-place '+p.kind+'" data-map-place="'+p.id+'" tabindex="0" role="button" aria-label="'+esc(p.name)+'"><circle class="pin" cx="'+p.x+'" cy="'+p.y+'" r="'+(p.kind==="city"||p.kind==="fortress"?13:9)+'"/><circle cx="'+p.x+'" cy="'+p.y+'" r="3" fill="#f3dfb2"/><text x="'+(p.x+15)+'" y="'+(p.y+5)+'">'+esc(p.name)+'</text></g>').join("");
  const pos=getMapPlayerPosition();
  const player='<g pointer-events="none"><circle cx="'+pos.x+'" cy="'+pos.y+'" r="20" fill="#2879a5" opacity=".24"/><circle cx="'+pos.x+'" cy="'+pos.y+'" r="8" fill="#236d9b" stroke="#fff4c9" stroke-width="3"/><text x="'+(pos.x+15)+'" y="'+(pos.y-13)+'" font-size="13" font-weight="bold" fill="#174d70" stroke="#f3e5c4" stroke-width="4" paint-order="stroke">VOCÊ</text></g>';
- const overlay='<svg viewBox="0 0 1600 1100" role="img" aria-label="Mapa ilustrado de Lithernia" xmlns="http://www.w3.org/2000/svg"><g class="map-borders"><path d="M90 105 Q245 40 410 170 Q455 285 430 405 Q340 480 185 430"/><path d="M410 170 Q575 95 760 145 Q870 260 800 440 Q700 500 520 455"/><path d="M185 430 Q340 480 520 455 Q650 560 850 500"/></g><g class="map-kingdom-labels"><text x="225" y="115">ELDRADOR</text><text x="520" y="625">GALVORN</text><text x="760" y="85">MORIDHUL</text></g><g class="map-cartography"><text x="80" y="650">OCEANO OCIDENTAL</text><text x="770" y="665">MAR DAS NÉVOAS</text><text x="440" y="55">MAR DO NORTE</text><path d="M70 460 Q200 350 360 390 T650 380 T920 420" class="map-road"/><path d="M280 250 Q400 285 520 455 T790 480" class="map-road"/><g transform="translate(930 75)" stroke="#654b2c" fill="none" stroke-width="3"><path d="M0 45V0M-12 15L0 0 12 15M-12 30L0 15 12 30"/><text x="0" y="63" text-anchor="middle" fill="#654b2c" stroke="none" font-family="Georgia" font-size="16">N</text></g></g><path class="map-route" id="mapRoutePreview" d="" style="display:none"/>'+expansionSvg+player+pins+'</svg>';
- return '<div class="lith-map-canvas"><img class="lith-map-base" src="https://www.publicdomainpictures.net/pictures/200000/nahled/fantsy-blank-map.jpg" alt="Mapa antigo de fantasia em pergaminho, com florestas e cordilheiras" draggable="false"><div class="lith-map-credit">Base cartográfica: Maria Gandolfo · CC0</div>'+overlay+'</div>';
+ const overlay='<svg viewBox="0 0 1600 880" role="img" aria-label="Atlas de Lithernia" xmlns="http://www.w3.org/2000/svg"><path class="map-route" id="mapRoutePreview" d="" style="display:none"/>'+player+pins+'</svg>';
+ return '<div class="lith-map-canvas"><img class="lith-map-base" src="https://www.publicdomainpictures.net/pictures/780000/velka/vintage-fantasy-map-1777007662DtI.jpg" alt="Mapa antigo de fantasia em pergaminho, com florestas e cordilheiras" draggable="false"><div class="lith-map-credit">Atlas de fantasia · Public Domain Pictures · CC0</div>'+overlay+'</div>';
 }
 function showMapPlace(id){
  const p=AETHELIA_PLACES.find(x=>x.id===id);if(!p)return;selectedMapPlace=id;const modal=$("worldMap");if(modal)modal.classList.remove("map-info-hidden");
@@ -292,7 +292,7 @@ function bindMapTouchZoom(art){
 function openWorldMap(){
  const modal=$("worldMap");modal.classList.add("open","map-info-hidden");modal.setAttribute("aria-hidden","false");
  const art=$("worldMapArt");art.scrollTop=0;art.scrollLeft=0;art.innerHTML=mapSvg();selectedMapPlace=null;lithMapZoom=1;
- const canvas=art.querySelector(".lith-map-canvas");if(canvas){const fit=Math.max(art.clientWidth/1000,art.clientHeight/706);lithMapZoom=Math.max(.25,fit);canvas.style.zoom=String(lithMapZoom);}
+ const canvas=art.querySelector(".lith-map-canvas");if(canvas){const fit=Math.max(art.clientWidth/1600,art.clientHeight/880);lithMapZoom=Math.max(.35,fit);canvas.style.zoom=String(lithMapZoom);}
  bindMapTouchZoom(art);
  $("worldMapInfo").innerHTML="";
  art.querySelectorAll("[data-map-place]").forEach(el=>{el.addEventListener("click",()=>showMapPlace(el.dataset.mapPlace));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showMapPlace(el.dataset.mapPlace)}})});
