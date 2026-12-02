@@ -240,10 +240,25 @@ function traceMapRoute(p){
  if(path){path.setAttribute("d","M"+start.x+" "+start.y+" Q"+((start.x+p.x)/2)+" "+(Math.min(start.y,p.y)-55)+" "+p.x+" "+p.y);path.style.display="block"}
  const note=$opt("mapRouteNote");if(note)note.textContent="Rota ilustrativa a partir da sua posição atual → "+p.name+". A distância e o tempo serão calculados quando o sistema de viagens estiver integrado.";
 }
+function bindMapTouchZoom(art){
+ let startDistance=0,startZoom=1,startMidX=0,startMidY=0,lastX=0,lastY=0,mode="";
+ const distance=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+ const midpoint=(a,b)=>({x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2});
+ art.addEventListener("touchstart",e=>{
+  if(e.touches.length===2){mode="pinch";startDistance=distance(e.touches[0],e.touches[1]);startZoom=lithMapZoom;const m=midpoint(e.touches[0],e.touches[1]);const r=art.getBoundingClientRect();startMidX=m.x-r.left;startMidY=m.y-r.top;}
+  else if(e.touches.length===1){mode="pan";lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;}
+ },{passive:false});
+ art.addEventListener("touchmove",e=>{
+  if(mode==="pinch"&&e.touches.length===2){e.preventDefault();const d=distance(e.touches[0],e.touches[1]);const next=Math.max(.65,Math.min(3.5,startZoom*(d/Math.max(1,startDistance))));const old=lithMapZoom;const cx=(art.scrollLeft+startMidX)/old,cy=(art.scrollTop+startMidY)/old;lithMapZoom=next;const canvas=art.querySelector(".lith-map-canvas");if(canvas)canvas.style.zoom=String(next);art.scrollLeft=Math.max(0,cx*next-startMidX);art.scrollTop=Math.max(0,cy*next-startMidY);}
+  else if(mode==="pan"&&e.touches.length===1){e.preventDefault();const t=e.touches[0];art.scrollLeft-=t.clientX-lastX;art.scrollTop-=t.clientY-lastY;lastX=t.clientX;lastY=t.clientY;}
+ },{passive:false});
+ art.addEventListener("touchend",e=>{if(e.touches.length===0)mode="";else if(e.touches.length===1){mode="pan";lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;}},{passive:true});
+}
 function openWorldMap(){
  const modal=$("worldMap");modal.classList.add("open");modal.setAttribute("aria-hidden","false");
- const art=$("worldMapArt");art.scrollTop=0;art.scrollLeft=0;art.innerHTML=mapSvg();selectedMapPlace=null;
+ const art=$("worldMapArt");art.scrollTop=0;art.scrollLeft=0;art.innerHTML=mapSvg();selectedMapPlace=null;lithMapZoom=1;
+ const canvas=art.querySelector(".lith-map-canvas");if(canvas)canvas.style.zoom="1";
+ bindMapTouchZoom(art);
  $("worldMapInfo").innerHTML='<div class="map-info-empty"><span>✦</span><b>Atlas de Lithernia</b><p>Toque em uma cidade, reino ou marco cartográfico para conhecer sua história e traçar uma rota.</p></div>';
  art.querySelectorAll("[data-map-place]").forEach(el=>{el.addEventListener("click",()=>showMapPlace(el.dataset.mapPlace));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showMapPlace(el.dataset.mapPlace)}})});
- const kicker=$opt("mapAtlasKicker"),title=$opt("mapAtlasTitle");if(kicker)kicker.textContent="ATLAS DOS TRÊS REINOS";if(title)title.textContent="LITHERNIA · CARTA DO MUNDO";
 }
