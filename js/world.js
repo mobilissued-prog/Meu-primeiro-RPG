@@ -115,7 +115,7 @@ function renderHeader(){
   $("locationIcon").textContent=ICON[l.tipo]||"⌖";
   const notice=$opt("localNotice");if(notice)notice.hidden=!state.localNovidade;
   $("sceneTitle").textContent=shown.toUpperCase();
-  $("sceneArt").dataset.type=l.tipo;
+  const scene=$("sceneArt");scene.dataset.type=l.tipo;scene.style.pointerEvents="none";const embers=$opt("embers");if(embers){embers.style.display=l.tipo==="ferraria"?"block":"none";embers.style.pointerEvents="none";}
   const subtitle=$opt("sceneSubtitle");if(subtitle)subtitle.textContent=state.aiLocalNome?"LOCAL DA AVENTURA":(l.reino?("ARREDORES DE "+l.reino.toUpperCase()):l.nome.toUpperCase());
   const img=$("sceneImage");if(l.imagem){img.hidden=false;img.src=l.imagem;img.alt="Ilustração de "+shown;img.onerror=()=>img.classList.add("image-fallback");img.onload=()=>img.classList.remove("image-fallback")}else{img.hidden=true;img.removeAttribute("src")}
   $("localPanelTitle").textContent=(ICON[l.tipo]||"✦")+" "+shown.toUpperCase();
@@ -145,16 +145,17 @@ function compressOldHistory(oldEntries){
 async function sendToMaster(rawAction){
   const action=String(rawAction||"").trim();if(!action||state.aiBusy)return;
   state.aiBusy=true;setMasterBusy(true);
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),30000);
   const wait=document.createElement("div");wait.className="bubble narrator";wait.textContent="O mestre está narrando...";wait.id="masterWaiting";$("chat").append(wait);$("chat").scrollTop=$("chat").scrollHeight;
-  addChat("player",action);
-  const payload={ficha:getMasterFicha(),local:state.aiLocalNome||current().nome,dia:state.dia,hora:clockText(),resumo:state.aiResumo||"",historico:Array.isArray(state.aiHistorico)?state.aiHistorico.slice(-8):[],acao:action};
   try{
-    const response=await fetch(MESTRE_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    addChat("player",action);
+    const payload={ficha:getMasterFicha(),local:state.aiLocalNome||current().nome,dia:state.dia,hora:clockText(),resumo:state.aiResumo||"",historico:Array.isArray(state.aiHistorico)?state.aiHistorico.slice(-8):[],acao:action};
+    const response=await fetch(MESTRE_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:controller.signal});
     let data={};try{data=await response.json()}catch(_){}
     if(data?.erro==="limite"||response.status===429)throw new Error("limite");
     if(!response.ok)throw new Error("HTTP "+response.status+(data?.mensagem?": "+data.mensagem:""));
     if(!data||typeof data.narracao!=="string"||!Array.isArray(data.escolhas))throw new Error("formato");
-    const waiting=$opt("masterWaiting");if(waiting)waiting.remove();
     addChat("narrator",data.narracao);
     state.aiHistorico=Array.isArray(state.aiHistorico)?state.aiHistorico:[];
     state.aiHistorico.push({jogador:action,mestre:data.narracao});
@@ -174,11 +175,14 @@ async function sendToMaster(rawAction){
     state.aiEscolhas=data.escolhas.map(x=>String(x)).filter(Boolean).slice(0,5);
     choices(state.aiEscolhas);save(true);
   }catch(err){
+    const detail=String(err?.message||"erro desconhecido");
+    const message=err?.name==="AbortError"?"O Mestre demorou demais para responder. Suas ações foram liberadas; tente novamente.":detail==="limite"?"O mestre está ocupado, tente de novo em alguns segundos.":detail==="formato"?"O Mestre respondeu, mas enviou um formato inesperado.":("Falha ao falar com o Mestre: "+detail);
+    addChat("system",message);
+  }finally{
+    clearTimeout(timeout);
     const waiting=$opt("masterWaiting");if(waiting)waiting.remove();
-    const detail=String(err?.message||"erro desconhecido");const message=detail==="limite"?"O mestre está ocupado, tente de novo em alguns segundos.":detail==="formato"?"O Mestre respondeu, mas enviou um formato inesperado.":("Falha ao falar com o Mestre: "+detail);addChat("system",message);
-    setMasterBusy(false);state.aiBusy=false;return;
+    state.aiBusy=false;setMasterBusy(false);save(true);
   }
-  setMasterBusy(false);state.aiBusy=false;save(true);
 }
 function startIntro(){
   if(!state.introShown){
