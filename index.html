@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04050d">
+<title>Terras Esquecidas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --gold:#e8c27a; --ink:#f4ecd8; --line:rgba(232,194,122,.45); }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:#04050d; color:var(--ink);
+    font-family:'Cinzel', Georgia, serif; overflow:hidden; -webkit-tap-highlight-color:transparent; }
+  #scene { position:fixed; inset:0; display:block; }
+  .vignette { position:fixed; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(2,2,10,.78) 100%); }
+
+  /* ---------- Título + menu ---------- */
+  #ui { position:fixed; inset:0; z-index:2; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; padding:24px; text-align:center; }
+  .title-wrap { animation:fadeIn 3s ease both; }
+  h1 { margin:0; font-family:'Cinzel Decorative', 'Cinzel', Georgia, serif;
+    font-size:clamp(2.4rem, 10vw, 5.5rem); line-height:1.05; letter-spacing:.04em;
+    background:linear-gradient(180deg,#fff6dc 0%, #e8c27a 55%, #a9763a 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 18px rgba(232,194,122,.35)) drop-shadow(0 4px 10px rgba(0,0,0,.6)); }
+  .subtitle { margin-top:14px; font-size:.75rem; letter-spacing:.5em; text-transform:uppercase; opacity:.75; padding-left:.5em; }
+  .orn { display:flex; align-items:center; justify-content:center; gap:14px; margin:18px auto 0; width:min(70vw,360px); color:var(--gold); opacity:.8; font-size:.7rem; }
+  .orn::before, .orn::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--line),transparent); }
+
+  .menu { display:flex; flex-direction:column; gap:12px; margin-top:6vh; width:min(78vw,320px);
+    opacity:0; pointer-events:none; }
+  body.started .menu { opacity:1; pointer-events:auto; }
+  .btn { background:rgba(10,8,28,.45); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+    border:1px solid var(--line); color:var(--ink); font:600 .95rem 'Cinzel', Georgia, serif;
+    letter-spacing:.25em; text-transform:uppercase; padding:14px 18px; cursor:pointer;
+    transition:transform .25s, border-color .25s, box-shadow .25s, background .25s; }
+  .btn:hover:not(:disabled), .btn:focus-visible { outline:none; border-color:var(--gold); background:rgba(232,194,122,.12);
+    box-shadow:0 0 24px rgba(232,194,122,.3), inset 0 0 14px rgba(232,194,122,.1); transform:scale(1.03); }
+  .btn:disabled { opacity:.35; cursor:default; }
+  body.started .menu .btn { animation:rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(var(--i) * .1s + .2s); }
+
+  /* ---------- Toque para começar ---------- */
+  #intro { position:fixed; inset:0; z-index:5; cursor:pointer; display:flex; align-items:flex-end;
+    justify-content:center; padding-bottom:12vh; transition:opacity 1s; }
+  #intro.hide { opacity:0; pointer-events:none; }
+  .tap { letter-spacing:.35em; font-size:.8rem; text-transform:uppercase; padding-left:.35em;
+    animation:pulse 2.4s ease-in-out infinite, fadeIn 3s 1.5s ease both; }
+
+  .version { position:fixed; bottom:12px; left:0; right:0; text-align:center; z-index:2; font-size:.65rem; letter-spacing:.3em; opacity:.35; }
+
+  /* ---------- Painel (opções / créditos) ---------- */
+  .panel { position:fixed; inset:0; z-index:15; display:grid; place-items:center; padding:24px;
+    background:rgba(2,2,10,.6); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+  .panel[hidden] { display:none; }
+  .box { width:min(420px,100%); border:1px solid var(--line); background:rgba(12,10,32,.88);
+    padding:28px 24px; text-align:center; box-shadow:0 0 40px rgba(0,0,0,.6); animation:rise .5s both; }
+  .box h2 { margin:0 0 16px; font-weight:600; letter-spacing:.3em; text-transform:uppercase; font-size:1rem; color:var(--gold); }
+  .box p { margin:0 0 20px; line-height:1.7; opacity:.85; font-family:Georgia, serif; font-size:.95rem; }
+  .box .btn { width:100%; margin-top:8px; }
+
+  /* ---------- Transição ---------- */
+  #fade { position:fixed; inset:0; z-index:20; background:#02020a; opacity:0; pointer-events:none;
+    transition:opacity 1.2s; display:grid; place-items:center; padding:24px; text-align:center; }
+  #fade.on { opacity:1; pointer-events:auto; }
+  #fadeText { font-family:Georgia, serif; font-style:italic; font-size:1.15rem; opacity:0; transition:opacity 1s; letter-spacing:.05em; }
+  #fadeText.show { opacity:.9; }
+
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  @keyframes rise { from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none} }
+  @keyframes pulse { 0%,100%{opacity:.35} 50%{opacity:.95} }
+  @media (prefers-reduced-motion: reduce) { * { animation-duration:.01s !important; animation-delay:0s !important; } }
+</style>
+</head>
+<body>
+
+<canvas id="scene"></canvas>
+<div class="vignette"></div>
+
+<main id="ui">
+  <div class="title-wrap">
+    <h1 id="gameTitle">Terras Esquecidas</h1>
+    <div class="subtitle" id="gameSubtitle">Uma jornada sem mapa</div>
+    <div class="orn">◆</div>
+  </div>
+  <nav class="menu" id="menu">
+    <button class="btn" style="--i:0" data-action="new">Novo Jogo</button>
+    <button class="btn" style="--i:1" data-action="continue" id="btnContinue">Continuar</button>
+    <button class="btn" style="--i:2" data-action="options">Opções</button>
+    <button class="btn" style="--i:3" data-action="credits">Créditos</button>
+  </nav>
+</main>
+
+<div id="intro"><span class="tap">Toque para começar</span></div>
+<div class="version" id="versionTag"></div>
+
+<div class="panel" id="panel" hidden>
+  <div class="box">
+    <h2 id="panelTitle"></h2>
+    <div id="panelBody"></div>
+    <button class="btn" id="panelClose">Voltar</button>
+  </div>
+</div>
+
+<div id="fade"><div id="fadeText"></div></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================
+   CONFIGURAÇÃO — mude aqui o nome e os textos do jogo
+   ===================================================== */
+const GAME = {
+  title:    'Terras Esquecidas',
+  subtitle: 'Uma jornada sem mapa',
+  version:  'v0.1',
+  saveKey:  'rpg_save_v1',      // chave do localStorage onde o jogo salva
+  credits:  'Criado por: seu nome aqui.'
+};
+
+const $ = s => document.querySelector(s);
+document.title = GAME.title;
+$('#gameTitle').textContent = GAME.title;
+$('#gameSubtitle').textContent = GAME.subtitle;
+$('#versionTag').textContent = GAME.version;
+
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* =====================================================
+   CENA ANIMADA (canvas)
+   ===================================================== */
+const cv = $('#scene'), ctx = cv.getContext('2d');
+let W, H, DPR, layers = [], stars = [], fogs = [], flies = [];
+let tx = 0, ty = 0, cx = 0, cy = 0, lastMove = -1e9;
+const PAD = 80, PADY = 20;
+
+function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed);
+  t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function noise1D(seed){ const r=rng(seed), p=[]; for(let i=0;i<256;i++) p.push(r());
+  return x => { const i=Math.floor(x), f=x-i, a=p[i&255], b=p[(i+1)&255], u=f*f*(3-2*f); return a+(b-a)*u; }; }
+
+// camadas de montanhas, da mais distante para a mais próxima
+const DEFS = [
+  { seed:11, base:.62, amp:.20, f:.0022, top:'#51407f', bot:'#2c2556', rim:'rgba(200,190,255,.28)', depth:.08 },
+  { seed:23, base:.70, amp:.15, f:.0030, top:'#3b3068', bot:'#231f4d', rim:'rgba(190,180,255,.22)', depth:.18, tower:true },
+  { seed:37, base:.78, amp:.13, f:.0035, top:'#2a2456', bot:'#19173f', rim:'rgba(170,160,240,.16)', depth:.32, trees:true, tree:'#15133a', gap:16, th:26 },
+  { seed:41, base:.86, amp:.10, f:.0045, top:'#1b1941', bot:'#100e2a', rim:'rgba(150,140,220,.10)', depth:.52, trees:true, tree:'#0b0a22', gap:12, th:40 },
+  { seed:53, base:.95, amp:.06, f:.0060, top:'#0c0b22', bot:'#04040d', rim:'rgba(0,0,0,0)',          depth:.88, trees:true, tree:'#03030b', gap:22, th:78 }
+];
+
+function pine(c, x, y, h){
+  const w = h*.34;
+  for(let i=0;i<4;i++){
+    const apex = y-h + i*h*.22, base = apex + h*.42, half = w*(.45+.2*i);
+    c.beginPath(); c.moveTo(x,apex); c.lineTo(x-half,base); c.lineTo(x+half,base); c.closePath(); c.fill();
+  }
+  c.fillRect(x-h*.025, y-h*.12, h*.05, h*.16);
+}
+
+function buildLayers(){
+  const LW = W + PAD*2, LH = H + PADY*2;
+  layers = DEFS.map(d => {
+    const c = document.createElement('canvas'); c.width = LW*DPR; c.height = LH*DPR;
+    const g = c.getContext('2d'); g.scale(DPR, DPR);
+    const n1=noise1D(d.seed), n2=noise1D(d.seed+7), n3=noise1D(d.seed+13);
+    const ridge = x => LH*d.base + LH*d.amp*((n1(x*d.f)-.5) + (n2(x*d.f*2.3)-.5)*.5 + (n3(x*d.f*5.1)-.5)*.25);
+
+    const grad = g.createLinearGradient(0, LH*(d.base-d.amp), 0, LH);
+    grad.addColorStop(0, d.top); grad.addColorStop(1, d.bot);
+    g.fillStyle = grad; g.beginPath(); g.moveTo(0, LH);
+    for(let x=0; x<=LW; x+=3) g.lineTo(x, ridge(x));
+    g.lineTo(LW, LH); g.closePath(); g.fill();
+
+    // luz da lua na crista
+    g.strokeStyle = d.rim; g.lineWidth = 1.2; g.beginPath();
+    for(let x=0; x<=LW; x+=3){ const y=ridge(x); x===0 ? g.moveTo(x,y) : g.lineTo(x,y); }
+    g.stroke();
+
+    let tower = null;
+    if(d.tower){
+      const x = LW*.72, y = ridge(x)+4, s = Math.max(.7, Math.min(1.4, W/900));
+      g.fillStyle = d.bot;
+      g.fillRect(x-60*s, y-26*s, 60*s, 26*s);                      // muralha
+      g.fillRect(x-14*s, y-80*s, 28*s, 80*s);                      // torre principal
+      for(let i=0;i<4;i++) g.fillRect(x-14*s+i*8*s, y-88*s, 5*s, 8*s); // ameias
+      g.fillRect(x+22*s, y-110*s, 16*s, 110*s);                    // torre alta
+      g.beginPath(); g.moveTo(x+18*s,y-110*s); g.lineTo(x+30*s,y-142*s); g.lineTo(x+42*s,y-110*s); g.closePath(); g.fill();
+      tower = { wins:[ {x:x+30*s, y:y-92*s, r:5*s}, {x:x, y:y-56*s, r:4*s}, {x:x-34*s, y:y-14*s, r:3*s} ] };
+    }
+    if(d.trees){
+      const r = rng(d.seed+99), tn = noise1D(d.seed+55);
+      g.fillStyle = d.tree;
+      for(let x=-10; x<LW+10; x += d.gap*(.6+r()*.8)){
+        if(tn(x*.012) < .42) continue;
+        pine(g, x, ridge(x)+3, d.th*(.6+r()*.8));
+      }
+    }
+    return { cv:c, d, tower };
+  });
+}
+
+function buildStars(){
+  const r = rng(5), n = Math.min(260, Math.round(W*H/4500));
+  stars = Array.from({length:n}, () => ({ x:r()*W, y:r()*H*.62, s:r()<.12?2:1, ph:r()*6.28, sp:.6+r()*1.8, a:.35+r()*.6 }));
+}
+function buildFog(){
+  const r = rng(77); fogs = [];
+  for(let li=0; li<DEFS.length; li++) for(let k=0;k<2;k++)
+    fogs.push({ li, x:r()*W, y:H*(.58+li*.08)+r()*H*.06, r:Math.max(220, W*(.3+r()*.3)),
+      s:(4+r()*8)*(1+li*.35), a:.06+r()*.06, c: li<2 ? '170,150,210' : '120,110,170' });
+}
+const spr = document.createElement('canvas'); spr.width = spr.height = 64;
+(() => { const g = spr.getContext('2d'), gr = g.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,'rgba(255,244,180,1)'); gr.addColorStop(.2,'rgba(255,214,110,.6)'); gr.addColorStop(1,'rgba(255,200,80,0)');
+  g.fillStyle = gr; g.fillRect(0,0,64,64); })();
+function buildFlies(){
+  const r = rng(99), n = reduced ? 10 : Math.min(45, Math.round(W/28));
+  flies = Array.from({length:n}, () => ({ x:r()*W, y:H*(.55+r()*.4), ph:r()*6.28, sp:.3+r()*.6, ax:20+r()*50, ay:10+r()*30, sz:14+r()*16 }));
+}
+
+let resizeTimer;
+function resize(){
+  DPR = Math.min(window.devicePixelRatio||1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W*DPR; cv.height = H*DPR;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  buildLayers(); buildStars(); buildFog(); buildFlies();
+}
+addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 150); });
+addEventListener('pointermove', e => { tx = (e.clientX/W-.5)*2; ty = (e.clientY/H-.5)*2; lastMove = performance.now(); });
+
+function glow(x, y, r, rgb, a){
+  const g = ctx.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`);
+  ctx.fillStyle = g; ctx.fillRect(x-r, y-r, r*2, r*2);
+}
+function drawFog(li, t){
+  for(const b of fogs){
+    if(b.li !== li) continue;
+    const x = ((b.x + t*b.s) % (W + 2*b.r)) - b.r;
+    ctx.save(); ctx.translate(x, b.y); ctx.scale(1, .28);
+    const g = ctx.createRadialGradient(0,0,0,0,0,b.r);
+    g.addColorStop(0, `rgba(${b.c},${b.a})`); g.addColorStop(1, `rgba(${b.c},0)`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0,0,b.r,0,7); ctx.fill(); ctx.restore();
+  }
+}
+
+let shoot = null, nextShoot = 4;
+function draw(t){
+  // céu
+  const sky = ctx.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,'#04050f'); sky.addColorStop(.35,'#0e0e30'); sky.addColorStop(.6,'#2a1c4e');
+  sky.addColorStop(.8,'#5b2f62'); sky.addColorStop(1,'#b9585f');
+  ctx.fillStyle = sky; ctx.fillRect(0,0,W,H);
+  glow(W*.7, H*.16, W*.5, '90,60,170', .16+.04*Math.sin(t*.3));
+  glow(W*.2+Math.sin(t*.05)*30, H*.34, W*.45, '40,90,160', .11);
+  glow(W*.5, H*.68, W*.75, '255,140,110', .22);
+
+  // estrelas
+  for(const s of stars){
+    ctx.fillStyle = `rgba(255,255,255,${s.a*(.55+.45*Math.sin(t*s.sp+s.ph))})`;
+    ctx.fillRect(s.x - cx*3, s.y - cy*2, s.s, s.s);
+  }
+
+  // lua
+  const mxp = W*.24 - cx*6, myp = H*.2 - cy*4, R = Math.min(W,H)*.07 + 10;
+  glow(mxp, myp, R*6, '190,200,255', .22);
+  const mg = ctx.createRadialGradient(mxp-R*.3, myp-R*.3, R*.1, mxp, myp, R);
+  mg.addColorStop(0,'#fffbe9'); mg.addColorStop(1,'#d9d2bd');
+  ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mxp,myp,R,0,7); ctx.fill();
+  ctx.fillStyle = 'rgba(120,110,140,.16)';
+  [[-.35,-.2,.28],[.3,.25,.2],[.05,-.45,.14],[-.1,.4,.16]].forEach(([a,b,c]) => { ctx.beginPath(); ctx.arc(mxp+a*R, myp+b*R, c*R, 0, 7); ctx.fill(); });
+
+  // estrela cadente
+  if(!reduced){
+    if(!shoot && t > nextShoot){ shoot = { x:W*(.3+Math.random()*.6), y:H*(.05+Math.random()*.2), life:0 }; nextShoot = t + 7 + Math.random()*8; }
+    if(shoot){
+      shoot.life += .018; const k = shoot.life, x = shoot.x - k*260, y = shoot.y + k*110;
+      const g = ctx.createLinearGradient(x,y,x+90,y-39);
+      g.addColorStop(0,'rgba(255,255,255,.9)'); g.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.globalAlpha = Math.max(0,1-k);
+      ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+90,y-39); ctx.stroke(); ctx.globalAlpha = 1;
+      if(k > 1) shoot = null;
+    }
+  }
+
+  // montanhas + névoa + torre
+  layers.forEach((l, i) => {
+    const ox = -PAD - cx*l.d.depth*PAD*.9, oy = -PADY - cy*l.d.depth*PADY*.9;
+    ctx.drawImage(l.cv, ox, oy, W+PAD*2, H+PADY*2);
+    if(l.tower){
+      for(const w of l.tower.wins){
+        const px = ox+w.x, py = oy+w.y, fl = .75 + .25*Math.sin(t*7+w.x)*Math.sin(t*3.1+w.y);
+        ctx.globalAlpha = fl; ctx.fillStyle = '#ffd98a';
+        ctx.fillRect(px-w.r*.5, py-w.r, w.r, w.r*1.6);
+        ctx.drawImage(spr, px-w.r*4, py-w.r*4, w.r*8, w.r*8); ctx.globalAlpha = 1;
+      }
+    }
+    drawFog(i, t);
+  });
+
+  // vaga-lumes
+  ctx.globalCompositeOperation = 'lighter';
+  for(const f of flies){
+    const x = f.x + Math.sin(t*f.sp+f.ph)*f.ax - cx*30, y = f.y + Math.cos(t*f.sp*.8+f.ph)*f.ay;
+    ctx.globalAlpha = (Math.sin(t*1.5+f.ph*3)+1)/2*.85 + .1;
+    ctx.drawImage(spr, x-f.sz/2, y-f.sz/2, f.sz, f.sz);
+  }
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+}
+
+function frame(now){
+  const t = now/1000;
+  if(now - lastMove > 3000){ tx = reduced ? 0 : Math.sin(t*.12)*.6; ty = reduced ? 0 : Math.sin(t*.09)*.3; }
+  cx += (tx-cx)*.04; cy += (ty-cy)*.04;
+  draw(t);
+  requestAnimationFrame(frame);
+}
+resize();
+requestAnimationFrame(frame);
+
+/* =====================================================
+   ÁUDIO (vento + drone, gerados no código; sem arquivos)
+   ===================================================== */
+let ac = null, master = null, soundOn = true;
+try { soundOn = localStorage.getItem('rpg_sound') !== 'off'; } catch(e){}
+
+function startAudio(){
+  if(ac){ if(ac.state === 'suspended') ac.resume(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+  ac = new AC(); master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+
+  const len = ac.sampleRate*4, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0); let last = 0;
+  for(let i=0;i<len;i++){ const w = Math.random()*2-1; last = (last+.02*w)/1.02; d[i] = last*3.5; }
+  const src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
+  const lfo = ac.createOscillator(); lfo.frequency.value = .08;
+  const lg = ac.createGain(); lg.gain.value = 220; lfo.connect(lg); lg.connect(lp.frequency);
+  const wg = ac.createGain(); wg.gain.value = .55; src.connect(lp); lp.connect(wg); wg.connect(master);
+
+  [110, 164.81, 220.5].forEach((f,i) => {
+    const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+    const g = ac.createGain(); g.gain.value = .035;
+    const l2 = ac.createOscillator(); l2.frequency.value = .05+i*.03;
+    const lg2 = ac.createGain(); lg2.gain.value = .025; l2.connect(lg2); lg2.connect(g.gain);
+    o.connect(g); g.connect(master); o.start(); l2.start();
+  });
+  src.start(); lfo.start(); applySound();
+}
+function applySound(){ if(master) master.gain.setTargetAtTime(soundOn ? .9 : 0, ac.currentTime, .6); }
+function blip(f){
+  if(!ac || !soundOn) return;
+  const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime;
+  o.type = 'triangle'; o.frequency.value = f;
+  g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(.08, n+.02); g.gain.exponentialRampToValueAtTime(.0001, n+.35);
+  o.connect(g); g.connect(ac.destination); o.start(); o.stop(n+.4);
+}
+
+/* =====================================================
+   MENU
+   ===================================================== */
+const hasSave = () => { try { return !!localStorage.getItem(GAME.saveKey); } catch(e){ return false; } };
+$('#btnContinue').disabled = !hasSave();
+
+$('#intro').addEventListener('click', () => {
+  startAudio();
+  $('#intro').classList.add('hide');
+  document.body.classList.add('started');
+  setTimeout(() => $('.menu .btn:not(:disabled)')?.focus({preventScroll:true}), 900);
+});
+
+function transition(msg, done){
+  $('#fadeText').textContent = msg;
+  $('#fade').classList.add('on');
+  setTimeout(() => $('#fadeText').classList.add('show'), 1000);
+  setTimeout(done, 3200);
+}
+function backToMenu(){ $('#fade').classList.remove('on'); $('#fadeText').classList.remove('show'); }
+
+/* ---- PONTOS DE ENTRADA DO JOGO: é aqui que você conecta o resto ---- */
+function startNewGame(){
+  transition('Toda lenda começa com um passo...', () => {
+    // TODO: carregar a primeira cena do jogo (ex.: location.href = 'game.html')
+    console.log('Novo jogo iniciado');
+    backToMenu();
+  });
+}
+function continueGame(){
+  transition('O mundo lembra de você...', () => {
+    // TODO: ler localStorage.getItem(GAME.saveKey) e restaurar o jogo
+    console.log('Continuar jogo');
+    backToMenu();
+  });
+}
+
+function openPanel(title, html){
+  $('#panelTitle').textContent = title; $('#panelBody').innerHTML = html;
+  $('#panel').hidden = false; $('#panelClose').focus({preventScroll:true});
+}
+function closePanel(){ $('#panel').hidden = true; }
+$('#panelClose').addEventListener('click', () => { blip(440); closePanel(); });
+
+function showOptions(){
+  openPanel('Opções', `<button class="btn" id="soundBtn">Som: ${soundOn ? 'ligado' : 'desligado'}</button>`);
+  $('#soundBtn').addEventListener('click', e => {
+    soundOn = !soundOn; try { localStorage.setItem('rpg_sound', soundOn ? 'on' : 'off'); } catch(err){}
+    applySound(); e.target.textContent = 'Som: ' + (soundOn ? 'ligado' : 'desligado'); blip(520);
+  });
+}
+
+document.querySelectorAll('.menu .btn').forEach(b => {
+  b.addEventListener('mouseenter', () => blip(660));
+  b.addEventListener('click', () => {
+    blip(440);
+    const a = b.dataset.action;
+    if(a === 'new') startNewGame();
+    else if(a === 'continue') continueGame();
+    else if(a === 'options') showOptions();
+    else if(a === 'credits') openPanel('Créditos', `<p>${GAME.credits}</p>`);
+  });
+});
+
+addEventListener('keydown', e => {
+  if(e.key === 'Escape') closePanel();
+  if(e.key === 'Enter' && !document.body.classList.contains('started')) $('#intro').click();
+  if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+    const btns = [...document.querySelectorAll('.menu .btn:not(:disabled)')]; if(!btns.length || !document.body.classList.contains('started')) return;
+    const i = btns.indexOf(document.activeElement), step = e.key === 'ArrowDown' ? 1 : -1;
+    btns[(i + step + btns.length) % btns.length].focus(); e.preventDefault();
+  }
+});
+})();
+</script>
+</body>
+</html>
