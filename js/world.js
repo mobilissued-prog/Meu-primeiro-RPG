@@ -76,10 +76,10 @@ function traceMapRoute(p){
  const path=$("mapRoutePreview");if(path){path.setAttribute("d","M"+start.x+" "+start.y+" Q"+((start.x+p.x)/2)+" "+(Math.min(start.y,p.y)-55)+" "+p.x+" "+p.y);path.style.display="block"}
  const note=$opt("mapRouteNote");if(note)note.textContent="Rota ilustrativa a partir da sua posição atual → "+p.name+". A distância e o tempo serão calculados quando o sistema de viagens estiver integrado.";
 }
-let lithMapZoom=1.2;
+let lithMapZoom=1.45;
 function setLithMapZoom(next){
  const art=$("worldMapArt"),canvas=art&&art.querySelector(".lith-map-canvas");if(!canvas)return;
- const old=lithMapZoom;lithMapZoom=Math.max(.75,Math.min(2.4,next));
+ const old=lithMapZoom;lithMapZoom=Math.max(.75,Math.min(3.2,next));
  const cx=(art.scrollLeft+art.clientWidth/2)/old,cy=(art.scrollTop+art.clientHeight/2)/old;
  canvas.style.zoom=String(lithMapZoom);
  art.scrollLeft=Math.max(0,cx*lithMapZoom-art.clientWidth/2);
@@ -91,7 +91,7 @@ function openWorldMap(){
  const zi=$opt("mapZoomIn"),zo=$opt("mapZoomOut"),zr=$opt("mapZoomReset");
  if(zi)zi.onclick=()=>setLithMapZoom(lithMapZoom+.2);
  if(zo)zo.onclick=()=>setLithMapZoom(lithMapZoom-.2);
- if(zr)zr.onclick=()=>{lithMapZoom=1;setLithMapZoom(1)};
+ if(zr)zr.onclick=()=>setLithMapZoom(1);
  $("worldMapInfo").innerHTML='<div class="map-info-empty"><span>✦</span><b>Escolha um local</b><p>Toque em uma cidade, região ou marco no mapa para conhecer sua história.</p></div>';
  $("worldMapArt").querySelectorAll("[data-map-place]").forEach(el=>{el.addEventListener("click",()=>showMapPlace(el.dataset.mapPlace));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showMapPlace(el.dataset.mapPlace)}})});
 }
