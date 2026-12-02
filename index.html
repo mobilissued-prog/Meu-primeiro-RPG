@@ -111,7 +111,7 @@
     .menu .btn + .btn { border-left:1px solid var(--line); }
     .menu .btn { padding:13px 18px; }
   }
-  @media not all and (max-aspect-ratio: 1/1) { .rlist { display:none; } }
+  @media (max-aspect-ratio: 1/1) { .rlist { display:flex; flex-direction:column; } }
 
   /* ---------- Toque para começar ---------- */
   #intro { position:fixed; inset:0; z-index:5; cursor:pointer; display:flex; align-items:flex-end; justify-content:center;
@@ -145,16 +145,28 @@
   @keyframes pulse { 0%,100% { opacity:.35; } 50% { opacity:.95; } }
   @media (prefers-reduced-motion: reduce) { * { animation-duration:.01s !important; animation-delay:0s !important; } .mist { animation:none !important; } }
 
-/* ABERTURA E MAPA: experiência horizontal */
-@media (orientation:portrait) and (max-width:900px){
-  body::before{
-    content:"LITHERNIA\A\A Este mundo foi feito para ser explorado na horizontal.\A\A Gire seu celular para começar.";
-    white-space:pre-wrap;text-align:center;display:flex;align-items:center;justify-content:center;
-    position:fixed;inset:0;z-index:100;padding:30px;
-    background:radial-gradient(ellipse at 50% 0%,#263342,#04050d 72%);
-    color:#f1e6c8;font:clamp(18px,4vw,25px) Georgia,serif;line-height:1.7;
-  }
-  body>*:not(style):not(script){visibility:hidden!important}
+/* Abertura responsiva: tenta travar paisagem após o primeiro toque. */
+@media (orientation:landscape){
+  .menu{bottom:5vh;display:flex;flex-direction:row;flex-wrap:wrap;gap:clamp(2px,1vw,14px);max-width:96vw}
+  .menu .btn{font-size:clamp(.62rem,1.35vw,.95rem);padding:clamp(8px,1.5vh,14px) clamp(8px,1.6vw,24px);letter-spacing:clamp(.08em,.2vw,.22em)}
+  .rnav{left:2vw;right:2vw;bottom:2.5vh;display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:10px}
+  .rhint{font-size:clamp(.55rem,1vw,.72rem);letter-spacing:.18em;white-space:nowrap}
+  .rlist{display:flex!important;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:clamp(4px,1vw,14px);min-width:0}
+  .rlist .btn,#rBack{padding:clamp(7px,1.2vh,12px) clamp(9px,1.4vw,20px);font-size:clamp(.58rem,1.1vw,.85rem);letter-spacing:.12em;border:1px solid var(--line);background:rgba(6,7,18,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .card{inset:auto 2vw 2.5vh auto;width:min(560px,52vw);padding:0;justify-content:flex-end;align-items:flex-end}
+  .cardbox{width:100%;padding:clamp(10px,2vh,18px) clamp(12px,2vw,22px);text-align:left;background:rgba(8,8,22,.9)}
+  .cardbox h2{font-size:clamp(.95rem,2.2vw,1.4rem);letter-spacing:.18em}
+  .cardbox p{font-size:clamp(.72rem,1.35vw,.95rem);line-height:1.45;margin:8px 0}
+  .crow{justify-content:flex-start;gap:6px}
+  .crow .btn{padding:8px 11px;font-size:clamp(.58rem,1vw,.75rem);letter-spacing:.1em}
+  #intro{align-items:flex-end;justify-content:center;padding-bottom:5vh}
+  .tap{font-size:clamp(.62rem,1.1vw,.8rem);letter-spacing:.22em}
+}
+@media (orientation:landscape) and (max-height:430px){
+  .rnav{bottom:1.5vh}
+  .menu{bottom:2vh}
+  .card{bottom:1.5vh}
+  .cardbox p{max-height:16vh;overflow:auto}
 }
 @media (orientation:landscape) and (max-height:600px){
   .menu{bottom:4vh;gap:2px;flex-direction:row}
@@ -434,7 +446,16 @@ const setView = v => { body.dataset.view = v; };
 const hasSave = () => { try { return !!localStorage.getItem(GAME.saveKey); } catch(e){ return false; } };
 $('#btnLoad').disabled = !hasSave();
 
+function requestLandscape(){
+  try {
+    const root=document.documentElement;
+    const lock=()=>{try{if(screen.orientation&&screen.orientation.lock) screen.orientation.lock('landscape').catch(()=>{});}catch(e){}};
+    if(!document.fullscreenElement && root.requestFullscreen) root.requestFullscreen().then(lock).catch(lock);
+    else lock();
+  } catch(e) {}
+}
 $('#intro').addEventListener('click', () => {
+  requestLandscape();
   startAudio();
   $('#intro').classList.add('hide');
   setView('menu');
