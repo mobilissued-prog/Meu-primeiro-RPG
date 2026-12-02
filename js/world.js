@@ -207,7 +207,6 @@ function getMapPlayerPosition(){
  const spots={floresta_eldrador:{x:255,y:300},floresta_galvorn:{x:500,y:420},floresta_moridhul:{x:700,y:240},ferraria_galvorn:{x:545,y:455},guilda_galvorn:{x:485,y:430}};
  return spots[id]||({eldrador:{x:255,y:300},galvorn:{x:500,y:420},moridhul:{x:700,y:240}}[String(state?.personagem?.realmId||"eldrador").toLowerCase()]||{x:255,y:300});
 }
-let selectedMapPlace=null;
 function mapSvg(){
  const pins=AETHELIA_PLACES.map(p=>'<g class="map-place '+p.kind+'" data-map-place="'+p.id+'" tabindex="0" role="button" aria-label="'+esc(p.name)+'"><circle class="pin" cx="'+p.x+'" cy="'+p.y+'" r="'+(p.kind==="city"||p.kind==="fortress"?13:9)+'"/><circle cx="'+p.x+'" cy="'+p.y+'" r="3" fill="#f3dfb2"/><text x="'+(p.x+15)+'" y="'+(p.y+5)+'">'+esc(p.name)+'</text></g>').join("");
  const pos=getMapPlayerPosition();
