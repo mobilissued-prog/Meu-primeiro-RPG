@@ -12,16 +12,19 @@ export class WorldScene extends Phaser.Scene {
     this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,SPACE");
     this.drawWorld();
     this.player = this.add.container(480, 300);
-    const shadow = this.add.ellipse(0, 15, 34, 13, 0x07110d, 0.45);
-    const body = this.add.ellipse(0, 0, 25, 34, 0x4c9bd1).setStrokeStyle(3, 0xd7efff);
-    const head = this.add.circle(0, -17, 10, 0xf0c99b).setStrokeStyle(2, 0x4a2d20);
-    this.player.add([shadow, body, head]);
+    this.playerShadow = this.add.ellipse(0, 18, 46, 16, 0x07110d, 0.48);
+    this.heroSprite = this.add.image(0, -15, "hero").setDisplaySize(78, 98);
+    this.player.add([this.playerShadow, this.heroSprite]);
+    this.player.setSize(42, 64);
     this.player.setDepth(this.player.y);
 
     this.enemy = this.add.container(690, 250);
-    this.enemy.add([this.add.ellipse(0, 8, 48, 17, 0x07110d, 0.4), this.add.circle(0, -3, 22, 0x65bd65).setStrokeStyle(3, 0xd8ffd0), this.add.circle(-8, -8, 3, 0x142014), this.add.circle(8, -8, 3, 0x142014)]);
+    this.enemyShadow = this.add.ellipse(0, 18, 62, 18, 0x07110d, 0.42);
+    this.slimeSprite = this.add.image(0, -5, "slime").setDisplaySize(94, 82);
+    this.enemy.add([this.enemyShadow, this.slimeSprite]);
+    this.tweens.add({targets:this.slimeSprite,y:-10,scaleX:1.04,scaleY:.96,duration:850,yoyo:true,repeat:-1,ease:"Sine.inOut"});
     this.enemy.setDepth(this.enemy.y);
-    this.enemyLabel = this.add.text(690, 211, "SLIME · 24 PV", {fontFamily:"system-ui",fontSize:"15px",fontStyle:"bold",color:"#ffffff",stroke:"#102016",strokeThickness:4}).setOrigin(.5);
+    this.enemyLabel = this.add.text(690, 190, "SLIME · 24 PV", {fontFamily:"system-ui",fontSize:"15px",fontStyle:"bold",color:"#ffffff",stroke:"#102016",strokeThickness:4}).setOrigin(.5);
     this.status = this.add.text(18, 18, "Explore a clareira. Aproxime-se do slime e ataque!", {fontFamily:"system-ui",fontSize:"17px",color:"#fff2d6",stroke:"#14231d",strokeThickness:4,wordWrap:{width:560}}).setScrollFactor(0);
     this.hpLabel = this.add.text(18, 48, "PV: 30/30", {fontFamily:"system-ui",fontSize:"15px",color:"#ffb2a9",stroke:"#14231d",strokeThickness:3}).setScrollFactor(0);
     this.cursors = this.input.keyboard.createCursorKeys();
@@ -70,7 +73,8 @@ export class WorldScene extends Phaser.Scene {
     if(distance>105){this.status.setText("Chegue mais perto do slime para acertá-lo.");return;}
     const damage=Phaser.Math.Between(6,10);this.enemyHp=Math.max(0,this.enemyHp-damage);
     this.status.setText("Você acertou o slime! Dano: "+damage+".");
-    this.tweens.add({targets:this.enemy,x:this.enemy.x+Phaser.Math.Between(-9,9),duration:80,yoyo:true,repeat:2});
+    this.tweens.add({targets:this.enemy,x:this.enemy.x+Phaser.Math.Between(-12,12),angle:Phaser.Math.Between(-5,5),duration:75,yoyo:true,repeat:2});
+    const slash=this.add.graphics();slash.lineStyle(7,0xffe6a1,.95);slash.beginPath();slash.arc(this.enemy.x,this.enemy.y-15,38,Phaser.Math.DegToRad(205),Phaser.Math.DegToRad(320),false);slash.strokePath();this.tweens.add({targets:slash,alpha:0,scale:1.4,duration:220,onComplete:()=>slash.destroy()});
     this.enemyLabel.setText("SLIME · "+this.enemyHp+" PV");
     if(this.enemyHp<=0){this.xp+=15; if(this.xp>=this.xpNext){this.xp-=this.xpNext;this.level++;this.xpNext+=20;this.status.setText("Nível aumentado! Você alcançou o nível "+this.level+".");} this.enemy.setVisible(false);this.enemyLabel.setText("SLIME DERROTADO");this.status.setText("Vitória! Você derrotou o slime da clareira. Próximo passo: construir o sistema de combate.");}
     else {this.time.delayedCall(500,()=>{if(this.hp>0&&this.enemyHp>0){this.hp=Math.max(0,this.hp-3);this.updateHud();this.status.setText("O slime contra-atacou: 3 de dano.");if(this.hp<=0)this.status.setText("Você foi derrotado. Recarregue a página para reiniciar.");}});}
