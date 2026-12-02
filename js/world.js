@@ -229,7 +229,7 @@ function mapSvg(){
  return '<div class="lith-map-canvas"><img class="lith-map-base" src="https://www.publicdomainpictures.net/pictures/200000/nahled/fantsy-blank-map.jpg" alt="Mapa antigo de fantasia em pergaminho, com florestas e cordilheiras" draggable="false"><div class="lith-map-credit">Base cartográfica: Maria Gandolfo · CC0</div>'+overlay+'</div>';
 }
 function showMapPlace(id){
- const p=AETHELIA_PLACES.find(x=>x.id===id);if(!p)return;selectedMapPlace=id;
+ const p=AETHELIA_PLACES.find(x=>x.id===id);if(!p)return;selectedMapPlace=id;const modal=$("worldMap");if(modal)modal.classList.remove("map-info-hidden");
  document.querySelectorAll(".map-place").forEach(n=>n.classList.toggle("selected",n.dataset.mapPlace===id));
  const kinds={city:"Cidade principal",fortress:"Fortaleza",village:"Vilarejo",forest:"Floresta",mountain:"Cordilheira",lake:"Região lacustre",swamp:"Pântano",ruin:"Ruína",port:"Porto mercante",island:"Ilha",sea:"Mar / oceano",dungeon:"Masmorra"};
  const info=$("worldMapInfo");info.innerHTML='<div class="map-info-kicker">'+esc(p.region)+'</div><h2 class="map-info-title">'+esc(p.name)+'</h2><span class="map-info-type">'+(kinds[p.kind]||"Local")+'</span>'+(p.subtitle?'<p><b>'+esc(p.subtitle)+'</b></p>':'')+'<p class="map-info-copy">'+esc(p.desc)+'</p><div class="map-info-meta"><b>Terreno:</b> '+esc(p.terrain)+'<br><b>Região:</b> '+esc(p.region)+'</div><button class="map-route-btn" id="mapTraceRoute">Traçar rota no mapa</button><div class="map-route-note" id="mapRouteNote">Rota ilustrativa; o sistema de viagens será integrado aos destinos.</div>';
@@ -257,8 +257,8 @@ function bindMapTouchZoom(art){
 function openWorldMap(){
  const modal=$("worldMap");modal.classList.add("open","map-info-hidden");modal.setAttribute("aria-hidden","false");
  const art=$("worldMapArt");art.scrollTop=0;art.scrollLeft=0;art.innerHTML=mapSvg();selectedMapPlace=null;lithMapZoom=1;
- const canvas=art.querySelector(".lith-map-canvas");if(canvas)canvas.style.zoom="1";
+ const canvas=art.querySelector(".lith-map-canvas");if(canvas){const fit=Math.min(art.clientWidth/1000,art.clientHeight/706);lithMapZoom=Math.max(.65,fit);canvas.style.zoom=String(lithMapZoom);}
  bindMapTouchZoom(art);
- $("worldMapInfo").innerHTML='<div class="map-info-empty"><span>✦</span><b>Atlas de Lithernia</b><p>Toque em uma cidade, reino ou marco cartográfico para conhecer sua história e traçar uma rota.</p></div>';
+ $("worldMapInfo").innerHTML="";
  art.querySelectorAll("[data-map-place]").forEach(el=>{el.addEventListener("click",()=>showMapPlace(el.dataset.mapPlace));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showMapPlace(el.dataset.mapPlace)}})});
 }
