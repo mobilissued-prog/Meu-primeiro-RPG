@@ -96,7 +96,7 @@ const detail=$('#raceDetail');detail.innerHTML='<img alt="Arte de fantasia: '+r.
 $('#creationHint').textContent='Raça selecionada: '+r.name+'. Você poderá desenvolver qualquer estilo de combate ou profissão.';
 $('#begin').disabled=false;
 }
-races.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='race-card';b.dataset.race=r.id;b.innerHTML='<img alt="Arte de '+r.name+'" loading="eager" referrerpolicy="no-referrer" referrerpolicy="no-referrer" src="'+portrait(r)+'"><div class="race-copy"><strong>'+r.name+'</strong><small>'+r.title+'</small><span class="tag">Ver detalhes e bônus</span></div>';b.onclick=()=>chooseRace(r);$('#raceGrid').append(b);});
+races.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='race-card';b.dataset.race=r.id;b.innerHTML='<img alt="Arte de '+r.name+'" loading="eager" referrerpolicy="no-referrer" src="'+portrait(r)+'"><div class="race-copy"><strong>'+r.name+'</strong><small>'+r.title+'</small><span class="tag">Ver detalhes e bônus</span></div>';b.onclick=()=>chooseRace(r);$('#raceGrid').append(b);});
 chooseRace(races[0]);
 $('#begin').onclick=start;$('#menuBtn').onclick=()=>location.href='index.html';$('#saveBtn').onclick=persist;$('#resetBtn').onclick=()=>{if(confirm('Apagar todo o progresso salvo neste aparelho?')){localStorage.removeItem(KEY);location.href='index.html';}};
 $('#realmTitle').textContent=realm[0];if(qs.has('novo')){$('#heroName').value='Aventureiro';}else if(!load()){$('#create').classList.remove('hidden');}
