@@ -47,5 +47,93 @@ function resolveOpeningAction(action){const map={explore:"explorar a região",be
 function resolveFreeAction(raw){const text=String(raw||"").trim();if(!text)return;const q=text.toLowerCase();let reply="Você tenta "+text.charAt(0).toLowerCase()+text.slice(1)+". O silêncio da mata parece responder apenas com o farfalhar das folhas. Você não tem informações suficientes para ter certeza do que existe adiante, então precisa observar melhor o ambiente antes de se comprometer.";if(/pertence|mochila|bolsa|invent[aá]rio|equipamento/.test(q)){const gear=(state.personagem?.equipment||[]).map(x=>x.name).filter(Boolean),items=state.inventario.map(x=>(ITENS[x.id]?.nome||x.id)+" ×"+x.quantidade);reply="Você se senta por um instante e confere o que trouxe consigo. "+(gear.length?"Equipamento: "+gear.join(", ")+". ":"Você não encontra equipamento equipado. ")+(items.length?"Na mochila: "+items.join(", ")+".":"Sua mochila está vazia.")+" Tudo parece estar no lugar, embora ainda não saiba por que veio parar aqui."}else if(/a[gá]ua|riacho|rio|c[oó]rrego|som.*[aá]gua/.test(q)){reply="Você segue o murmúrio entre as árvores. O terreno desce suavemente e, após alguns minutos, revela um riacho estreito de água clara. Pequenas pedras formam uma passagem natural; marcas recentes na lama indicam que algo ou alguém esteve ali."}else if(/ajuda|grit|socorro|cham/.test(q)){reply="Você reúne o ar nos pulmões e chama por ajuda. Sua voz atravessa a mata e assusta um bando de aves. Por um momento, parece ouvir algo distante entre as árvores, mas não consegue distinguir se foi uma resposta ou apenas o eco."}else if(/pegada|rastro/.test(q)){reply="Você se ajoelha para examinar as marcas no solo. São pegadas recentes, parcialmente apagadas pelo orvalho; parecem pertencer a uma pessoa usando botas, e seguem em direção à trilha."}else if(/explor|olhar|observar|procur|investig|rastre|trilha/.test(q)){reply="Você examina a clareira e os arredores com atenção. Encontra uma trilha parcialmente coberta por folhas, algumas pegadas recentes e galhos quebrados na altura de uma pessoa. A trilha parece seguir na direção da cidade, mas também há marcas que levam para dentro da mata."}else if(/cidade|galvorn|eldrador|moridhul|estrada|caminho|sair da floresta/.test(q)){reply="Você procura sinais da cidade e encontra marcas de passagem no solo, quase escondidas pela vegetação. Segui-las parece ser a maneira mais segura de alcançar a estrada, mas a mata ainda reserva caminhos que você não conhece."}else if(/dorm|descans|sentar|deitar/.test(q)){reply="Você tenta descansar, mas o chão úmido e os sons desconhecidos não permitem relaxar por completo. A floresta parece tranquila, embora isso não signifique que seja segura."}typeLine(reply,"narrator");state.openingStage="investigating";advanceMinutes(15);choices([{texto:"Examinar as pegadas",action:"footprints"},{texto:"Seguir a trilha em direção à cidade",action:"trail"},{texto:"Aproximar-se do riacho",action:"water"},{texto:"Continuar observando a clareira",action:"explore"}]);save(true)}
 function startOpeningAction(){const input=$("freeActionInput");if(!input)return;const value=input.value.trim();if(!value)return;input.value="";resolveFreeAction(value)}
 function startIntroLegacy(){return startIntro()}
-async function init(){try{await loadData();let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){diagnostic(KEY,e)}state=normalize(saved);wire();renderHeader();renderCharacter();renderLocation();startIntro();save(true)}catch(e){diagnostic("js/world.js · função init()",e);const chat=document.getElementById("chat"),choices=document.getElementById("choices");if(chat)chat.innerHTML='<div class="bubble narrator">A jornada não pôde ser iniciada. Veja o diagnóstico exibido na tela.</div>';if(choices)choices.innerHTML='<button class="choice" onclick="location.reload()">Tentar novamente</button>'}}
+
+/* v9 — Mestre IA via Cloudflare Worker. */
+const MESTRE_URL = "https://lithernia-ai.mobilissued.workers.dev";
+function renderHeader(){
+  const l=current(), shown=state.aiLocalNome||l.nome;
+  $("placeName").textContent=shown;
+  $("periodLabel").textContent=PERIOD_LABEL[state.periodo]+" · Dia "+state.dia+" · "+clockText();
+  $("locationIcon").textContent=ICON[l.tipo]||"⌖";
+  const notice=$opt("localNotice");if(notice)notice.hidden=!state.localNovidade;
+  $("sceneTitle").textContent=shown.toUpperCase();
+  $("sceneArt").dataset.type=l.tipo;
+  const subtitle=$opt("sceneSubtitle");if(subtitle)subtitle.textContent=state.aiLocalNome?"LOCAL DA AVENTURA":(l.reino?("ARREDORES DE "+l.reino.toUpperCase()):l.nome.toUpperCase());
+  const img=$("sceneImage");if(l.imagem){img.hidden=false;img.src=l.imagem;img.alt="Ilustração de "+shown;img.onerror=()=>img.classList.add("image-fallback");img.onload=()=>img.classList.remove("image-fallback")}else{img.hidden=true;img.removeAttribute("src")}
+  $("localPanelTitle").textContent=(ICON[l.tipo]||"✦")+" "+shown.toUpperCase();
+}
+function choices(items){
+  const box=$("choices");box.innerHTML="";
+  (items||[]).forEach(item=>{
+    const label=typeof item==="string"?item:(item.texto||item.label||"Escolher");
+    const b=document.createElement("button");b.className="choice";b.textContent=label;
+    b.onclick=()=>sendToMaster(label);box.append(b);
+  });
+}
+function setMasterBusy(busy){
+  const input=$opt("freeActionInput"),send=$opt("sendAction");
+  if(input)input.disabled=busy;if(send)send.disabled=busy;
+  $("choices").querySelectorAll("button").forEach(b=>b.disabled=busy);
+  const form=$opt("freeActionForm");if(form)form.setAttribute("aria-busy",busy?"true":"false");
+}
+function getMasterFicha(){
+  const p=state.personagem||{};
+  return {nome:p.characterName||p.nome||"Aventureiro",raça:p.raceName||p.raca||"Humano",classe:p.className||p.classeNome||p.class||p.classe||"Aventureiro",atributos:p.attributes||p.atributos||{},equipamento:{personagem:p.equipment||p.equipamento||[],equipado:state.equipamento||{}}};
+}
+function compressOldHistory(oldEntries){
+  const lines=oldEntries.map(x=>"Jogador: "+String(x.jogador||"").slice(0,180)+" | Mestre: "+String(x.mestre||"").slice(0,220));
+  state.aiResumo=[state.aiResumo||"",...lines].filter(Boolean).join("\n").slice(-1800);
+}
+async function sendToMaster(rawAction){
+  const action=String(rawAction||"").trim();if(!action||state.aiBusy)return;
+  state.aiBusy=true;setMasterBusy(true);
+  const wait=document.createElement("div");wait.className="bubble narrator";wait.textContent="O mestre está narrando...";wait.id="masterWaiting";$("chat").append(wait);$("chat").scrollTop=$("chat").scrollHeight;
+  addChat("player",action);
+  const payload={ficha:getMasterFicha(),local:state.aiLocalNome||current().nome,dia:state.dia,hora:clockText(),resumo:state.aiResumo||"",historico:Array.isArray(state.aiHistorico)?state.aiHistorico.slice(-8):[],acao:action};
+  try{
+    const response=await fetch(MESTRE_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    let data={};try{data=await response.json()}catch(_){}
+    if(data?.erro==="limite"||response.status===429)throw new Error("limite");
+    if(!response.ok)throw new Error(data?.mensagem||"http");
+    if(!data||typeof data.narracao!=="string"||!Array.isArray(data.escolhas))throw new Error("formato");
+    const waiting=$opt("masterWaiting");if(waiting)waiting.remove();
+    addChat("narrator",data.narracao);
+    state.aiHistorico=Array.isArray(state.aiHistorico)?state.aiHistorico:[];
+    state.aiHistorico.push({jogador:action,mestre:data.narracao});
+    state.aiInteracoes=(Number(state.aiInteracoes)||0)+1;
+    if(state.aiInteracoes>=10){
+      const old=state.aiHistorico.slice(0,Math.max(0,state.aiHistorico.length-8));
+      if(old.length){compressOldHistory(old);state.aiHistorico=state.aiHistorico.slice(-8)}
+      state.aiInteracoes=0;
+    }
+    const returnedLocal=String(data.local||"").trim();
+    if(returnedLocal){
+      const found=Object.entries(LOCAIS).find(([,v])=>String(v.nome||"").toLowerCase()===returnedLocal.toLowerCase());
+      if(found){state.localAtual=found[0];state.aiLocalNome="";}else state.aiLocalNome=returnedLocal;
+    }
+    const minutes=Math.max(0,Math.min(1440,Math.floor(Number(data.minutos_passados)||0)));
+    if(minutes)advanceMinutes(minutes);else renderHeader();
+    state.aiEscolhas=data.escolhas.map(x=>String(x)).filter(Boolean).slice(0,5);
+    choices(state.aiEscolhas);save(true);
+  }catch(err){
+    const waiting=$opt("masterWaiting");if(waiting)waiting.remove();
+    addChat("system",err.message==="limite"?"O mestre está ocupado, tente de novo em alguns segundos.":"Não consegui falar com o Mestre agora. Verifique a conexão e tente novamente.");
+    setMasterBusy(false);state.aiBusy=false;return;
+  }
+  setMasterBusy(false);state.aiBusy=false;save(true);
+}
+function startIntro(){
+  if(!state.introShown){
+    state.introShown=true;state.openingStage="wake";state.aiResumo="";state.aiHistorico=[];state.aiInteracoes=0;state.aiLocalNome="";
+    save(true);sendToMaster("começar a aventura");return;
+  }
+  renderChat();
+  if(Array.isArray(state.aiEscolhas)&&state.aiEscolhas.length)choices(state.aiEscolhas);
+  else if(!state.aiHistorico?.length)sendToMaster("começar a aventura");
+}
+function resolveOpeningAction(action){const map={explore:"Explorar a região",belongings:"Examinar meus pertences",water:"Seguir o som de água",help:"Gritar por ajuda",footprints:"Examinar as pegadas",trail:"Seguir a trilha em direção à cidade"};sendToMaster(map[action]||action)}
+function resolveFreeAction(raw){sendToMaster(raw)}
+function startOpeningAction(){const input=$opt("freeActionInput");if(!input)return;const value=input.value.trim();if(!value||state.aiBusy)return;input.value="";sendToMaster(value)}
+
+async function init(){try{await loadData();let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){diagnostic(KEY,e)}state=normalize(saved);state.aiResumo=state.aiResumo||"";state.aiHistorico=Array.isArray(state.aiHistorico)?state.aiHistorico:[];state.aiInteracoes=Number(state.aiInteracoes)||0;state.aiEscolhas=Array.isArray(state.aiEscolhas)?state.aiEscolhas:[];state.aiLocalNome=state.aiLocalNome||"";state.aiBusy=false;wire();renderHeader();renderCharacter();renderLocation();startIntro();save(true)}catch(e){diagnostic("js/world.js · função init()",e);const chat=document.getElementById("chat"),choices=document.getElementById("choices");if(chat)chat.innerHTML='<div class="bubble narrator">A jornada não pôde ser iniciada. Veja o diagnóstico exibido na tela.</div>';if(choices)choices.innerHTML='<button class="choice" onclick="location.reload()">Tentar novamente</button>'}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>init(),{once:true});else init();
