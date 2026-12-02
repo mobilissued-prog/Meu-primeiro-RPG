@@ -145,3 +145,12 @@
 .map-road{fill:none;stroke:#9b6b3b;stroke-width:4;stroke-dasharray:10 8;opacity:.8}
 .world-map-art .map-place text{font:600 14px 'Cinzel',Georgia,serif;fill:#382719;paint-order:stroke;stroke:#f0dfb8;stroke-width:4px;stroke-linejoin:round}
 .world-map-art .map-place .pin{stroke:#f5e4bd;stroke-width:3}
+
+
+/* v20 — zoom e navegação do atlas */
+.world-map-art{overflow:auto!important;touch-action:pan-x pan-y pinch-zoom!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8b6a3d #d7c49b}
+.world-map-art .lith-map-canvas{transform-origin:top left}
+.world-map-head .map-head-actions{display:flex;align-items:center;gap:5px}
+.world-map-head .map-head-actions button{width:34px;height:32px;min-width:34px;border:1px solid #a88755;background:#17120e;color:#f2d8a4;font-size:21px;line-height:1}
+.world-map-head .map-head-actions #closeMap{margin-left:5px}
+@media(max-width:600px){.world-map-body{grid-template-columns:minmax(0,1fr) 145px}.world-map-head .map-head-actions{gap:3px}.world-map-head .map-head-actions button{width:30px;min-width:30px;height:30px}}
