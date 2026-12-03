@@ -478,3 +478,18 @@
 /* v73 — preserve item atlas artwork inside equipped gear slots */
 .gear-slot-icon .item-art.item-art-sprite{background-color:transparent!important;background-repeat:no-repeat!important;background-size:400% 200%!important;background-position:calc(var(--ix)*33.333333%) calc(var(--iy)*100%)!important;}
 @media(max-width:520px){.gear-slot-icon .item-art.item-art-sprite{width:25px;height:25px;flex-basis:25px}}
+
+/* v74 — arena de combate */
+.combat-overlay{position:fixed;inset:0;z-index:15000;background:radial-gradient(ellipse at 50% 12%,#24334b 0,#101827 48%,#070b12 100%);color:#f5ead1;display:grid;place-items:center;padding:14px;font-family:Georgia,serif}
+.combat-shell{width:min(100%,560px);height:min(100%,780px);display:flex;flex-direction:column;gap:12px;padding:14px;border:1px solid #c49a5266;background:linear-gradient(160deg,#172234,#0b111c 75%);box-shadow:0 20px 70px #000b,inset 0 0 45px #c08a2a12}
+.combat-top{display:flex;justify-content:space-between;align-items:center;color:#eacb83;font:12px 'Cinzel',serif;letter-spacing:.16em}
+.combat-enemy,.combat-player{padding:13px;border:1px solid #9a7a4c66;background:#0b1421;border-radius:4px}
+.combat-unit-kicker{font:10px 'Cinzel',serif;letter-spacing:.14em;color:#d4ad68}
+.combat-unit-name{font:19px 'Cinzel',serif;color:#fff0c8;margin:5px 0 10px}
+.combat-bar-row{margin-top:8px}.combat-bar-row>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:12px}.combat-bar-row small{color:#c6c0b4}
+.combat-bar{height:9px;background:#ffffff1a;border-radius:10px;overflow:hidden;margin-top:4px}.combat-bar i{display:block;height:100%;border-radius:10px;transition:width .25s ease}
+.combat-log{flex:1;min-height:100px;overflow:auto;padding:12px;background:#080e18;border:1px solid #ffffff16;border-radius:4px;font:14px/1.5 Georgia,serif;color:#e8dfce}
+.combat-log p{margin:0 0 8px}.combat-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.combat-menu button{min-height:48px;padding:10px;border:1px solid #b68b4c;background:linear-gradient(135deg,#59401f,#241d16);color:#ffedc8;font:12px 'Cinzel',serif}
+.combat-menu button:disabled{opacity:.35}
+@media(max-width:520px){.combat-overlay{padding:8px}.combat-shell{height:100%;padding:10px;gap:9px}.combat-unit-name{font-size:17px}.combat-menu button{min-height:46px;font-size:11px}}
