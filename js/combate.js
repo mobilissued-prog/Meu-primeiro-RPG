@@ -1,0 +1,25 @@
+/* Lithernia v74 — combate por turnos */
+window.Combate=(()=>{
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function damage(a,t,m=1){const base=Math.max(1,Number(a.atk||1)*m-Math.max(0,Number(t.def||0))/2),crit=Math.random()<.1;return{dano:Math.max(1,Math.round(base*(.9+Math.random()*.2)*(crit?1.5:1))),critico:crit}}
+ function iniciar(player,enemy,opts={}){
+  const j={...player,hp:Math.max(0,Number(player.hp)||1),hpMax:Math.max(1,Number(player.hpMax)||1),mp:Math.max(0,Number(player.mp)||0),mpMax:Math.max(0,Number(player.mpMax)||0),habilidades:Array.isArray(player.habilidades)?player.habilidades:[]};
+  const m={...enemy,hp:Math.max(1,Number(enemy.hp)||1),hpMax:Math.max(1,Number(enemy.hpMax)||Number(enemy.hp)||1)};
+  let busy=false,done=false,closed=false;
+  const root=document.createElement("section");root.className="combat-overlay";root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.innerHTML='<div class="combat-shell"><header class="combat-top"><span>⚔ ENCONTRO</span><span>COMBATE POR TURNOS</span></header><section class="combat-enemy" id="cb-enemy"></section><div class="combat-log" id="cb-log" aria-live="polite"></div><section class="combat-player" id="cb-player"></section><div class="combat-menu" id="cb-menu"></div></div>';document.body.appendChild(root);
+  const $=s=>root.querySelector(s);
+  function bar(label,v,max,color,tag){const pct=Math.max(0,Math.min(100,Math.round(v/Math.max(1,max)*100)));return '<div class="combat-bar-row"><div><b>'+label+'</b><small>'+tag+' '+Math.max(0,v)+' / '+max+'</small></div><div class="combat-bar"><i style="width:'+pct+'%;background:'+color+'"></i></div></div>'}
+  function refresh(){$("#cb-enemy").innerHTML='<div class="combat-unit-kicker">INIMIGO</div><div class="combat-unit-name">👾 '+esc(m.nome||"Criatura")+'</div>'+bar("Vitalidade",m.hp,m.hpMax,"#e24b4a","PV");$("#cb-player").innerHTML='<div class="combat-unit-kicker">AVENTUREIRO</div><div class="combat-unit-name">🛡 '+esc(j.nome||"Aventureiro")+'</div>'+bar("Vida",j.hp,j.hpMax,"#e24b4a","PV")+(j.mpMax?bar("Mana",j.mp,j.mpMax,"#378add","MP"):"")}
+  function log(s){const p=document.createElement("p");p.textContent=s;$("#cb-log").append(p);$("#cb-log").scrollTop=$("#cb-log").scrollHeight}
+  function buttons(items){const box=$("#cb-menu");box.replaceChildren();items.forEach(([label,fn,disabled])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.disabled=!!disabled;b.onclick=()=>{if(!busy&&!done)fn()};box.append(b)})}
+  function mainMenu(){buttons([["⚔ Atacar",()=>playerTurn({type:"attack"})],["✨ Habilidades",skillMenu],["🏃 Fugir",()=>playerTurn({type:"flee"})]])}
+  function skillMenu(){const a=j.habilidades.map(h=>[String(h.nome||"Habilidade")+" · "+Number(h.custo||0)+" MP",()=>playerTurn({type:"skill",skill:h}),j.mp<Number(h.custo||0)]);a.push(["↩ Voltar",mainMenu]);buttons(a)}
+  async function narration(event,fallback){if(typeof opts.narrar!=="function")return fallback;let timer;try{return(await Promise.race([Promise.resolve(opts.narrar(event)),new Promise(resolve=>{timer=setTimeout(()=>resolve(""),2500)})]))||fallback}catch(_){return fallback}finally{clearTimeout(timer)}}
+  function finish(result){if(done)return;done=true;busy=false;buttons([["Continuar",()=>{if(closed)return;closed=true;root.remove();if(typeof opts.aoTerminar==="function")opts.aoTerminar({...result,jogador:{hp:j.hp,mp:j.mp}})}]])}
+  async function enemyTurn(){if(done)return;const d=damage(m,j);j.hp=Math.max(0,j.hp-d.dano);const fallback=m.nome+" atacou e causou "+d.dano+" de dano"+(d.critico?" — CRÍTICO!":"")+".";log(await narration({quem:m.nome,alvo:j.nome,acao:"atacou",...d},fallback));refresh();if(j.hp<=0){log("Você foi derrotado. A criatura continua na região.");finish({venceu:false,fugiu:false,xp:0,ouro:0});return}busy=false;mainMenu()}
+  async function playerTurn(action){if(busy||done)return;busy=true;if(action.type==="flee"){if(Math.random()<.5){log("Você conseguiu escapar.");finish({venceu:false,fugiu:true,xp:0,ouro:0});return}log("A fuga falhou! O inimigo aproveita a abertura.")}else{let mult=1,name="ataque básico";if(action.type==="skill"){const cost=Math.max(0,Number(action.skill.custo)||0);if(j.mp<cost){log("Mana insuficiente.");busy=false;skillMenu();return}j.mp-=cost;mult=Math.max(.1,Number(action.skill.mult)||1);name=String(action.skill.nome||"habilidade")}const d=damage(j,m,mult);m.hp=Math.max(0,m.hp-d.dano);const fallback=j.nome+" usou "+name+" e causou "+d.dano+" de dano"+(d.critico?" — CRÍTICO!":"")+".";log(await narration({quem:j.nome,alvo:m.nome,acao:name,...d},fallback));refresh();if(m.hp<=0){log(m.nome+" foi derrotado! +"+(Number(m.xp)||0)+" XP · +"+(Number(m.ouro)||0)+" ouro.");finish({venceu:true,fugiu:false,xp:Number(m.xp)||0,ouro:Number(m.ouro)||0});return}}await enemyTurn()}
+  refresh();log(m.nome+" surge e assume uma postura hostil!");if(Number(m.vel||0)>Number(j.vel||0)){busy=true;buttons([]);enemyTurn()}else mainMenu();
+  return {element:root};
+ }
+ return {iniciar};
+})();
