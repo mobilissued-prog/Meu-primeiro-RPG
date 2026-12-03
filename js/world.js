@@ -4,7 +4,7 @@
 /* v15: atlas-múndi interativo em pergaminho. */
 const $=(id)=>{const el=document.getElementById(id);if(!el)throw new Error("Elemento não encontrado: #"+id);return el;}, $opt=(id)=>document.getElementById(id), KEY="lithernia_world_v1", CHAR_KEY="lithernia_character_v1";
 const PERIODOS=["amanhecer","manha","tarde","entardecer","noite"], PERIOD_LABEL={amanhecer:"🌅 Amanhecer",manha:"☀️ Manhã",tarde:"🌤️ Tarde",entardecer:"🌇 Entardecer",noite:"🌙 Noite"}, ICON={ferraria:"⚒",guilda:"📜",taverna:"🍺",corte:"♛",mercado:"⚖",floresta:"🌲"};
-let LOCAIS,NPCS,ITENS,CENAS,QUESTS={},EXPLORACAO={},MAPA={},state,charTab="status",localTab="comprar",typingTimer=null,drawerOpen=null,typingQueue=[],typingBusy=false;
+let LOCAIS,NPCS,ITENS,CENAS,QUESTS={},EXPLORACAO={},MAPA={},state,charTab="status",localTab="comprar",typingTimer=null,drawerOpen=null,typingQueue=[],typingBusy=false,masterActionQueue=[];
 function diagnostic(file,error){const box=document.getElementById("loadErrors");const message=error?.message||String(error);const stack=String(error?.stack||"").split("\n").slice(1,4).join(" · ");const detail=message+(stack?" | "+stack:"");if(!box){console.error("Diagnóstico indisponível: elemento #loadErrors ausente.",file,detail);return}box.hidden=false;box.innerHTML+='<div class="load-error"><b>Falha em '+esc(file)+'</b><span>'+esc(detail)+'</span></div>'}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function loadData(){const specs=[["../data/locais.js","LOCAIS"],["../data/npcs.js","NPCS"],["../data/itens.js","ITENS"],["../data/cenas.js","CENAS"],["../data/missoes.js","MISSOES"],["../data/exploracao.js","EXPLORACAO"],["../data/mapa-coordenadas.js?v=44","MAPA"]];let failed=false;for(const [path,key] of specs){try{const mod=await import(path);const val=mod[key];if(!val||typeof val!=="object")throw new Error("Export "+key+" ausente ou inválido");if(key==="LOCAIS")LOCAIS=val;if(key==="NPCS")NPCS=val;if(key==="ITENS")ITENS=val;if(key==="CENAS")CENAS=val;if(key==="MISSOES")QUESTS=val;if(key==="EXPLORACAO")EXPLORACAO=val;if(key==="MAPA")MAPA=val}catch(e){failed=true;diagnostic(path,e)}}if(failed)throw new Error("Um ou mais arquivos de dados não puderam ser carregados. Consulte o diagnóstico acima.");registerMapDestinations();applyAtlasCoordinates();}
@@ -322,7 +322,7 @@ function choices(items){
 function setMasterBusy(busy){
   const input=$opt("freeActionInput"),send=$opt("sendAction");
   if(input)input.disabled=busy;if(send)send.disabled=busy;
-  $("choices").querySelectorAll("button").forEach(b=>b.disabled=busy);
+  // Não bloqueia o restante da interface enquanto o Mestre responde.
   const form=$opt("freeActionForm");if(form)form.setAttribute("aria-busy",busy?"true":"false");
 }
 function getMasterFicha(){
@@ -334,10 +334,14 @@ function compressOldHistory(oldEntries){
   state.aiResumo=[state.aiResumo||"",...lines].filter(Boolean).join("\n").slice(-1800);
 }
 async function sendToMaster(rawAction){
-  const action=String(rawAction||"").trim();if(!action||state.aiBusy)return;
+  const action=String(rawAction||"").trim();if(!action)return;
+  if(state.aiBusy){
+    if(masterActionQueue.length>=4){toast("Aguarde: a fila de ações está cheia.");return}
+    masterActionQueue.push(action);toast("Ação adicionada à fila do Mestre.");return;
+  }
   state.aiBusy=true;setMasterBusy(true);
   const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),30000);
+  const timeout=setTimeout(()=>controller.abort(),15000);
   const wait=document.createElement("div");wait.className="bubble narrator";wait.textContent="O mestre está narrando...";wait.id="masterWaiting";$("chat").append(wait);$("chat").scrollTop=$("chat").scrollHeight;
   try{
     addChat("player",action);
@@ -373,12 +377,19 @@ async function sendToMaster(rawAction){
     clearTimeout(timeout);
     const waiting=$opt("masterWaiting");if(waiting)waiting.remove();
     state.aiBusy=false;setMasterBusy(false);save(true);
+    if(masterActionQueue.length){
+      const nextAction=masterActionQueue.shift();
+      setTimeout(()=>sendToMaster(nextAction),0);
+    }
   }
 }
 function startIntro(){
   if(!state.introShown){
     state.introShown=true;state.openingStage="wake";state.aiResumo="";state.aiHistorico=[];state.aiInteracoes=0;state.aiLocalNome="";
-    save(true);sendToMaster("começar a aventura");return;
+    save(true);
+    // A aventura já oferece ações locais; a resposta da IA não é pré-requisito para jogar.
+    choices(["Explorar a região","Examinar meus pertences","Seguir o som de água","Gritar por ajuda"]);
+    sendToMaster("começar a aventura");return;
   }
   renderChat();
   if(Array.isArray(state.aiEscolhas)&&state.aiEscolhas.length)choices(state.aiEscolhas);
