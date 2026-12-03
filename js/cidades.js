@@ -3,6 +3,8 @@ window.CIDADES = window.CIDADES || {};
 window.CIDADES.galvorn = {
   nome: "Galvorn",
   subtitulo: "A Cidade do Ferro",
+  reino: "REINO DAS FORJAS",
+  localIds: ["galvorn", "guilda_galvorn"],
   imagem: "https://res.cloudinary.com/dol86wsz1/image/upload/c_limit%2Cw_1600%2Cf_auto%2Cq_auto%3Agood/v1785280680/summer_art/img-e36b94b7-58f3-4186-8cc5-fdc32236322a-1785280679745-0_1785280679745_fhixf02s.png",
   proporcao: "1000 / 562",
   locais: [
