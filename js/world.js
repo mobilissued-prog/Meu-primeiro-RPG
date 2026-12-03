@@ -306,9 +306,8 @@ function renderHeader(){
   const forestScene=/floresta|bosque|mata|selva|clareira|ra[ií]zes|forest|woods/i.test(shown)||/floresta|bosque|mata|selva/i.test(l.tipo||"");
   scene.dataset.type=forestScene?"floresta":l.tipo;
   scene.style.pointerEvents="none";
-  const embers=$opt("embers");
-  if(embers){embers.style.display=!forestScene&&l.tipo==="ferraria"?"block":"none";embers.style.visibility=forestScene?"hidden":"visible";embers.style.opacity=forestScene?"0":"";}
-  const subtitle=$opt("sceneSubtitle");if(subtitle)subtitle.textContent=state.aiLocalNome?"LOCAL DA AVENTURA":(l.reino?("ARREDORES DE "+l.reino.toUpperCase()):l.nome.toUpperCase());
+  // Camada de partículas removida definitivamente: não há efeito de brasas na cena.
+const subtitle=$opt("sceneSubtitle");if(subtitle)subtitle.textContent=state.aiLocalNome?"LOCAL DA AVENTURA":(l.reino?("ARREDORES DE "+l.reino.toUpperCase()):l.nome.toUpperCase());
   const img=$("sceneImage");if(l.imagem){img.hidden=false;img.src=l.imagem;img.alt="Ilustração de "+shown;img.onerror=()=>img.classList.add("image-fallback");img.onload=()=>img.classList.remove("image-fallback")}else{img.hidden=true;img.removeAttribute("src")}
   $("localPanelTitle").textContent=(ICON[l.tipo]||"✦")+" "+shown.toUpperCase();
 }
