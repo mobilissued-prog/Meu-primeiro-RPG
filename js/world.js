@@ -405,8 +405,9 @@ function showMapPlace(id){
  const p=AETHELIA_PLACES.find(x=>x.id===id);if(!p)return;selectedMapPlace=id;const modal=$("worldMap");if(modal)modal.classList.remove("map-info-hidden");
  document.querySelectorAll(".map-place").forEach(n=>n.classList.toggle("selected",n.dataset.mapPlace===id));
  const kinds={city:"Cidade principal",fortress:"Fortaleza",village:"Vilarejo",forest:"Floresta",mountain:"Cordilheira",lake:"Região lacustre",swamp:"Pântano",ruin:"Ruína",port:"Porto mercante",island:"Ilha",sea:"Mar / oceano",dungeon:"Masmorra"};
- const info=$("worldMapInfo");info.innerHTML='<div class="map-info-kicker">'+esc(p.region)+'</div><h2 class="map-info-title">'+esc(p.name)+'</h2><span class="map-info-type">'+(kinds[p.kind]||"Local")+'</span>'+(p.subtitle?'<p><b>'+esc(p.subtitle)+'</b></p>':'')+'<p class="map-info-copy">'+esc(p.desc)+'</p><div class="map-info-meta"><b>Terreno:</b> '+esc(p.terrain)+'<br><b>Região:</b> '+esc(p.region)+'</div><button class="map-route-btn" id="mapTraceRoute">Traçar rota</button><div id="mapTravelStatus"></div>';
- $("mapTraceRoute").onclick=()=>traceMapRoute(p);
+ const canEnterGalvorn=p.id==="galvorn"&&isPlayerAtGalvorn()&&!state.viagem;
+ const info=$("worldMapInfo");info.innerHTML='<div class="map-info-kicker">'+esc(p.region)+'</div><h2 class="map-info-title">'+esc(p.name)+'</h2><span class="map-info-type">'+(kinds[p.kind]||"Local")+'</span>'+(p.subtitle?'<p><b>'+esc(p.subtitle)+'</b></p>':'')+'<p class="map-info-copy">'+esc(p.desc)+'</p><div class="map-info-meta"><b>Terreno:</b> '+esc(p.terrain)+'<br><b>Região:</b> '+esc(p.region)+'</div><button class="map-route-btn" id="mapTraceRoute">'+(canEnterGalvorn?"Entrar":"Traçar rota")+'</button><div id="mapTravelStatus">'+(canEnterGalvorn?'<div class="map-route-note">Você chegou a Galvorn. Entre para explorar a cidade.</div>':'')+'</div>';
+ $("mapTraceRoute").onclick=()=>canEnterGalvorn?enterGalvornCity():traceMapRoute(p);
 }
 function traceMapRoute(p){
  if(state.viagem){toast("Você já está em uma viagem. Conclua ou cancele antes de traçar outra rota.");return}
