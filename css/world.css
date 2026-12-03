@@ -37,7 +37,6 @@
 .scene-art[data-type="floresta"]{background:radial-gradient(ellipse at 50% 18%,#f6d98b88 0,transparent 30%),linear-gradient(180deg,#8da77b 0%,#45634c 36%,#1b342c 72%,#101b1b 100%)}
 .scene-art[data-type="floresta"]:before{background:radial-gradient(ellipse at 50% 10%,#ffe8a866,transparent 35%),linear-gradient(90deg,#0a1a16aa 0%,transparent 24%,#10261a55 52%,transparent 75%,#07140f99 100%),repeating-linear-gradient(90deg,transparent 0 8%,#13251caa 8.5% 10%,transparent 10.5% 18%)}
 .scene-art[data-type="floresta"] .scene-image{display:none}
-.scene-art[data-type="floresta"] 
 .scene-art[data-type="floresta"] .scene-overlay{background:linear-gradient(180deg,#101c1840,transparent 35%,#07100dcc)}
 .free-input{display:flex;gap:6px;align-items:stretch;margin-top:5px}
 .free-input input{flex:1;min-width:0;height:32px;padding:0 10px;border:1px solid #9b783d88;border-radius:2px;background:#050b14;color:#f1e6c8;font:12px Georgia,serif;outline:none}
@@ -202,7 +201,6 @@
 @media(max-width:560px){.world-map:not(.map-info-hidden) .world-map-body{grid-template-columns:minmax(0,1fr) min(32vw,155px)!important}}
 
 /* v27 — floresta sem brasas e controles sempre acessíveis */
-.scene-art[data-type="floresta"] 
 .scene-art[data-type="floresta"] .scene-overlay,.scene-art[data-type="floresta"] .scene-placeholder,.scene-art[data-type="floresta"] .scene-image{pointer-events:none!important}
 .scene-art .scene-overlay,.scene-art:before{pointer-events:none!important}
 #openMap,#sendAction,.choice-footer,.choices{position:relative;z-index:6;pointer-events:auto}
