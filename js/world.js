@@ -109,35 +109,55 @@ function registerMapDestinations(){
   LOCAIS[p.id]={id:p.id,nome:p.name,reino:p.region,tipo:types[p.kind]||"regiao",npcs:[],missoes:[],descricao:p.desc,ambientacao:p.terrain+". "+p.desc,abertura:"Você chegou a "+p.name+". A região está registrada no atlas; seus serviços e habitantes serão desenvolvidos futuramente."};
  }
 }
+let mapTravelTimer=null,mapTravelLastSave=0,mapTravelLastClock=0;
+function travelDurationMs(v){return Math.min(20000,Math.max(5000,Number(v.duracaoHoras||1)*650));}
 function travelSummary(v){
  const remaining=Math.max(0,v.duracaoHoras-v.horasPercorridas);
- return '<div class="travel-progress"><div class="travel-progress-head"><b>✦ '+(v.emAndamento?"VIAGEM EM ANDAMENTO":"ROTA TRAÇADA")+'</b><span>'+Math.round(v.progresso*100)+'%</span></div><div class="travel-meter"><span style="width:'+(v.progresso*100)+'%"></span></div><p><b>Destino:</b> '+esc(v.nomeDestino)+'</p><p><b>Distância:</b> '+v.distanciaKm+' km · <b>Tempo:</b> '+v.duracaoHoras+' h</p><p><b>Progresso:</b> '+v.horasPercorridas+'/'+v.duracaoHoras+' h · <b>Restante:</b> '+remaining+' h</p>'+(v.emAndamento?'<button class="map-route-btn" id="advanceTravel">Avançar 8 horas</button><button class="map-route-cancel" id="cancelTravel">Cancelar viagem</button>':'<button class="map-route-btn" id="startTravel">Iniciar viagem</button>')+'</div>';
+ return '<div class="travel-progress"><div class="travel-progress-head"><b>✦ '+(v.emAndamento?"VIAGEM EM ANDAMENTO":"ROTA TRAÇADA")+'</b><span id="travelPercent">'+Math.round(v.progresso*100)+'%</span></div><div class="travel-meter"><span id="travelMeterFill" style="width:'+(v.progresso*100)+'%"></span></div><p><b>Destino:</b> '+esc(v.nomeDestino)+'</p><p><b>Distância:</b> '+v.distanciaKm+' km · <b>Tempo no mundo:</b> '+v.duracaoHoras+' h</p><p id="travelHours"><b>Progresso:</b> '+v.horasPercorridas+'/'+v.duracaoHoras+' h · <b>Restante:</b> '+remaining+' h</p>'+(v.emAndamento?'<p class="travel-auto-note">✦ Caminhando automaticamente…</p><button class="map-route-cancel" id="cancelTravel">Cancelar viagem</button>':'<button class="map-route-btn" id="startTravel">Iniciar viagem</button>')+'</div>';
 }
 function updateMapTravelDisplay(){
  const marker=$opt("mapPlayerMarker"),path=$opt("mapRoutePreview"),pos=getMapPlayerPosition(),d=getMapRoutePath();
- if(marker)marker.setAttribute("transform","translate("+pos.x+" "+pos.y+")");
+ if(marker){marker.setAttribute("transform","translate("+pos.x+" "+pos.y+")");marker.classList.toggle("walking",!!state.viagem)}
  if(path){path.setAttribute("d",d);path.style.display=d?"block":"none"}
  const panel=$opt("mapTravelStatus");if(panel)panel.innerHTML=state.viagem?travelSummary({...state.viagem,emAndamento:true}):state.rotaSelecionada?travelSummary({...state.rotaSelecionada,emAndamento:false}):"";
  bindTravelButtons();
 }
+function updateTravelFrame(now){
+ const v=state.viagem;if(!v)return;
+ const duration=Number(v.duracaoRealMs)||travelDurationMs(v),elapsed=Math.max(0,now-(Number(v.inicioReal)||now));
+ v.tempoRealDecorrido=Math.min(duration,elapsed);v.progresso=Math.min(1,v.tempoRealDecorrido/duration);v.horasPercorridas=v.duracaoHoras*v.progresso;
+ const total=Math.floor((Number(v.inicioMinutosDia)||0)+v.duracaoHoras*60*v.progresso);
+ state.dia=(Number(v.inicioDia)||state.dia)+Math.floor(total/1440);state.minutosDia=total%1440;state.periodo=periodFromMinutes(state.minutosDia);
+ const marker=$opt("mapPlayerMarker"),pos=getMapPlayerPosition();if(marker){marker.setAttribute("transform","translate("+pos.x+" "+pos.y+")");marker.classList.add("walking")}
+ const fill=$opt("travelMeterFill");if(fill)fill.style.width=(v.progresso*100)+"%";
+ const percent=$opt("travelPercent");if(percent)percent.textContent=Math.floor(v.progresso*100)+"%";
+ const hours=$opt("travelHours");if(hours){const left=Math.max(0,v.duracaoHoras-v.horasPercorridas);hours.innerHTML="<b>Progresso:</b> "+v.horasPercorridas.toFixed(1)+"/"+v.duracaoHoras+" h · <b>Restante:</b> "+left.toFixed(1)+" h"}
+ if(now-mapTravelLastClock>1000){mapTravelLastClock=now;renderHeader()}
+ if(now-mapTravelLastSave>1000){mapTravelLastSave=now;save(true)}
+ if(v.progresso>=1)finishMapTravel();
+}
+function runMapTravel(){
+ if(mapTravelTimer)clearInterval(mapTravelTimer);if(!state.viagem)return;
+ if(!state.viagem.inicioReal)state.viagem.inicioReal=Date.now();
+ if(!state.viagem.duracaoRealMs)state.viagem.duracaoRealMs=travelDurationMs(state.viagem);
+ mapTravelTimer=setInterval(()=>updateTravelFrame(Date.now()),40);updateTravelFrame(Date.now());
+}
 function bindTravelButtons(){
- const start=$opt("startTravel"),advance=$opt("advanceTravel"),cancel=$opt("cancelTravel");
- if(start)start.onclick=startMapTravel;if(advance)advance.onclick=advanceMapTravel;if(cancel)cancel.onclick=cancelMapTravel;
+ const start=$opt("startTravel"),cancel=$opt("cancelTravel");
+ if(start)start.onclick=startMapTravel;if(cancel)cancel.onclick=cancelMapTravel;
 }
 function startMapTravel(){
  const r=state.rotaSelecionada;if(!r||state.viagem)return;
- state.viagem={...r,horasPercorridas:0,progresso:0,emAndamento:true};state.rotaSelecionada=null;
- save(true);updateMapTravelDisplay();toast("Viagem iniciada.");
+ state.viagem={...r,horasPercorridas:0,progresso:0,emAndamento:true,inicioReal:Date.now(),duracaoRealMs:travelDurationMs(r),inicioDia:state.dia,inicioMinutosDia:state.minutosDia};
+ state.rotaSelecionada=null;mapTravelLastSave=0;mapTravelLastClock=0;save(true);updateMapTravelDisplay();runMapTravel();toast("Você começou a caminhar até "+state.viagem.nomeDestino+".");
 }
-function advanceMapTravel(){
- const v=state.viagem;if(!v||!v.emAndamento)return;
- const trecho=Math.min(8,v.duracaoHoras-v.horasPercorridas);v.horasPercorridas+=trecho;v.progresso=v.horasPercorridas/v.duracaoHoras;
- advanceMinutes(trecho*60);save(true);
- if(v.progresso>=1){const destination=v.destinoId;state.viagem=null;state.rotaSelecionada=null;state.mapPosicao=null;goTo(destination);updateMapTravelDisplay();}
- else updateMapTravelDisplay();
+function finishMapTravel(){
+ const v=state.viagem;if(!v)return;if(mapTravelTimer){clearInterval(mapTravelTimer);mapTravelTimer=null}
+ const destination=v.destinoId;state.viagem=null;state.rotaSelecionada=null;state.mapPosicao=null;save(true);closeWorldMap();goTo(destination);
 }
 function cancelMapTravel(){
- if(!state.viagem)return;state.mapPosicao=getMapPlayerPosition();state.viagem=null;state.rotaSelecionada=null;save(true);updateMapTravelDisplay();toast("Viagem cancelada. Sua posição foi mantida.");
+ if(!state.viagem)return;updateTravelFrame(Date.now());if(mapTravelTimer){clearInterval(mapTravelTimer);mapTravelTimer=null}
+ state.mapPosicao=getMapPlayerPosition();state.viagem=null;state.rotaSelecionada=null;save(true);updateMapTravelDisplay();toast("Viagem cancelada. Sua posição foi mantida.");
 }
 function litherniaMapSvgOriginal(){
  const pins=MAP_PLACES.map(p=>'<g class="map-place '+p.kind+'" data-map-place="'+p.id+'" tabindex="0" role="button" aria-label="'+esc(p.name)+'"><circle class="pin" cx="'+p.x+'" cy="'+p.y+'" r="'+(p.kind==="city"?13:9)+'"/><circle cx="'+p.x+'" cy="'+p.y+'" r="3" fill="#f3dfb2"/><text x="'+(p.x+17)+'" y="'+(p.y+5)+'">'+esc(p.name)+'</text></g>').join("");
@@ -343,7 +363,7 @@ function mapSvg(){
   return '<g class="map-place '+p.kind+' '+kingdom+'" data-map-place="'+p.id+'" tabindex="0" role="button" aria-label="'+esc(p.name)+'"><circle class="pin" cx="'+p.x+'" cy="'+p.y+'" r="'+(capital?19:(p.kind==="city"||p.kind==="fortress"?13:9))+'"/>'+(capital?'<circle class="capital-inner" cx="'+p.x+'" cy="'+p.y+'" r="7"/>':'<circle cx="'+p.x+'" cy="'+p.y+'" r="3" fill="#f3dfb2"/>')+'<text x="'+(p.x+15)+'" y="'+(p.y+5)+'">'+esc(p.name)+'</text></g>';
  }).join("");
  const pos=getMapPlayerPosition();
- const player='<g id="mapPlayerMarker" transform="translate('+pos.x+' '+pos.y+')" pointer-events="none"><circle cx="0" cy="0" r="20" fill="#2879a5" opacity=".24"/><circle cx="0" cy="0" r="8" fill="#236d9b" stroke="#fff4c9" stroke-width="3"/><text x="15" y="-13" font-size="13" font-weight="bold" fill="#174d70" stroke="#f3e5c4" stroke-width="4" paint-order="stroke">VOCÊ</text></g>';
+ const player='<g id="mapPlayerMarker" transform="translate('+pos.x+' '+pos.y+')" pointer-events="none"><circle class="player-aura" cx="0" cy="0" r="20" fill="#2879a5" opacity=".24"/><g class="traveler-figure"><circle cx="0" cy="-13" r="5" fill="#f1c99b" stroke="#493321" stroke-width="1.5"/><path d="M-5 -7 Q0 -10 5 -7 L6 5 L-6 5Z" fill="#315c78" stroke="#172c3c" stroke-width="1.5"/><path class="traveler-arm arm-left" d="M-4 -5L-9 2" stroke="#f1c99b" stroke-width="3" stroke-linecap="round"/><path class="traveler-arm arm-right" d="M4 -5L9 2" stroke="#f1c99b" stroke-width="3" stroke-linecap="round"/><path class="traveler-leg leg-left" d="M-3 5L-5 13" stroke="#493321" stroke-width="3" stroke-linecap="round"/><path class="traveler-leg leg-right" d="M3 5L5 13" stroke="#493321" stroke-width="3" stroke-linecap="round"/><path d="M-6 -6L-10 -2L-8 5" fill="none" stroke="#9a6337" stroke-width="3" stroke-linecap="round"/><text x="15" y="-13" font-size="13" font-weight="bold" fill="#174d70" stroke="#f3e5c4" stroke-width="4" paint-order="stroke">VOCÊ</text></g></g>';
  const overlay='<svg viewBox="0 0 1600 880" preserveAspectRatio="none" role="img" aria-label="Atlas de Lithernia" xmlns="http://www.w3.org/2000/svg"><path class="map-route" id="mapRoutePreview" d="" style="display:none"/>'+kingdomZones+player+pins+'</svg>';
  return '<div class="lith-map-canvas"><img class="lith-map-base" src="https://www.publicdomainpictures.net/pictures/780000/velka/vintage-fantasy-map-1777007662DtI.jpg" alt="Mapa antigo de fantasia em pergaminho, com florestas e cordilheiras" draggable="false"><div class="lith-map-credit">Atlas de fantasia · Public Domain Pictures · CC0</div>'+overlay+'</div>';
 }
@@ -405,5 +425,5 @@ function openWorldMap(){
   el.addEventListener("click",()=>showMapPlace(el.dataset.mapPlace));
   el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showMapPlace(el.dataset.mapPlace)}});
  });
- if(state.viagem||state.rotaSelecionada){const target=AETHELIA_PLACES.find(p=>p.id===(state.viagem||state.rotaSelecionada).destinoId);if(target)showMapPlace(target.id);updateMapTravelDisplay();}
+ if(state.viagem||state.rotaSelecionada){const target=AETHELIA_PLACES.find(p=>p.id===(state.viagem||state.rotaSelecionada).destinoId);if(target)showMapPlace(target.id);updateMapTravelDisplay();if(state.viagem)runMapTravel();}
 }
