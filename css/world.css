@@ -340,3 +340,14 @@
 .guild-rank-row b small{font:700 7px/1 "Cinzel",Georgia,serif;letter-spacing:.08em;color:#cbb887}
 .guild-application-rank{display:inline-flex;align-items:center;gap:4px;margin:2px 0 8px;padding:4px 7px;border:1px solid #d5b66e;border-radius:5px;background:#292318;color:#ffe5a4;font:700 11px "Cinzel",Georgia,serif}
 .guild-application-rank small{font-size:7px;color:#cbb887}
+
+/* v54 — formulário de inscrição da Guilda de Galvorn. */
+.guild-registration-form{display:grid;gap:10px;margin-top:12px}
+.guild-registration-form label{display:grid;gap:5px;color:#eadbbd;font:700 10px "Cinzel",Georgia,serif}
+.guild-registration-form label span,.guild-registration-form label small{display:inline;color:#bba77e;font:9px Georgia,serif}
+.guild-registration-form input,.guild-registration-form textarea{box-sizing:border-box;width:100%;border:1px solid #756344;border-radius:6px;background:#0d151d;color:#f4ead5;padding:10px;font:13px Georgia,serif;outline:none}
+.guild-registration-form input:focus,.guild-registration-form textarea:focus{border-color:#e0bd72;box-shadow:0 0 0 2px #d5ad5530}
+.guild-registration-form textarea{resize:vertical;min-height:68px}
+.guild-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.guild-form-note{padding:9px;border-left:3px solid #b18c4c;background:#171e23;color:#d9c9a5;font:11px/1.5 Georgia,serif}
+.guild-form-note b{color:#f0d18d}
