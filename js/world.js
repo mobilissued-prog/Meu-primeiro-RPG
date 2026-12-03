@@ -356,7 +356,7 @@ function showMapPlace(id){
 }
 function traceMapRoute(p){
  if(state.viagem){toast("Você já está em uma viagem. Conclua ou cancele antes de traçar outra rota.");return}
- const start=getMapPlayerPosition(),destino={x:p.x,y:p.y},distancia=Math.hypot(destino.x-start.x,destino.y-start.y),km=Math.max(1,Math.round(distancia*2)),horas=Math.max(1,Math.ceil(km/4));
+ const start=getMapPlayerPosition(),destino={x:p.x,y:p.y},distancia=Math.hypot(destino.x-start.x,destino.y-start.y);if(distancia<1){toast("Você já está neste local.");return}const km=Math.max(1,Math.round(distancia*2)),horas=Math.max(1,Math.ceil(km/4));
  state.rotaSelecionada={destinoId:p.id,nomeDestino:p.name,origem:{x:start.x,y:start.y},destino,controle:{x:(start.x+destino.x)/2,y:Math.min(start.y,destino.y)-55},distanciaKm:km,duracaoHoras:horas,horasPercorridas:0,progresso:0};
  save(true);const note=$opt("mapRouteNote");if(note)note.textContent="Rota calculada: "+km+" km · aproximadamente "+horas+" horas caminhando.";
  updateMapTravelDisplay();
@@ -405,5 +405,5 @@ function openWorldMap(){
   el.addEventListener("click",()=>showMapPlace(el.dataset.mapPlace));
   el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showMapPlace(el.dataset.mapPlace)}});
  });
- if(state.viagem){const target=AETHELIA_PLACES.find(p=>p.id===state.viagem.destinoId);if(target)showMapPlace(target.id);updateMapTravelDisplay();}
+ if(state.viagem||state.rotaSelecionada){const target=AETHELIA_PLACES.find(p=>p.id===(state.viagem||state.rotaSelecionada).destinoId);if(target)showMapPlace(target.id);updateMapTravelDisplay();}
 }
