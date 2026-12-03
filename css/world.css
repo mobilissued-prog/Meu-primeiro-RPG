@@ -474,3 +474,4 @@
 .gear-choice strong{font-size:9px;color:#e9c46a}
 .gear-no-items{padding:10px;text-align:center;font-size:11px}
 @media(max-width:390px){.gear-layout{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:4px;padding:8px 4px}.gear-slot{gap:4px;min-height:59px;padding:5px 3px}.gear-slot-icon{flex-basis:27px;width:27px;height:27px}.gear-slot-icon .item-art{width:25px;height:25px;flex-basis:25px}.gear-slot-copy b{font-size:8px}.gear-slot-copy small{font-size:8px}.gear-slot-mark{font-size:7px}.avatar-shadow{height:194px}.avatar-body{height:70px}.avatar-arm{height:72px}.avatar-leg{top:110px;height:75px}}
+.gear-remove-btn{width:100%;margin:0 0 8px;padding:8px;border:1px solid #a76b5e;border-radius:7px;background:#351d20;color:#ffd2c6;font-size:10px}
