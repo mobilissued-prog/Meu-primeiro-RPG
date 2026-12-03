@@ -293,27 +293,40 @@
 @keyframes travel-route-dash{to{stroke-dashoffset:-18}}
 
 
-/* v45 — exploração da cidade de Galvorn */
-.galvorn-city{position:fixed;inset:0;z-index:1500;display:none;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#27303a,#080d14 78%);color:#f3e5c4;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
-.galvorn-city.open{display:flex}
-.galvorn-city-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;min-height:54px;padding:2px 5px 8px}
-.galvorn-city-head h1{font:700 clamp(17px,2.7vw,25px)/1 'Cinzel',Georgia,serif;letter-spacing:.16em;margin:3px 0;color:#f2d18a;text-shadow:0 2px 8px #000}
-.galvorn-city-head p{margin:3px 0 0;color:#c7b99d;font:italic 11px Georgia,serif}
-.galvorn-eyebrow{font:700 8px 'Cinzel',Georgia,serif;letter-spacing:.18em;color:#b38b51}
-#galvornExit,.galvorn-place-card button{border:1px solid #b78e4d;background:linear-gradient(145deg,#594323,#211a12);color:#ffebc5;padding:9px 13px;font:700 9px 'Cinzel',Georgia,serif;white-space:nowrap;cursor:pointer}
-.galvorn-city-map-view{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.galvorn-map-frame{position:relative;width:min(100%,calc((100dvh - 92px)*1.779));max-height:calc(100dvh - 92px);height:auto;overflow:hidden;border:1px solid #98764a;box-shadow:0 10px 35px #000a;background:#202b2e}
-.galvorn-map-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-.galvorn-map-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#07101a22,transparent 20%,transparent 80%,#07101a38)}
-.galvorn-hotspot{position:absolute;z-index:2;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;max-width:clamp(72px,11vw,120px);padding:4px 6px;border:1px solid #f4d28a99;border-radius:8px;background:#101722d9;color:#fff2cf;box-shadow:0 2px 9px #000b;cursor:pointer;touch-action:manipulation}
-.galvorn-hotspot:active{transform:translate(-50%,-50%) scale(.94);background:#684b24}
-.galvorn-hotspot-icon{font-size:clamp(15px,2.1vw,23px);line-height:1.05;filter:drop-shadow(0 2px 2px #000)}
-.galvorn-hotspot-name{font:700 clamp(7px,1vw,10px)/1.15 'Cinzel',Georgia,serif;text-align:center;text-shadow:0 1px 3px #000;white-space:normal}
-.galvorn-city-credit{flex:0 0 auto;text-align:right;padding:4px 3px 0;color:#8f8778;font:8px Georgia,serif}
-.galvorn-place-view{flex:1;min-height:0;align-items:center;justify-content:center;padding:15px;overflow:auto}
-.galvorn-place-view:not([hidden]){display:flex}
-.galvorn-place-card{width:min(440px,100%);padding:clamp(18px,4vw,32px);border:1px solid #a17d49;background:linear-gradient(145deg,#1d2934,#0c131d);box-shadow:0 12px 40px #0009;text-align:center}
-.galvorn-place-icon{font-size:42px;margin-bottom:12px}
-.galvorn-place-card h2{margin:8px 0;color:#f2d18a;font:700 clamp(19px,3vw,27px) 'Cinzel',Georgia,serif}
-.galvorn-place-card p{color:#d5c9b3;font:14px/1.6 Georgia,serif;margin:12px 0 22px}
-@media(max-height:460px){.galvorn-city-head{min-height:42px;padding-bottom:4px}.galvorn-city-head h1{font-size:16px}.galvorn-city-head p{font-size:9px}.galvorn-hotspot{padding:2px 4px;gap:1px}.galvorn-city-credit{font-size:7px}}
+/* v50 — explorador genérico de cidades; mapa em paisagem com painel lateral */
+.city-explorer{position:fixed;inset:0;z-index:1500;display:none;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#27303a,#080d14 78%);color:#f3e5c4;padding:calc(7px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left))}
+.city-explorer.open{display:flex;flex-direction:column}
+.city-explorer-close{position:absolute;top:calc(7px + env(safe-area-inset-top));right:calc(7px + env(safe-area-inset-right));z-index:20}
+.city-explorer-map-view{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.city-map-layout{width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:34px 3px 3px}
+.city-map-frame{position:relative;flex:0 1 auto;height:100%;width:auto;max-width:calc(100% - 132px);min-width:0;overflow:hidden;aspect-ratio:16 / 9;border:1px solid #98764a;box-shadow:0 10px 35px #000a;background:repeating-linear-gradient(0deg,#cbb98e 0,#cbb98e 3px,#c5b185 4px,#c5b185 6px)}
+.city-map-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.city-map-fallback{background:radial-gradient(ellipse at 50% 45%,#e0cda0,#b59a6b 75%,#81633e)}
+.city-map-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#07101a28,transparent 23%,transparent 80%,#07101a38)}
+.city-map-heading{position:absolute;z-index:3;top:7px;left:9px;display:flex;flex-direction:column;gap:1px;padding:5px 8px;border:1px solid #e6ca8b88;border-radius:4px;background:#17130edb;box-shadow:0 2px 8px #0008;pointer-events:none}
+.city-map-heading span,.city-map-card-kicker{font:700 7px 'Cinzel',Georgia,serif;letter-spacing:.16em;color:#c9a66a}
+.city-map-heading b{font:700 clamp(10px,1.8vw,17px) 'Cinzel',Georgia,serif;letter-spacing:.1em;color:#f2d18a}
+.city-map-heading small{font:italic 9px Georgia,serif;color:#d9c9a8}
+.city-hotspot{position:absolute;z-index:4;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;max-width:clamp(68px,10vw,112px);padding:4px 5px;border:1px solid #f4d28a99;border-radius:7px;background:#101722df;color:#fff2cf;box-shadow:0 2px 9px #000b;cursor:pointer;touch-action:manipulation}
+.city-hotspot:active,.city-hotspot.selected{transform:translate(-50%,-50%) scale(.96);background:#684b24;border-color:#ffe2a2}
+.city-hotspot-icon{font-size:clamp(14px,2vw,22px);line-height:1.05;filter:drop-shadow(0 2px 2px #000)}
+.city-hotspot-name{font:700 clamp(7px,.95vw,10px)/1.15 'Cinzel',Georgia,serif;text-align:center;text-shadow:0 1px 3px #000;white-space:normal}
+.city-map-info{flex:0 0 min(28vw,210px);width:min(28vw,210px);max-width:210px;min-width:118px;max-height:100%;overflow:auto;padding:10px 9px;border:1px solid #98764a;background:linear-gradient(155deg,#1d2934f5,#0b121bf5);box-shadow:0 8px 25px #0008}
+.city-map-empty{height:100%;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#e8dcc5}
+.city-map-empty>span{font-size:23px;color:#d6b36f}
+.city-map-empty b{font:700 10px 'Cinzel',Georgia,serif;color:#f2d18a}
+.city-map-empty p{font:11px/1.45 Georgia,serif;color:#c9c0ad;margin:7px 0}
+.city-map-card{text-align:center}
+.city-map-card-icon{font-size:clamp(24px,4vw,38px);margin:2px 0 8px}
+.city-map-card h2{margin:7px 0;color:#f2d18a;font:700 clamp(12px,1.8vw,18px)/1.2 'Cinzel',Georgia,serif}
+.city-map-card p{color:#d5c9b3;font:11px/1.45 Georgia,serif;margin:8px 0 13px}
+.city-map-card .map-route-btn{font-size:10px;padding:8px 5px}
+.city-explorer-place-view{flex:1;min-height:0;align-items:center;justify-content:center;padding:15px;overflow:auto}
+.city-explorer-place-view:not([hidden]){display:flex}
+.city-place-screen{width:min(440px,100%);padding:clamp(18px,4vw,32px);border:1px solid #a17d49;background:linear-gradient(145deg,#1d2934,#0c131d);box-shadow:0 12px 40px #0009;text-align:center}
+.city-place-screen-icon{font-size:42px;margin-bottom:12px}
+.city-place-screen h1{margin:8px 0;color:#f2d18a;font:700 clamp(19px,3vw,27px) 'Cinzel',Georgia,serif}
+.city-place-screen p{color:#d5c9b3;font:14px/1.6 Georgia,serif;margin:12px 0 22px}
+.city-place-screen button{border:1px solid #b78e4d;background:linear-gradient(145deg,#594323,#211a12);color:#ffebc5;padding:9px 18px;font:700 10px 'Cinzel',Georgia,serif;cursor:pointer}
+@media(max-width:560px){.city-map-layout{gap:5px;padding:32px 1px 1px}.city-map-frame{max-width:calc(100% - 116px)}.city-map-info{flex-basis:112px;width:112px;min-width:112px;padding:7px 6px}.city-hotspot{padding:3px 4px;max-width:74px}.city-map-card p{font-size:9px}.city-map-empty p{font-size:9px}}
+@media(max-height:460px){.city-map-layout{padding-top:30px}.city-map-heading{top:4px;left:5px;padding:3px 5px}.city-map-heading small{font-size:7px}.city-hotspot{padding:2px 3px;gap:1px}.city-map-info{padding:6px}.city-map-card-icon{margin:0 0 4px}.city-map-card p{margin:5px 0 8px}.city-map-card .map-route-btn{padding:6px 4px}}
