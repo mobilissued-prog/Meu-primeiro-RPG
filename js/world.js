@@ -322,7 +322,7 @@ function choices(items){
 function setMasterBusy(busy){
   const input=$opt("freeActionInput"),send=$opt("sendAction");
   if(input)input.disabled=busy;if(send)send.disabled=busy;
-  $("choices").querySelectorAll("button").forEach(b=>b.disabled=busy);
+  // Não bloqueia mapa, menus, imagens nem escolhas durante a resposta do Mestre.
   const form=$opt("freeActionForm");if(form)form.setAttribute("aria-busy",busy?"true":"false");
 }
 function getMasterFicha(){
@@ -337,7 +337,7 @@ async function sendToMaster(rawAction){
   const action=String(rawAction||"").trim();if(!action||state.aiBusy)return;
   state.aiBusy=true;setMasterBusy(true);
   const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),30000);
+  const timeout=setTimeout(()=>controller.abort(),15000);
   const wait=document.createElement("div");wait.className="bubble narrator";wait.textContent="O mestre está narrando...";wait.id="masterWaiting";$("chat").append(wait);$("chat").scrollTop=$("chat").scrollHeight;
   try{
     addChat("player",action);
@@ -376,13 +376,15 @@ async function sendToMaster(rawAction){
   }
 }
 function startIntro(){
+  const initialChoices=["Explorar a região","Examinar meus pertences","Seguir o som de água","Gritar por ajuda"];
   if(!state.introShown){
     state.introShown=true;state.openingStage="wake";state.aiResumo="";state.aiHistorico=[];state.aiInteracoes=0;state.aiLocalNome="";
-    save(true);sendToMaster("começar a aventura");return;
+    save(true);choices(initialChoices);sendToMaster("começar a aventura");return;
   }
   renderChat();
   if(Array.isArray(state.aiEscolhas)&&state.aiEscolhas.length)choices(state.aiEscolhas);
-  else if(!state.aiHistorico?.length)sendToMaster("começar a aventura");
+  else if(!state.aiHistorico?.length){choices(initialChoices);sendToMaster("começar a aventura")}
+  else choices(initialChoices);
 }
 function resolveOpeningAction(action){const map={explore:"Explorar a região",belongings:"Examinar meus pertences",water:"Seguir o som de água",help:"Gritar por ajuda",footprints:"Examinar as pegadas",trail:"Seguir a trilha em direção à cidade"};sendToMaster(map[action]||action)}
 function resolveFreeAction(raw){sendToMaster(raw)}
