@@ -258,3 +258,16 @@
 
 /* v36 — silhueta facetada dos dados de vinte faces */
 .explore-die{clip-path:polygon(50% 0%,76% 7%,96% 28%,100% 55%,84% 82%,50% 100%,16% 82%,0 55%,4% 28%,24% 7%);border-radius:0;background:linear-gradient(145deg,#f6e8c3 0%,#d7c18d 52%,#9b8052 100%);filter:drop-shadow(0 4px 5px #0008)}
+
+
+/* v37 — interface de rota e progresso de viagem */
+.travel-progress{margin-top:9px;padding:8px 7px;border:1px solid #9c7c49;background:linear-gradient(145deg,#172231,#0a111b);color:#e9dfc9;font:11px/1.35 Georgia,serif}
+.travel-progress-head{display:flex;justify-content:space-between;gap:4px;color:#f0d18a;font:700 9px 'Cinzel',serif;letter-spacing:.04em}
+.travel-meter{height:7px;margin:7px 0;background:#ffffff20;border:1px solid #ffffff20;overflow:hidden}
+.travel-meter span{display:block;height:100%;background:linear-gradient(90deg,#4f8d78,#e9c46a);transition:width .25s ease}
+.travel-progress p{margin:5px 0;color:#d9d0bd;font-size:10px}
+.travel-progress p b{color:#f2dba7}
+.map-route-btn,.map-route-cancel{display:block;width:100%;margin-top:7px;padding:8px 5px;border:1px solid #c09b5c;background:linear-gradient(135deg,#594323,#2a2115);color:#ffebbf;font:700 9px 'Cinzel',serif;cursor:pointer}
+.map-route-cancel{border-color:#9c655b;background:linear-gradient(135deg,#492925,#201515);color:#f0c4b8}
+.map-route-note{font:10px/1.35 Georgia,serif;color:#b8c5b0;margin-top:6px}
+@media(max-width:560px){.travel-progress{padding:6px 5px}.travel-progress p{font-size:9px}.map-route-btn,.map-route-cancel{font-size:8px;padding:7px 3px}}
