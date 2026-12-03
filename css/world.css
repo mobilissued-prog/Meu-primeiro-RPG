@@ -493,3 +493,29 @@
 .combat-menu button{min-height:48px;padding:10px;border:1px solid #b68b4c;background:linear-gradient(135deg,#59401f,#241d16);color:#ffedc8;font:12px 'Cinzel',serif}
 .combat-menu button:disabled{opacity:.35}
 @media(max-width:520px){.combat-overlay{padding:8px}.combat-shell{height:100%;padding:10px;gap:9px}.combat-unit-name{font-size:17px}.combat-menu button{min-height:46px;font-size:11px}}
+
+/* v76 — combate sempre apresentado em formato horizontal */
+@media (orientation:landscape){
+ .combat-overlay{padding:7px}
+ .combat-shell{width:100%;height:100%;max-height:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px;padding:9px}
+ .combat-top{grid-column:1/-1}
+ .combat-enemy{grid-column:1;grid-row:2}
+ .combat-player{grid-column:2;grid-row:2}
+ .combat-log{grid-column:1/-1;grid-row:3;min-height:45px}
+ .combat-menu{grid-column:1/-1;grid-row:4;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .combat-unit-name{font-size:16px;margin:3px 0 6px}
+ .combat-enemy,.combat-player{padding:8px}
+ .combat-menu button{min-height:40px;padding:7px}
+}
+@media (max-width:700px) and (orientation:portrait){
+ .combat-overlay{inset:auto;top:50%;left:50%;width:100dvh;height:100vw;max-width:none;max-height:none;padding:7px;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center}
+ .combat-shell{width:100%;height:100%;max-height:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:7px;padding:8px}
+ .combat-top{grid-column:1/-1}
+ .combat-enemy{grid-column:1;grid-row:2}
+ .combat-player{grid-column:2;grid-row:2}
+ .combat-log{grid-column:1/-1;grid-row:3;min-height:40px}
+ .combat-menu{grid-column:1/-1;grid-row:4;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .combat-unit-name{font-size:15px;margin:2px 0 5px}
+ .combat-enemy,.combat-player{padding:7px}
+ .combat-menu button{min-height:38px;padding:6px;font-size:10px}
+}
