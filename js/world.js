@@ -117,7 +117,7 @@ function travelSummary(v){
 }
 function updateMapTravelDisplay(){
  const marker=$opt("mapPlayerMarker"),path=$opt("mapRoutePreview"),pos=getMapPlayerPosition(),d=getMapRoutePath();
- if(marker){marker.setAttribute("transform","translate("+pos.x+" "+pos.y+")");marker.classList.toggle("walking",!!state.viagem)}
+ if(marker){marker.setAttribute("transform","translate("+pos.x+" "+pos.y+")");marker.classList.toggle("radar-active",!!state.viagem)}
  if(path){path.setAttribute("d",d);path.style.display=d?"block":"none"}
  const panel=$opt("mapTravelStatus");if(panel)panel.innerHTML=state.viagem?travelSummary({...state.viagem,emAndamento:true}):state.rotaSelecionada?travelSummary({...state.rotaSelecionada,emAndamento:false}):"";
  bindTravelButtons();
@@ -128,7 +128,7 @@ function updateTravelFrame(now){
  v.tempoRealDecorrido=Math.min(duration,elapsed);v.progresso=Math.min(1,v.tempoRealDecorrido/duration);v.horasPercorridas=v.duracaoHoras*v.progresso;
  const total=Math.floor((Number(v.inicioMinutosDia)||0)+v.duracaoHoras*60*v.progresso);
  state.dia=(Number(v.inicioDia)||state.dia)+Math.floor(total/1440);state.minutosDia=total%1440;state.periodo=periodFromMinutes(state.minutosDia);
- const marker=$opt("mapPlayerMarker"),pos=getMapPlayerPosition();if(marker){marker.setAttribute("transform","translate("+pos.x+" "+pos.y+")");marker.classList.add("walking")}
+ const marker=$opt("mapPlayerMarker"),pos=getMapPlayerPosition();if(marker){marker.setAttribute("transform","translate("+pos.x+" "+pos.y+")");marker.classList.add("radar-active")}
  const fill=$opt("travelMeterFill");if(fill)fill.style.width=(v.progresso*100)+"%";
  const percent=$opt("travelPercent");if(percent)percent.textContent=Math.floor(v.progresso*100)+"%";
  const hours=$opt("travelHours");if(hours){const left=Math.max(0,v.duracaoHoras-v.horasPercorridas);hours.innerHTML="<b>Progresso:</b> "+v.horasPercorridas.toFixed(1)+"/"+v.duracaoHoras+" h · <b>Restante:</b> "+left.toFixed(1)+" h"}
@@ -361,7 +361,7 @@ function mapSvg(){
   return '<g class="map-place '+p.kind+' '+kingdom+'" data-map-place="'+p.id+'" tabindex="0" role="button" aria-label="'+esc(p.name)+'"><circle class="pin" cx="'+p.x+'" cy="'+p.y+'" r="'+(capital?19:(p.kind==="city"||p.kind==="fortress"?13:9))+'"/>'+(capital?'<circle class="capital-inner" cx="'+p.x+'" cy="'+p.y+'" r="7"/>':'<circle cx="'+p.x+'" cy="'+p.y+'" r="3" fill="#f3dfb2"/>')+'<text x="'+(p.x+15)+'" y="'+(p.y+5)+'">'+esc(p.name)+'</text></g>';
  }).join("");
  const pos=getMapPlayerPosition();
- const player='<g id="mapPlayerMarker" transform="translate('+pos.x+' '+pos.y+')" pointer-events="none"><circle class="player-aura" cx="0" cy="0" r="20" fill="#2879a5" opacity=".24"/><g class="traveler-figure"><circle cx="0" cy="-13" r="5" fill="#f1c99b" stroke="#493321" stroke-width="1.5"/><path d="M-5 -7 Q0 -10 5 -7 L6 5 L-6 5Z" fill="#315c78" stroke="#172c3c" stroke-width="1.5"/><path class="traveler-arm arm-left" d="M-4 -5L-9 2" stroke="#f1c99b" stroke-width="3" stroke-linecap="round"/><path class="traveler-arm arm-right" d="M4 -5L9 2" stroke="#f1c99b" stroke-width="3" stroke-linecap="round"/><path class="traveler-leg leg-left" d="M-3 5L-5 13" stroke="#493321" stroke-width="3" stroke-linecap="round"/><path class="traveler-leg leg-right" d="M3 5L5 13" stroke="#493321" stroke-width="3" stroke-linecap="round"/><path d="M-6 -6L-10 -2L-8 5" fill="none" stroke="#9a6337" stroke-width="3" stroke-linecap="round"/><text x="15" y="-13" font-size="13" font-weight="bold" fill="#174d70" stroke="#f3e5c4" stroke-width="4" paint-order="stroke">VOCÊ</text></g></g>';
+ const player='<g id="mapPlayerMarker" class="radar-marker" transform="translate('+pos.x+' '+pos.y+')" pointer-events="none"><circle class="radar-range" cx="0" cy="0" r="22"/><circle class="radar-range radar-range-inner" cx="0" cy="0" r="14"/><path class="radar-sweep" d="M0 0 L0 -22 A22 22 0 0 1 19.05 -11 Z"/><circle class="radar-core-halo" cx="0" cy="0" r="8"/><circle class="radar-core" cx="0" cy="0" r="5.5"/><circle class="radar-center" cx="0" cy="0" r="1.8"/></g>';
  const overlay='<svg viewBox="0 0 1600 880" preserveAspectRatio="none" role="img" aria-label="Atlas de Lithernia" xmlns="http://www.w3.org/2000/svg"><path class="map-route" id="mapRoutePreview" d="" style="display:none"/>'+kingdomZones+player+pins+'</svg>';
  return '<div class="lith-map-canvas"><img class="lith-map-base" src="https://www.publicdomainpictures.net/pictures/780000/velka/vintage-fantasy-map-1777007662DtI.jpg" alt="Mapa antigo de fantasia em pergaminho, com florestas e cordilheiras" draggable="false"><div class="lith-map-credit">Atlas de fantasia · Public Domain Pictures · CC0</div>'+overlay+'</div>';
 }
