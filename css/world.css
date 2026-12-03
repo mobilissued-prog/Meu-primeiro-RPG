@@ -291,3 +291,29 @@
 @keyframes radar-scan{to{transform:rotate(360deg)}}
 @keyframes radar-core-pulse{from{opacity:.22}to{opacity:.58}}
 @keyframes travel-route-dash{to{stroke-dashoffset:-18}}
+
+
+/* v45 — exploração da cidade de Galvorn */
+.galvorn-city{position:fixed;inset:0;z-index:1500;display:none;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#27303a,#080d14 78%);color:#f3e5c4;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+.galvorn-city.open{display:flex}
+.galvorn-city-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;min-height:54px;padding:2px 5px 8px}
+.galvorn-city-head h1{font:700 clamp(17px,2.7vw,25px)/1 'Cinzel',Georgia,serif;letter-spacing:.16em;margin:3px 0;color:#f2d18a;text-shadow:0 2px 8px #000}
+.galvorn-city-head p{margin:3px 0 0;color:#c7b99d;font:italic 11px Georgia,serif}
+.galvorn-eyebrow{font:700 8px 'Cinzel',Georgia,serif;letter-spacing:.18em;color:#b38b51}
+#galvornExit,.galvorn-place-card button{border:1px solid #b78e4d;background:linear-gradient(145deg,#594323,#211a12);color:#ffebc5;padding:9px 13px;font:700 9px 'Cinzel',Georgia,serif;white-space:nowrap;cursor:pointer}
+.galvorn-city-map-view{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.galvorn-map-frame{position:relative;width:min(100%,calc((100dvh - 92px)*1.779));max-height:calc(100dvh - 92px);height:auto;overflow:hidden;border:1px solid #98764a;box-shadow:0 10px 35px #000a;background:#202b2e}
+.galvorn-map-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.galvorn-map-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#07101a22,transparent 20%,transparent 80%,#07101a38)}
+.galvorn-hotspot{position:absolute;z-index:2;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;max-width:clamp(72px,11vw,120px);padding:4px 6px;border:1px solid #f4d28a99;border-radius:8px;background:#101722d9;color:#fff2cf;box-shadow:0 2px 9px #000b;cursor:pointer;touch-action:manipulation}
+.galvorn-hotspot:active{transform:translate(-50%,-50%) scale(.94);background:#684b24}
+.galvorn-hotspot-icon{font-size:clamp(15px,2.1vw,23px);line-height:1.05;filter:drop-shadow(0 2px 2px #000)}
+.galvorn-hotspot-name{font:700 clamp(7px,1vw,10px)/1.15 'Cinzel',Georgia,serif;text-align:center;text-shadow:0 1px 3px #000;white-space:normal}
+.galvorn-city-credit{flex:0 0 auto;text-align:right;padding:4px 3px 0;color:#8f8778;font:8px Georgia,serif}
+.galvorn-place-view{flex:1;min-height:0;align-items:center;justify-content:center;padding:15px;overflow:auto}
+.galvorn-place-view:not([hidden]){display:flex}
+.galvorn-place-card{width:min(440px,100%);padding:clamp(18px,4vw,32px);border:1px solid #a17d49;background:linear-gradient(145deg,#1d2934,#0c131d);box-shadow:0 12px 40px #0009;text-align:center}
+.galvorn-place-icon{font-size:42px;margin-bottom:12px}
+.galvorn-place-card h2{margin:8px 0;color:#f2d18a;font:700 clamp(19px,3vw,27px) 'Cinzel',Georgia,serif}
+.galvorn-place-card p{color:#d5c9b3;font:14px/1.6 Georgia,serif;margin:12px 0 22px}
+@media(max-height:460px){.galvorn-city-head{min-height:42px;padding-bottom:4px}.galvorn-city-head h1{font-size:16px}.galvorn-city-head p{font-size:9px}.galvorn-hotspot{padding:2px 4px;gap:1px}.galvorn-city-credit{font-size:7px}}
