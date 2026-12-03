@@ -273,19 +273,21 @@
 @media(max-width:560px){.travel-progress{padding:6px 5px}.travel-progress p{font-size:9px}.map-route-btn,.map-route-cancel{font-size:8px;padding:7px 3px}}
 
 
-/* Caminhante animado durante viagens no atlas */
-#mapPlayerMarker.walking .traveler-figure{animation:traveler-bob .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-#mapPlayerMarker.walking .leg-left{animation:traveler-step-left .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top center}
-#mapPlayerMarker.walking .leg-right{animation:traveler-step-right .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top center}
-#mapPlayerMarker.walking .arm-left{animation:traveler-arm-left .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top right}
-#mapPlayerMarker.walking .arm-right{animation:traveler-arm-right .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top left}
-#mapPlayerMarker.walking .player-aura{animation:traveler-glow .7s ease-in-out infinite alternate}
+/* Marcador do jogador: ponto azul com radar pulsante */
+#mapPlayerMarker .radar-range{fill:none;stroke:#48c8ff;stroke-width:1.6;opacity:.72;vector-effect:non-scaling-stroke}
+#mapPlayerMarker .radar-range-inner{stroke:#8be2ff;stroke-width:1;opacity:.42}
+#mapPlayerMarker .radar-sweep{fill:#35baff;opacity:.24;transform-origin:0 0}
+#mapPlayerMarker .radar-core-halo{fill:#168bd2;opacity:.28;filter:drop-shadow(0 0 5px #37bfff)}
+#mapPlayerMarker .radar-core{fill:#168fe0;stroke:#e4f8ff;stroke-width:1.8;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px #24baff)}
+#mapPlayerMarker .radar-center{fill:#fff}
+#mapPlayerMarker.radar-active .radar-range{animation:radar-pulse 1.8s ease-out infinite}
+#mapPlayerMarker.radar-active .radar-range-inner{animation:radar-pulse-inner 1.8s ease-out infinite}
+#mapPlayerMarker.radar-active .radar-sweep{animation:radar-scan 2.4s linear infinite}
+#mapPlayerMarker.radar-active .radar-core-halo{animation:radar-core-pulse .9s ease-in-out infinite alternate}
 .map-route{animation:travel-route-dash .7s linear infinite}
 .travel-auto-note{color:#f0d18a!important;text-align:center;font-style:italic}
-@keyframes traveler-bob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
-@keyframes traveler-step-left{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
-@keyframes traveler-step-right{from{transform:rotate(25deg)}to{transform:rotate(-25deg)}}
-@keyframes traveler-arm-left{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
-@keyframes traveler-arm-right{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
-@keyframes traveler-glow{from{opacity:.18}to{opacity:.42}}
+@keyframes radar-pulse{0%{r:9;opacity:.85}100%{r:25;opacity:0}}
+@keyframes radar-pulse-inner{0%{r:7;opacity:.65}100%{r:19;opacity:0}}
+@keyframes radar-scan{to{transform:rotate(360deg)}}
+@keyframes radar-core-pulse{from{opacity:.22}to{opacity:.58}}
 @keyframes travel-route-dash{to{stroke-dashoffset:-18}}
