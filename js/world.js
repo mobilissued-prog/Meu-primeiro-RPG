@@ -172,7 +172,7 @@ function renderGalvornCityMap(){
  $("galvornCityMapView").querySelectorAll("[data-city-place]").forEach(b=>b.onclick=()=>openGalvornPlace(b.dataset.cityPlace));
 }
 function enterGalvornCity(){
- if(state.localAtual!=="galvorn"||state.viagem){toast("Você precisa estar em Galvorn para entrar.");return}
+ if(!isPlayerAtGalvorn()||state.viagem){toast("Você precisa estar em Galvorn para entrar.");return}
  closeWorldMap();$("galvornCity").classList.add("open");$("galvornCity").setAttribute("aria-hidden","false");renderGalvornCityMap();
 }
 function openGalvornPlace(id){
@@ -184,11 +184,19 @@ function openGalvornPlace(id){
 function exitGalvornCity(){
  $("galvornCity").classList.remove("open");$("galvornCity").setAttribute("aria-hidden","true");openWorldMap();showMapPlace("galvorn");
 }
+function isPlayerAtGalvorn(){
+ const local=String(state?.localAtual||"");
+ if(["galvorn","floresta_galvorn","guilda_galvorn"].includes(local))return true;
+ const city=AETHELIA_PLACES.find(p=>p.id==="galvorn");
+ if(!city)return false;
+ const pos=getMapPlayerPosition();
+ return Boolean(pos&&Math.hypot(Number(pos.x)-Number(city.x),Number(pos.y)-Number(city.y))<=28);
+}
 function showMapPlace(id){
  const p=MAP_PLACES.find(x=>x.id===id);if(!p)return;selectedMapPlace=id;const modal=$("worldMap");if(modal)modal.classList.remove("map-info-hidden");
  document.querySelectorAll(".map-place").forEach(n=>n.classList.toggle("selected",n.dataset.mapPlace===id));
  const info=$("worldMapInfo"),kind={city:"Cidade principal",village:"Vilarejo",forest:"Floresta",mountain:"Cordilheira",dungeon:"Masmorra",ruin:"Ruína",island:"Arquipélago"}[p.kind]||"Local";
- const canEnterGalvorn=p.id==="galvorn"&&state.localAtual==="galvorn"&&!state.viagem;
+ const canEnterGalvorn=p.id==="galvorn"&&isPlayerAtGalvorn()&&!state.viagem;
  info.innerHTML='<div class="map-info-kicker">'+esc(p.region)+'</div><h2 class="map-info-title">'+esc(p.name)+'</h2><span class="map-info-type">'+kind+'</span>'+(p.subtitle?'<p><b>'+esc(p.subtitle)+'</b></p>':'')+'<p class="map-info-copy">'+esc(p.desc)+'</p><div class="map-info-meta"><b>Terreno:</b> '+esc(p.terrain)+'<br><b>Estado:</b> Região cartografada<br><b>Reino:</b> '+(p.kind==="city"?esc(p.name):esc(p.region))+'</div><button class="map-route-btn" id="mapTraceRoute">'+(canEnterGalvorn?"Entrar":"Traçar rota")+'</button><div class="map-route-note" id="mapRouteNote">'+(canEnterGalvorn?"Você está em Galvorn. Entre para explorar seus estabelecimentos.":"Trace uma rota para viajar até este destino.")+'</div>';
  $("mapTraceRoute").onclick=()=>canEnterGalvorn?enterGalvornCity():traceMapRoute(p);if(state.viagem||state.rotaSelecionada)updateMapTravelDisplay();
 }
