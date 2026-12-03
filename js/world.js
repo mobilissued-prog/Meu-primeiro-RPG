@@ -384,16 +384,18 @@ async function sendToMaster(rawAction){
   }
 }
 function startIntro(){
+  const initialChoices=["Explorar a região","Examinar meus pertences","Seguir o som de água","Gritar por ajuda"];
   if(!state.introShown){
     state.introShown=true;state.openingStage="wake";state.aiResumo="";state.aiHistorico=[];state.aiInteracoes=0;state.aiLocalNome="";
     save(true);
     // A aventura já oferece ações locais; a resposta da IA não é pré-requisito para jogar.
-    choices(["Explorar a região","Examinar meus pertences","Seguir o som de água","Gritar por ajuda"]);
+    choices(initialChoices);
     sendToMaster("começar a aventura");return;
   }
   renderChat();
   if(Array.isArray(state.aiEscolhas)&&state.aiEscolhas.length)choices(state.aiEscolhas);
   else if(!state.aiHistorico?.length)sendToMaster("começar a aventura");
+  else choices(initialChoices);
 }
 function resolveOpeningAction(action){const map={explore:"Explorar a região",belongings:"Examinar meus pertences",water:"Seguir o som de água",help:"Gritar por ajuda",footprints:"Examinar as pegadas",trail:"Seguir a trilha em direção à cidade"};sendToMaster(map[action]||action)}
 function resolveFreeAction(raw){sendToMaster(raw)}
