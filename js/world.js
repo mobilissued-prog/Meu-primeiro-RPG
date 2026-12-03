@@ -222,9 +222,9 @@ function showMapPlace(id){
  const p=MAP_PLACES.find(x=>x.id===id);if(!p)return;selectedMapPlace=id;const modal=$("worldMap");if(modal)modal.classList.remove("map-info-hidden");
  document.querySelectorAll(".map-place").forEach(n=>n.classList.toggle("selected",n.dataset.mapPlace===id));
  const info=$("worldMapInfo"),kind={city:"Cidade principal",village:"Vilarejo",forest:"Floresta",mountain:"Cordilheira",dungeon:"Masmorra",ruin:"Ruína",island:"Arquipélago"}[p.kind]||"Local";
- const canEnterGalvorn=p.id==="galvorn"&&isPlayerAtGalvorn()&&!state.viagem;
- info.innerHTML='<div class="map-info-kicker">'+esc(p.region)+'</div><h2 class="map-info-title">'+esc(p.name)+'</h2><span class="map-info-type">'+kind+'</span>'+(p.subtitle?'<p><b>'+esc(p.subtitle)+'</b></p>':'')+'<p class="map-info-copy">'+esc(p.desc)+'</p><div class="map-info-meta"><b>Terreno:</b> '+esc(p.terrain)+'<br><b>Estado:</b> Região cartografada<br><b>Reino:</b> '+(p.kind==="city"?esc(p.name):esc(p.region))+'</div><button class="map-route-btn" id="mapTraceRoute">'+(canEnterGalvorn?"Entrar na cidade":"Traçar rota")+'</button><div class="map-route-note" id="mapRouteNote">'+(canEnterGalvorn?"Você está em Galvorn. Entre para explorar seus estabelecimentos.":"Trace uma rota para viajar até este destino.")+'</div>';
- $("mapTraceRoute").onclick=()=>canEnterGalvorn?enterGalvornCity():traceMapRoute(p);if(state.viagem||state.rotaSelecionada)updateMapTravelDisplay();
+ const canEnterCity=p.kind==="city"&&!!window.CIDADES?.[p.id]&&cityIsCurrentLocation(p.id)&&!state.viagem;
+ info.innerHTML='<div class="map-info-kicker">'+esc(p.region)+'</div><h2 class="map-info-title">'+esc(p.name)+'</h2><span class="map-info-type">'+kind+'</span>'+(p.subtitle?'<p><b>'+esc(p.subtitle)+'</b></p>':'')+'<p class="map-info-copy">'+esc(p.desc)+'</p><div class="map-info-meta"><b>Terreno:</b> '+esc(p.terrain)+'<br><b>Estado:</b> Região cartografada<br><b>Reino:</b> '+(p.kind==="city"?esc(p.name):esc(p.region))+'</div><button class="map-route-btn" id="mapTraceRoute">'+(canEnterCity?"Entrar na cidade":"Traçar rota")+'</button><div class="map-route-note" id="mapRouteNote">'+(canEnterCity?"Você chegou a "+esc(p.name)+". Entre para explorar a cidade.":"Trace uma rota para viajar até este destino.")+'</div>';
+ $("mapTraceRoute").onclick=()=>canEnterCity?enterCity(p.id):traceMapRoute(p);if(state.viagem||state.rotaSelecionada)updateMapTravelDisplay();
 }
 function traceMapRoute(p){
  const start=getMapPlayerPosition();
@@ -431,9 +431,9 @@ function showMapPlace(id){
  const p=AETHELIA_PLACES.find(x=>x.id===id);if(!p)return;selectedMapPlace=id;const modal=$("worldMap");if(modal)modal.classList.remove("map-info-hidden");
  document.querySelectorAll(".map-place").forEach(n=>n.classList.toggle("selected",n.dataset.mapPlace===id));
  const kinds={city:"Cidade principal",fortress:"Fortaleza",village:"Vilarejo",forest:"Floresta",mountain:"Cordilheira",lake:"Região lacustre",swamp:"Pântano",ruin:"Ruína",port:"Porto mercante",island:"Ilha",sea:"Mar / oceano",dungeon:"Masmorra"};
- const canEnterGalvorn=p.id==="galvorn"&&isPlayerAtGalvorn()&&!state.viagem;
- const info=$("worldMapInfo");info.innerHTML='<div class="map-info-kicker">'+esc(p.region)+'</div><h2 class="map-info-title">'+esc(p.name)+'</h2><span class="map-info-type">'+(kinds[p.kind]||"Local")+'</span>'+(p.subtitle?'<p><b>'+esc(p.subtitle)+'</b></p>':'')+'<p class="map-info-copy">'+esc(p.desc)+'</p><div class="map-info-meta"><b>Terreno:</b> '+esc(p.terrain)+'<br><b>Região:</b> '+esc(p.region)+'</div><button class="map-route-btn" id="mapTraceRoute">'+(canEnterGalvorn?"Entrar na cidade":"Traçar rota")+'</button><div id="mapTravelStatus">'+(canEnterGalvorn?'<div class="map-route-note">Você chegou a Galvorn. Entre para explorar a cidade.</div>':'')+'</div>';
- $("mapTraceRoute").onclick=()=>canEnterGalvorn?enterGalvornCity():traceMapRoute(p);
+ const canEnterCity=p.kind==="city"&&!!window.CIDADES?.[p.id]&&cityIsCurrentLocation(p.id)&&!state.viagem;
+ const info=$("worldMapInfo");info.innerHTML='<div class="map-info-kicker">'+esc(p.region)+'</div><h2 class="map-info-title">'+esc(p.name)+'</h2><span class="map-info-type">'+(kinds[p.kind]||"Local")+'</span>'+(p.subtitle?'<p><b>'+esc(p.subtitle)+'</b></p>':'')+'<p class="map-info-copy">'+esc(p.desc)+'</p><div class="map-info-meta"><b>Terreno:</b> '+esc(p.terrain)+'<br><b>Região:</b> '+esc(p.region)+'</div><button class="map-route-btn" id="mapTraceRoute">'+(canEnterCity?"Entrar na cidade":"Traçar rota")+'</button><div id="mapTravelStatus">'+(canEnterCity?'<div class="map-route-note">Você chegou a '+esc(p.name)+'. Entre para explorar a cidade.</div>':'')+'</div>';
+ $("mapTraceRoute").onclick=()=>canEnterCity?enterCity(p.id):traceMapRoute(p);
 }
 function traceMapRoute(p){
  if(state.viagem){toast("Você já está em uma viagem. Conclua ou cancele antes de traçar outra rota.");return}
