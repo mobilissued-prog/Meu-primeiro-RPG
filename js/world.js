@@ -185,12 +185,12 @@ function exitGalvornCity(){
  $("galvornCity").classList.remove("open");$("galvornCity").setAttribute("aria-hidden","true");openWorldMap();showMapPlace("galvorn");
 }
 function isPlayerAtGalvorn(){
+ // A floresta inicial de Galvorn usa o mesmo ponto visual no atlas,
+ // mas isso não significa que o personagem já chegou à cidade.
+ // Só libera "Entrar" quando a localização real é Galvorn
+ // ou um estabelecimento situado dentro da cidade.
  const local=String(state?.localAtual||"");
- if(["galvorn","floresta_galvorn","guilda_galvorn"].includes(local))return true;
- const city=AETHELIA_PLACES.find(p=>p.id==="galvorn");
- if(!city)return false;
- const pos=getMapPlayerPosition();
- return Boolean(pos&&Math.hypot(Number(pos.x)-Number(city.x),Number(pos.y)-Number(city.y))<=28);
+ return ["galvorn","guilda_galvorn"].includes(local);
 }
 function showMapPlace(id){
  const p=MAP_PLACES.find(x=>x.id===id);if(!p)return;selectedMapPlace=id;const modal=$("worldMap");if(modal)modal.classList.remove("map-info-hidden");
