@@ -4,7 +4,7 @@
 /* v15: atlas-múndi interativo em pergaminho. */
 const $=(id)=>{const el=document.getElementById(id);if(!el)throw new Error("Elemento não encontrado: #"+id);return el;}, $opt=(id)=>document.getElementById(id), KEY="lithernia_world_v1", CHAR_KEY="lithernia_character_v1";
 const PERIODOS=["amanhecer","manha","tarde","entardecer","noite"], PERIOD_LABEL={amanhecer:"🌅 Amanhecer",manha:"☀️ Manhã",tarde:"🌤️ Tarde",entardecer:"🌇 Entardecer",noite:"🌙 Noite"}, ICON={ferraria:"⚒",guilda:"📜",taverna:"🍺",corte:"♛",mercado:"⚖",floresta:"🌲"};
-let LOCAIS,NPCS,ITENS,CENAS,QUESTS={},EXPLORACAO={},MAPA={},state,charTab="status",localTab="comprar",typingTimer=null,drawerOpen=null,typingQueue=[],typingBusy=false,masterActionQueue=[];
+let LOCAIS,NPCS,ITENS,CENAS,QUESTS={},EXPLORACAO={},MAPA={},state,charTab="status",localTab="comprar",typingTimer=null,drawerOpen=null,typingQueue=[],typingBusy=false;
 function diagnostic(file,error){const box=document.getElementById("loadErrors");const message=error?.message||String(error);const stack=String(error?.stack||"").split("\n").slice(1,4).join(" · ");const detail=message+(stack?" | "+stack:"");if(!box){console.error("Diagnóstico indisponível: elemento #loadErrors ausente.",file,detail);return}box.hidden=false;box.innerHTML+='<div class="load-error"><b>Falha em '+esc(file)+'</b><span>'+esc(detail)+'</span></div>'}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function loadData(){const specs=[["../data/locais.js","LOCAIS"],["../data/npcs.js","NPCS"],["../data/itens.js","ITENS"],["../data/cenas.js","CENAS"],["../data/missoes.js","MISSOES"],["../data/exploracao.js","EXPLORACAO"],["../data/mapa-coordenadas.js?v=44","MAPA"]];let failed=false;for(const [path,key] of specs){try{const mod=await import(path);const val=mod[key];if(!val||typeof val!=="object")throw new Error("Export "+key+" ausente ou inválido");if(key==="LOCAIS")LOCAIS=val;if(key==="NPCS")NPCS=val;if(key==="ITENS")ITENS=val;if(key==="CENAS")CENAS=val;if(key==="MISSOES")QUESTS=val;if(key==="EXPLORACAO")EXPLORACAO=val;if(key==="MAPA")MAPA=val}catch(e){failed=true;diagnostic(path,e)}}if(failed)throw new Error("Um ou mais arquivos de dados não puderam ser carregados. Consulte o diagnóstico acima.");registerMapDestinations();applyAtlasCoordinates();}
@@ -28,7 +28,7 @@ function changeAffinity(npc,delta){const m=state.memoria[npc];if(m){m.afinidade=
 function addItem(id,n){let it=state.inventario.find(x=>x.id===id);if(!it&&n>0)state.inventario.push(it={id,quantidade:0});if(it){it.quantidade+=n;if(it.quantidade<=0)state.inventario=state.inventario.filter(x=>x.id!==id)}}
 function apply(e){switch(e.tipo){case"mudarAfinidade":changeAffinity(e.npc,e.valor);addChat("system",NPCS[e.npc].nome+" agora considera você: "+stage(e.npc)+".");break;case"registrarEvento":addEvent(e.npc,e.id,e.texto);break;case"mudarOuro":state.ouro+=e.valor;break;case"darItem":addItem(e.id,1);break;case"tirarItem":addItem(e.id,-1);break;case"avancarTempo":moveTime(e.valor);break;case"irPara":goTo(e.localId);break;case"iniciarMissao":acceptQuest(e.id);break}}
 function goTo(id){if(!LOCAIS[id])return;if(id!==state.localAtual&&state.exploracao)state.exploracao.localVasculhado=null;state.localAtual=id;state.mapPosicao=null;state.localNovidade=true;renderHeader();renderLocation();addChat("system","Você chegou a "+current().nome+".");addChat("narrator",current().descricao);renderCharacter();save(true)}
-function choices(items){const box=$("choices");box.innerHTML="";(Array.isArray(items)?items:[]).forEach(c=>{const b=document.createElement("button");b.className="choice";b.textContent=typeof c==="string"?c:(c.texto||"Continuar");b.onclick=()=>{if(typeof c==="string"){resolveOpeningAction(c);return}if(c.action){resolveOpeningAction(c.action);return}if(c.efeitos)c.efeitos.forEach(apply);if(c.vaiPara)goTo(c.vaiPara);if(c.fala)typeLine(c.fala,c.tipo||"narrator",c.npc);if(c.cena)playScene(c.cena);if(c.open)localDrawer(c.open);renderCharacter();save(true)};box.append(b)})}
+function choices(items){const box=$("choices");box.innerHTML="";items.forEach(c=>{const b=document.createElement("button");b.className="choice";b.textContent=c.texto;b.onclick=()=>{if(c.action){resolveOpeningAction(c.action);return}if(c.efeitos)c.efeitos.forEach(apply);if(c.vaiPara)goTo(c.vaiPara);if(c.fala)typeLine(c.fala,c.tipo||"narrator",c.npc);if(c.cena)playScene(c.cena);if(c.open)localDrawer(c.open);renderCharacter();save(true)};box.append(b)})}
 function playScene(id){const c=CENAS[id];if(!c){diagnostic("../data/cenas.js","Cena não encontrada: "+id);return}const affinity=state.memoria.brogar?.afinidade??0;const variation=affinity>=60?NPCS.brogar.falas.alto:affinity>=30?NPCS.brogar.falas.medio:NPCS.brogar.falas.baixo;typeLine(c.falas[0].texto,"narrator");typeLine(variation,"npc","brogar");choices(c.escolhas)}
 function talk(id){const n=NPCS[id],m=state.memoria[id];if(!n||!m)return;let text=n.falas[m.afinidade>=60?"alto":m.afinidade>=30?"medio":"baixo"];const previous=m.eventos.at(-1);if(previous?.id==="vendeu_item")text+=" E ainda me lembro daquela venda que fizemos no dia "+previous.dia+".";typeLine(text,"npc",id);choices([{texto:"Continuar conversa",efeitos:[{tipo:"mudarAfinidade",npc:id,valor:1},{tipo:"avancarTempo",valor:1}],fala:"A conversa segue por alguns instantes."},{texto:"Perguntar sobre rumores",efeitos:[{tipo:"registrarEvento",npc:id,id:"perguntou_rumores",texto:"Você perguntou sobre rumores."},{tipo:"avancarTempo",valor:1}],fala:"Brogar pensa por um instante, mas volta a atenção para a forja."},{texto:"Encerrar conversa",fala:"Você encerra a conversa."}])}
 function radar(a){const keys=["forca","habilidade","vitalidade","inteligencia","sabedoria","sorte"],vals=keys.map(k=>Math.max(0,Math.min(15,Number(a[k]||0)))),points=vals.map((v,i)=>{const ang=-Math.PI/2+i*Math.PI/3,r=62*v/15;return (90+Math.cos(ang)*r)+","+(85+Math.sin(ang)*r)}).join(" ");return '<svg class="radar" viewBox="0 0 180 170" role="img" aria-label="Radar de atributos"><polygon points="90,20 146,52 146,118 90,150 34,118 34,52" fill="none" stroke="#ffffff44"/><polygon points="'+points+'" fill="#e9c46a33" stroke="#e9c46a" stroke-width="2"/></svg>'}
@@ -306,8 +306,8 @@ function renderHeader(){
   const forestScene=/floresta|bosque|mata|selva|clareira|ra[ií]zes|forest|woods/i.test(shown)||/floresta|bosque|mata|selva/i.test(l.tipo||"");
   scene.dataset.type=forestScene?"floresta":l.tipo;
   scene.style.pointerEvents="none";
-  // Camada de partículas removida definitivamente: não há efeito de brasas na cena.
-const subtitle=$opt("sceneSubtitle");if(subtitle)subtitle.textContent=state.aiLocalNome?"LOCAL DA AVENTURA":(l.reino?("ARREDORES DE "+l.reino.toUpperCase()):l.nome.toUpperCase());
+  // Controlador de partículas removido; a cena não cria brasas.
+  const subtitle=$opt("sceneSubtitle");if(subtitle)subtitle.textContent=state.aiLocalNome?"LOCAL DA AVENTURA":(l.reino?("ARREDORES DE "+l.reino.toUpperCase()):l.nome.toUpperCase());
   const img=$("sceneImage");if(l.imagem){img.hidden=false;img.src=l.imagem;img.alt="Ilustração de "+shown;img.onerror=()=>img.classList.add("image-fallback");img.onload=()=>img.classList.remove("image-fallback")}else{img.hidden=true;img.removeAttribute("src")}
   $("localPanelTitle").textContent=(ICON[l.tipo]||"✦")+" "+shown.toUpperCase();
 }
@@ -322,7 +322,7 @@ function choices(items){
 function setMasterBusy(busy){
   const input=$opt("freeActionInput"),send=$opt("sendAction");
   if(input)input.disabled=busy;if(send)send.disabled=busy;
-  // Não bloqueia o restante da interface enquanto o Mestre responde.
+  $("choices").querySelectorAll("button").forEach(b=>b.disabled=busy);
   const form=$opt("freeActionForm");if(form)form.setAttribute("aria-busy",busy?"true":"false");
 }
 function getMasterFicha(){
@@ -334,14 +334,10 @@ function compressOldHistory(oldEntries){
   state.aiResumo=[state.aiResumo||"",...lines].filter(Boolean).join("\n").slice(-1800);
 }
 async function sendToMaster(rawAction){
-  const action=String(rawAction||"").trim();if(!action)return;
-  if(state.aiBusy){
-    if(masterActionQueue.length>=4){toast("Aguarde: a fila de ações está cheia.");return}
-    masterActionQueue.push(action);toast("Ação adicionada à fila do Mestre.");return;
-  }
+  const action=String(rawAction||"").trim();if(!action||state.aiBusy)return;
   state.aiBusy=true;setMasterBusy(true);
   const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),15000);
+  const timeout=setTimeout(()=>controller.abort(),30000);
   const wait=document.createElement("div");wait.className="bubble narrator";wait.textContent="O mestre está narrando...";wait.id="masterWaiting";$("chat").append(wait);$("chat").scrollTop=$("chat").scrollHeight;
   try{
     addChat("player",action);
@@ -377,25 +373,16 @@ async function sendToMaster(rawAction){
     clearTimeout(timeout);
     const waiting=$opt("masterWaiting");if(waiting)waiting.remove();
     state.aiBusy=false;setMasterBusy(false);save(true);
-    if(masterActionQueue.length){
-      const nextAction=masterActionQueue.shift();
-      setTimeout(()=>sendToMaster(nextAction),0);
-    }
   }
 }
 function startIntro(){
-  const initialChoices=["Explorar a região","Examinar meus pertences","Seguir o som de água","Gritar por ajuda"];
   if(!state.introShown){
     state.introShown=true;state.openingStage="wake";state.aiResumo="";state.aiHistorico=[];state.aiInteracoes=0;state.aiLocalNome="";
-    save(true);
-    // A aventura já oferece ações locais; a resposta da IA não é pré-requisito para jogar.
-    choices(initialChoices);
-    sendToMaster("começar a aventura");return;
+    save(true);sendToMaster("começar a aventura");return;
   }
   renderChat();
   if(Array.isArray(state.aiEscolhas)&&state.aiEscolhas.length)choices(state.aiEscolhas);
   else if(!state.aiHistorico?.length)sendToMaster("começar a aventura");
-  else choices(initialChoices);
 }
 function resolveOpeningAction(action){const map={explore:"Explorar a região",belongings:"Examinar meus pertences",water:"Seguir o som de água",help:"Gritar por ajuda",footprints:"Examinar as pegadas",trail:"Seguir a trilha em direção à cidade"};sendToMaster(map[action]||action)}
 function resolveFreeAction(raw){sendToMaster(raw)}
