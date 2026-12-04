@@ -544,7 +544,7 @@
 .loot-placement-grid .bag-cell{touch-action:manipulation}
 
 /* v80 — held item follows the pointer, sized to its footprint */
-.bag-drag-ghost{position:fixed;z-index:100000;pointer-events:none;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px;border:2px solid #f4d17c;border-radius:8px;background:linear-gradient(145deg,#5b4729ee,#161b27ee);box-shadow:0 0 22px #ffe18a99,0 8px 24px #000b;opacity:.96;overflow:hidden}
+.bag-drag-ghost{position:fixed;z-index:100000;pointer-events:none;transform:translate(-50%,-50%) scale(1.09);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px;border:2px solid #f4d17c;border-radius:8px;background:linear-gradient(145deg,#5b4729ee,#161b27ee);box-shadow:0 0 30px 8px #ffe18a88,0 16px 34px 4px #000d;opacity:1;overflow:hidden}
 .bag-drag-ghost .bag-drag-art{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;width:100%}
 .bag-drag-ghost .item-art{width:min(78%,64px);height:min(78%,64px);flex:0 1 auto;background-color:transparent;border:0;box-shadow:none;padding:0}
 .bag-drag-ghost .item-art.item-art-sprite{background-repeat:no-repeat!important;background-size:400% 200%!important;background-position:calc(var(--ix)*33.333333%) calc(var(--iy)*100%)!important}
@@ -566,3 +566,6 @@
 .bag-drag-ghost .item-art-vector{width:100%!important;height:100%!important;flex:1 1 auto!important;max-width:none!important;max-height:none!important}
 .bag-drag-ghost .item-art-vector img{object-fit:fill!important}
 .loot-drop-art .item-art-vector img,.loot-incoming-card .item-art-vector img{object-fit:contain!important}
+
+/* v82 — levantar o item: escala e sombra mais forte, sem inclinação nem quique */
+.bag-drag-ghost .item-art-vector img{filter:drop-shadow(0 8px 8px #000e) drop-shadow(0 0 7px #ffe3a866)!important}
