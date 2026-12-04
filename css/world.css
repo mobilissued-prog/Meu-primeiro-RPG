@@ -544,3 +544,14 @@
 .bag-inventory-trash:active{background:#702e30}
 .loot-incoming-card{touch-action:none;user-select:none;-webkit-user-select:none}
 .loot-placement-grid .bag-cell{touch-action:manipulation}
+
+/* v80 — held item follows the pointer, sized to its footprint */
+.bag-drag-ghost{position:fixed;z-index:100000;pointer-events:none;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px;border:2px solid #f4d17c;border-radius:8px;background:linear-gradient(145deg,#5b4729ee,#161b27ee);box-shadow:0 0 22px #ffe18a99,0 8px 24px #000b;opacity:.96;overflow:hidden}
+.bag-drag-ghost .bag-drag-art{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;width:100%}
+.bag-drag-ghost .item-art{width:min(78%,64px);height:min(78%,64px);flex:0 1 auto;background-color:transparent;border:0;box-shadow:none;padding:0}
+.bag-drag-ghost .item-art.item-art-sprite{background-repeat:no-repeat!important;background-size:400% 200%!important;background-position:calc(var(--ix)*33.333333%) calc(var(--iy)*100%)!important}
+.bag-drag-ghost b{max-width:100%;color:#fff0c8;font:700 10px/1.1 system-ui,sans-serif;text-align:center;text-shadow:0 1px 3px #000;white-space:normal}
+.bag-drag-ghost.bag-drag-valid{border-color:#9de2a5;box-shadow:0 0 24px #8df4a599,0 8px 24px #000b}
+.bag-drag-ghost.bag-drag-invalid{border-color:#ef7777;box-shadow:0 0 24px #ff555599,0 8px 24px #000b}
+.bag-drag-source{opacity:.22!important}
+.bag-drop-target{outline:2px solid #f4d17c!important;box-shadow:inset 0 0 14px #ffe18a66!important}
